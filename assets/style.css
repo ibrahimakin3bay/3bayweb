@@ -47,12 +47,14 @@ button,input,textarea,select{font:inherit}
 .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
 .logo{display:flex;align-items:center;gap:10px;font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;font-size:18px}
-.logo img{height:34px;width:auto}
+.logo img{height:50px;width:auto}
+@media (max-width:600px){.logo img{height:42px}}
 .partner{display:flex;align-items:center;gap:12px;margin-top:22px;color:rgba(255,255,255,.75);font-size:13px;font-weight:500}
 .partner img{height:30px;width:auto}
 .footer-brand{display:flex;align-items:center;gap:12px;color:var(--muted-2);font-size:13px}
-.footer-brand img{height:26px;width:auto}
-.footer-brand .divider{width:1px;height:22px;background:var(--line-2)}
+.footer-brand img{height:30px;width:auto}
+.footer-brand img:first-child{height:46px}
+.footer-brand .divider{width:1px;height:34px;background:var(--line-2)}
 .nav{display:flex;gap:26px;font-weight:500;font-size:15px}
 .nav a{color:var(--ink-2)}
 .nav a[aria-current="page"]{color:var(--primary);font-weight:700}
