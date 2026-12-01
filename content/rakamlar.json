@@ -1,0 +1,6 @@
+[
+  { "donem": "Her hafta", "deger": 6.68, "ondalik": 2, "birim": "milyar", "aciklama": "veri işleniyor" },
+  { "donem": "Her gün", "deger": 66, "ondalik": 0, "birim": "milyon km", "aciklama": "araç takibi" },
+  { "donem": "Her ay", "deger": 65, "ondalik": 0, "birim": "milyon", "aciklama": "anlık bildirim gönderiliyor" },
+  { "donem": "Toplam", "deger": 1, "ondalik": 0, "birim": "milyon+", "aciklama": "araç Arvento ile takip ediliyor" }
+]

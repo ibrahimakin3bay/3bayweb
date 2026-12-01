@@ -16,6 +16,7 @@ MENU = [
     ("guvenli-surus.html", "Güvenli Sürüş"),
     ("cozumler.html", "Çözümler"),
     ("urunler.html", "Ürünler"),
+    ("teknoloji.html", "Teknoloji"),
     ("kurumsal.html", "Kurumsal"),
     ("blog.html", "Blog"),
     ("iletisim.html", "İletişim"),
@@ -201,6 +202,26 @@ def blog_bloklari(liste, kok):
     return {"blog_filtreleri": f'<div class="chips" data-filter="yazilar" style="margin-bottom:24px">{filtre}</div>', "blog_kartlari": kartlar}
 
 
+# ---------- Rakam bandı (Arvento altyapısı) ----------
+def rakam_bolumu(kok, baglanti=True):
+    rakamlar = oku_json("rakamlar.json")
+    kartlar = "\n".join(
+        f'''<div class="rakam"><span class="donem">{e(r["donem"])}</span><strong><span data-sayac="{r["deger"]}" data-ondalik="{r.get("ondalik", 0)}">{str(r["deger"]).replace(".", ",")}</span> {e(r["birim"])}</strong><span>{e(r["aciklama"])}</span></div>'''
+        for r in rakamlar)
+    noktalar = "".join(f'<button type="button" aria-label="{i + 1}. rakam"></button>' for i in range(len(rakamlar)))
+    link = f'<a class="btn btn-white" href="{kok}teknoloji.html">Teknolojiyi keşfet</a>' if baglanti else ""
+    return f'''<section class="hero rakam-bandi" data-rakamlar>
+<div class="blob a" style="width:460px;height:460px;left:-140px;top:-200px"></div>
+<div class="blob c" style="width:400px;height:400px;right:-80px;bottom:-220px"></div>
+<div class="wrap" style="padding-top:72px;padding-bottom:64px">
+<div class="row-head"><h2 style="font-size:clamp(28px,3.4vw,40px);font-weight:800;margin:0">Arvento altyapısı <span class="gl">rakamlarla</span></h2>{link}</div>
+<div class="rakam-iz">{kartlar}</div>
+<div class="noktalar">{noktalar}</div>
+<p class="note-light" style="margin-top:14px">Rakamlar Arvento beyanıdır. 3 Bay Teknoloji, Arvento Kurumsal İş Ortağıdır.</p>
+</div>
+</section>'''
+
+
 # ---------- Yapısal veri ----------
 def ld(veri):
     return f'<script type="application/ld+json">{json.dumps(veri, ensure_ascii=False)}</script>'
@@ -315,6 +336,8 @@ def main():
         kok = ""
         ortak_s = dict(ortak)
         ortak_s.update(blog_bloklari(liste, kok))
+        ortak_s["rakam_bolumu"] = rakam_bolumu(kok)
+        ortak_s["rakam_bolumu_sade"] = rakam_bolumu(kok, baglanti=False)
         ortak_s["cta_genel"] = cta("Filonuz için ücretsiz demo", "Filonuzu birlikte inceleyelim, size özel öneriyi hazırlayalım.", kok)
         if sablon.stem == "index":
             meta["yapisal_veri"] = org_json

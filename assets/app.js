@@ -62,6 +62,47 @@
     }
   }
 
+  // Rakam bandı: görünür olunca sayarak artar; telefonda kaydırmalı slayt ve noktalar
+  $$('[data-rakamlar]').forEach(bant => {
+    const sayaclar = $$('[data-sayac]', bant);
+    const yaz = (el, v) => {
+      const d = Number(el.dataset.ondalik || 0);
+      el.textContent = v.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    };
+    const sakin = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const say = () => sayaclar.forEach(el => {
+      const hedef = Number(el.dataset.sayac);
+      if (sakin) return yaz(el, hedef);
+      const t0 = performance.now(), sure = 1600;
+      const adim = t => { const p = Math.min(1, (t - t0) / sure); yaz(el, hedef * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(adim); };
+      requestAnimationFrame(adim);
+    });
+    if ('IntersectionObserver' in window) {
+      sayaclar.forEach(el => yaz(el, 0));
+      const io = new IntersectionObserver(g => { if (g.some(x => x.isIntersecting)) { say(); io.disconnect(); } }, { threshold: .35 });
+      io.observe(bant);
+    }
+    // Telefon: slayt noktaları ve kendiliğinden geçiş
+    const iz = $('.rakam-iz', bant), noktalar = $$('.noktalar button', bant), kartlar = $$('.rakam', bant);
+    if (!iz || !noktalar.length) return;
+    const aktif = () => {
+      const i = Math.round(iz.scrollLeft / (kartlar[0].offsetWidth + 12));
+      noktalar.forEach((n, j) => n.setAttribute('aria-current', j === i));
+      return i;
+    };
+    noktalar.forEach((n, j) => n.addEventListener('click', () => { durdur(); iz.scrollTo({ left: kartlar[j].offsetLeft - iz.offsetLeft, behavior: 'smooth' }); }));
+    iz.addEventListener('scroll', aktif, { passive: true });
+    let zaman = null;
+    const durdur = () => { clearInterval(zaman); zaman = null; };
+    iz.addEventListener('touchstart', durdur, { passive: true });
+    if (!sakin) zaman = setInterval(() => {
+      if (document.hidden || getComputedStyle(iz).display !== 'flex') return;
+      const j = (aktif() + 1) % kartlar.length;
+      iz.scrollTo({ left: kartlar[j].offsetLeft - iz.offsetLeft, behavior: 'smooth' });
+    }, 3500);
+    aktif();
+  });
+
   // Tasarruf hesaplayıcı
   const calc = $('[data-calc]');
   if (calc) {

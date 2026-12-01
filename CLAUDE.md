@@ -12,6 +12,7 @@ Site Türkçedir; tüm metinleri Türkçe ve kurumsal ama sade bir dille yaz.
 | `content/cozumler.json` | Çözümler (kategori: Güvenli, Kârlı, Verimli, Yasal, Kamu; isteğe bağlı `baglanti`: kartın gideceği sayfa, yoksa İletişim) | Çözüm ekleme/çıkarma |
 | `content/urunler.json` | Araç takip paketleri ve nesne takibi ürünleri | Paket içeriği değişince |
 | `content/referanslar.json` | Referans kurumlar (tur: Kamu / Özel) | Yeni referans |
+| `content/rakamlar.json` | Ana sayfa ve Teknoloji sayfasındaki Arvento altyapı rakamları (sayarak artan slayt bandı). Rakamlar Arvento beyanıdır; kaynağı arvento.com/teknoloji | Arvento rakamları güncellenince |
 | `content/sehirler.json` | Şehir sayfaları (Hatay, Gaziantep, Malatya): başlık, SEO başlığı, giriş metinleri, sektörler, SSS. Şablon: `sablonlar/sehir.html` | Yerel içerik güncellenince |
 | `content/blog/*.md` | Blog yazıları | Yeni yazı |
 | `sayfalar/*.html` | Sayfa şablonları (her sayfanın düzeni ve sabit metinleri) | Sayfa metni/düzeni değişince |

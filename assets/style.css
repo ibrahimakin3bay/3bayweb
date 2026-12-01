@@ -220,3 +220,17 @@ details.sss>div{padding:0 0 18px;color:var(--muted);line-height:1.7}
 /* Ana sayfa: SEO başlığı küçük etiket, slogan büyük */
 .hero h1.kicker{font-size:13px;line-height:1.4;margin:0;font-weight:600;font-family:Inter,system-ui,sans-serif;letter-spacing:0;max-width:none}
 .hero .display{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.025em;font-size:clamp(38px,5.2vw,60px);line-height:1.04;font-weight:800;margin:20px 0;max-width:880px}
+/* Rakam bandı / slayt */
+.rakam-iz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.rakam{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:6px;color:rgba(255,255,255,.8)}
+.rakam .donem{font-size:13px;font-weight:600;color:#9EF3FF;text-transform:uppercase;letter-spacing:.06em}
+.rakam strong{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:clamp(30px,3.2vw,42px);font-weight:800;color:#fff;line-height:1.1;font-variant-numeric:tabular-nums}
+.rakam-bandi .noktalar{display:none}
+@media (max-width:820px){
+  .rakam-iz{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px}
+  .rakam-iz::-webkit-scrollbar{display:none}
+  .rakam{flex:0 0 82%;scroll-snap-align:start}
+  .rakam-bandi .noktalar{display:flex;gap:8px;justify-content:center;margin-top:16px}
+  .rakam-bandi .noktalar button{width:10px;height:10px;border-radius:9px;border:0;background:rgba(255,255,255,.3);padding:0;cursor:pointer}
+  .rakam-bandi .noktalar button[aria-current="true"]{background:#fff;width:24px}
+}
