@@ -99,6 +99,10 @@
   // Formlar: action boşsa yayına hazır değil uyarısı; doluysa (Formspree/Web3Forms vb.) JSON gönderir
   $$('form[data-form]').forEach(form => {
     const msg = $('.form-msg', form.parentElement);
+    // Google Form'da karşılığı olmayan mesaj kutusunu gizle (yazılan metin kaybolmasın)
+    const eslesme = JSON.parse(form.dataset.alanlar || '{}');
+    const mesajKutusu = $('textarea[name=mesaj]', form);
+    if (form.getAttribute('action') && !eslesme.mesaj && mesajKutusu) mesajKutusu.closest('label').hidden = true;
     form.addEventListener('submit', async e => {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
