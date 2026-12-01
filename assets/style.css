@@ -201,3 +201,22 @@ button,input,textarea,select{font:inherit}
 .placeholder{color:var(--muted-2);font-size:13px}
 @media (max-width:600px){.cam-alert{padding:8px 12px;left:8px;right:8px;bottom:8px}.cam-alert [data-cam-desc]{display:none}.cam-label{top:8px;right:8px;font-size:11px;padding:4px 10px}}
 .tag.flow{background:var(--grad);background-size:220% 220%;color:#fff}
+/* SSS, tablo, sayfa yolu */
+details.sss{border:1px solid var(--line);border-radius:16px;padding:0 20px;margin-bottom:10px;background:#fff}
+details.sss summary{cursor:pointer;list-style:none;padding:18px 28px 18px 0;font-weight:600;position:relative;color:var(--ink)}
+details.sss summary::-webkit-details-marker{display:none}
+details.sss summary::after{content:"+";position:absolute;right:0;top:14px;font-size:22px;color:var(--primary)}
+details.sss[open] summary::after{content:"–"}
+details.sss>div{padding:0 0 18px;color:var(--muted);line-height:1.7}
+.tablo{width:100%;border-collapse:collapse;min-width:420px}
+.tablo th,.tablo td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line)}
+.tablo thead th{background:var(--tint);color:var(--ink);font-weight:700}
+.breadcrumb{font-size:13px;color:rgba(255,255,255,.7);margin-bottom:16px}
+.breadcrumb a{color:#fff;text-decoration:underline}
+.bolgeler{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.site-footer .bolge-link{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;width:100%;color:var(--muted-2)}
+.site-footer .bolge-link a{color:var(--muted)}
+
+/* Ana sayfa: SEO başlığı küçük etiket, slogan büyük */
+.hero h1.kicker{font-size:13px;line-height:1.4;margin:0;font-weight:600;font-family:Inter,system-ui,sans-serif;letter-spacing:0;max-width:none}
+.hero .display{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.025em;font-size:clamp(38px,5.2vw,60px);line-height:1.04;font-weight:800;margin:20px 0;max-width:880px}

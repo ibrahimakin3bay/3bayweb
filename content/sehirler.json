@@ -1,0 +1,68 @@
+[
+  {
+    "sube": "Hatay",
+    "baslik": "Hatay Araç Takip Sistemi ve Araç Kamerası",
+    "seo_baslik": "Hatay Araç Takip Sistemi ve Araç Kamerası | Arvento Antakya | 3 Bay Teknoloji",
+    "aciklama": "Hatay'da Arvento araç takip sistemi, yapay zekâ destekli araç kamerası ve filo yönetimi. Antakya ofisimizde keşif, kurulum ve teknik destek. Hafta içi 09:00–18:00.",
+    "giris": [
+      "Antakya'daki ofisimizden Hatay genelindeki kurum ve işletmelere Arvento araç takip sistemleri, araç içi ve yol kameraları ile filo yönetimi çözümleri sunuyoruz. 15 yıldır bölgede keşiften kuruluma, eğitimden teknik desteğe kadar her adımda müşterilerimizin yanındayız.",
+      "Hatay'da filolar çok farklı işler yapıyor: İskenderun Limanı'na bağlanan lojistik, sınır kapılarından geçen transit taşımacılık, Amik Ovası'nın tarım sevkiyatı ve 2023 depremlerinin ardından süren yeniden yapılanmanın hafriyat ve şantiye araçları. Her birinin ihtiyacı farklı; çözümü filonuzu yerinde inceleyerek birlikte belirliyoruz."
+    ],
+    "sektorler": [
+      { "baslik": "Hafriyat ve şantiye filoları", "aciklama": "Yeniden yapılanma sürecinde kamyon ve iş makinelerinin çalışma saatini, bölge dışı hareketini ve damper durumunu izleyin." },
+      { "baslik": "Liman ve lojistik", "aciklama": "İskenderun hattında ağır vasıta ve dorselerin konumunu, kapı durumunu ve takograf verisini tek panelden takip edin." },
+      { "baslik": "Transit taşımacılık", "aciklama": "Sınır kapılarından geçen taşımalarda rota sapmalarını ve beklemeleri anında görün." },
+      { "baslik": "Belediye ve kamu", "aciklama": "Atık toplama, fen işleri ve toplu taşıma araçlarını birim bazında raporlayın." }
+    ],
+    "sss": [
+      { "soru": "Hatay'da Arvento araç takip sistemini nereden alabilirim?", "cevap": "3 Bay Teknoloji, Arvento Kurumsal İş Ortağı olarak Antakya'daki ofisinde hafta içi 09:00–18:00 arasında hizmet veriyor. Keşif ve demo için formu doldurabilir ya da 0326 502 61 01 numarasından bize ulaşabilirsiniz." },
+      { "soru": "Hatay'daki taksi, dolmuş ve otobüslerde kamera zorunlu mu?", "cevap": "Evet. 19 Ağustos 2025 tarihli yönetmelik değişikliğiyle ticari yolcu taşıyan M2 ve M3 sınıfı araçlar, belediye toplu taşıma araçları, taksi ve taksi dolmuşlarda araç takip sistemi, kamera, görüntü kayıt cihazı ve acil durum butonu zorunlu hale geldi. Tarihler araç model yılına göre değişiyor; ayrıntılar Araç Kamerası Zorunluluğu sayfamızda." },
+      { "soru": "Hafriyat kamyonları ve iş makineleri takip edilebilir mi?", "cevap": "Evet. Konum ve çalışma saatinin yanında damper sensörüyle damperin açık kalması ya da beklenmedik hareketi, bölge tanımlamayla da şantiye dışına çıkış anında bildirilir." },
+      { "soru": "Fiyat neye göre belirleniyor?", "cevap": "Araç sayısına, araç tipine ve seçilen pakete (standart takip, profesyonel takip, yapay zekâ destekli güvenli sürüş sistemi) göre değişir. Filonuzu inceledikten sonra size özel teklif hazırlıyoruz." }
+    ]
+  },
+  {
+    "sube": "Gaziantep",
+    "baslik": "Gaziantep Araç Takip Sistemi ve Araç Kamerası",
+    "seo_baslik": "Gaziantep Araç Takip Sistemi ve Araç Kamerası | Arvento | 3 Bay Teknoloji",
+    "aciklama": "Gaziantep'te Arvento araç takip sistemi, araç içi kamera ve filo yönetimi. Şehitkamil merkez ofisimizde keşif, kurulum ve destek. Hafta içi 09:00–18:00.",
+    "giris": [
+      "Gaziantep, 3 Bay Teknoloji'nin merkez ofisinin bulunduğu şehir. Şehitkamil'deki ofisimizden Gaziantep'in sanayi, ticaret ve kamu filolarına 15 yıldır Arvento araç takip ve filo yönetimi çözümleri sunuyoruz.",
+      "Organize sanayi bölgelerinden çıkan ihracat sevkiyatı, gıda üreticilerinin soğuk zincir taşımaları, personel servisleri ve şehir içi dağıtım araçları Gaziantep'te filo yönetiminin en yoğun olduğu alanlar. Hangi işi yaparsanız yapın, araçlarınızı anlık izlemek, yakıtı kontrol altında tutmak ve sürücülerin güvenliğini artırmak için doğru paketi birlikte seçiyoruz."
+    ],
+    "sektorler": [
+      { "baslik": "Sanayi ve ihracat lojistiği", "aciklama": "Fabrikadan limana ya da sınıra giden ağır vasıtalarda konum, takograf ve yakıt verisini birlikte izleyin." },
+      { "baslik": "Gıda ve soğuk zincir", "aciklama": "Gıda ve ilaç taşımalarında sıcaklık ve nemi 7/24 takip edin; sınır aşıldığında anında uyarı alın." },
+      { "baslik": "Personel ve okul servisleri", "aciklama": "Güzergâh uyumunu, sürüş davranışını ve kamera kayıtlarını tek ekrandan denetleyin." },
+      { "baslik": "Şehir içi dağıtım", "aciklama": "Teslimat araçlarının rotasını, duraklamalarını ve rölanti sürelerini raporlayın." }
+    ],
+    "sss": [
+      { "soru": "Gaziantep'te Arvento bayisi nerede?", "cevap": "3 Bay Teknoloji'nin Gaziantep merkez ofisi 15 Temmuz Mahallesi, Alparslan Türkeş Caddesi No: 112/E/0, Şehitkamil adresinde; hafta içi 09:00–18:00 arasında açık. Telefon: 0342 235 44 44." },
+      { "soru": "Soğuk zincir taşımalarında sıcaklık takibi yapılabiliyor mu?", "cevap": "Evet. Sıcaklık ve nem sensörleri araç takip cihazına bağlanır; değerler panelde anlık görünür ve belirlediğiniz sınır aşıldığında bildirim gönderilir." },
+      { "soru": "Servis araçlarına kamera takmak zorunlu mu?", "cevap": "Ticari yolcu taşıyan M2 ve M3 sınıfı araçlarda araç takip sistemi, kamera, görüntü kayıt cihazı ve acil durum butonu 19 Ağustos 2025 tarihli düzenlemeyle zorunlu hale geldi. Okul servisleri için ayrıca bir geçiş hükmü var; ayrıntıları Araç Kamerası Zorunluluğu sayfamızda bulabilirsiniz." },
+      { "soru": "Yapay zekâ destekli araç kamerası neleri algılıyor?", "cevap": "Araç içi kamera yorgunluk, dikkat dağınıklığı, telefon ve sigara kullanımı ile emniyet kemeri ihlalini; yol kamerası şerit ihlali, takip mesafesi ve çarpışma riskini algılar. Sürücü sesli uyarılır, yönetici anlık bildirim alır." }
+    ]
+  },
+  {
+    "sube": "Malatya",
+    "baslik": "Malatya Araç Takip Sistemi ve Araç Kamerası",
+    "seo_baslik": "Malatya Araç Takip Sistemi ve Araç Kamerası | Arvento | 3 Bay Teknoloji",
+    "aciklama": "Malatya'da Arvento araç takip sistemi, yapay zekâ destekli araç kamerası ve filo yönetimi. Yeşilyurt ofisimizde keşif, kurulum ve teknik destek. Hafta içi 09:00–18:00.",
+    "giris": [
+      "Yeşilyurt'taki Malatya ofisimizden il genelindeki işletme ve kurumlara Arvento araç takip sistemleri ve yapay zekâ destekli araç kameraları sunuyoruz. 15 yıllık bölge deneyimimizle kurulumdan sonra da yanınızdayız.",
+      "Malatya'da kayısı başta olmak üzere tarım ürünlerinin sevkiyatı, şehirlerarası taşımacılık ve deprem sonrası süren yapılaşmanın inşaat filoları araç takibine en çok ihtiyaç duyulan alanlar. Yükün nerede olduğunu, aracın nasıl kullanıldığını ve yakıtın nereye gittiğini tek panelden görmeniz için filonuza uygun çözümü kuruyoruz."
+    ],
+    "sektorler": [
+      { "baslik": "Tarım ürünleri sevkiyatı", "aciklama": "Kayısı ve diğer ürünlerin sevkiyatında araç ve dorse konumunu, kapı açılmalarını ve gerekirse sıcaklık-nemi izleyin." },
+      { "baslik": "Şehirlerarası taşımacılık", "aciklama": "Uzun yolda sürücü yorgunluğunu kamera ile yakalayın; takograf verisini uzaktan indirin." },
+      { "baslik": "İnşaat ve yapılaşma", "aciklama": "Kamyon ve iş makinelerinin çalışma saatlerini, bölge giriş-çıkışlarını ve yakıt tüketimini takip edin." },
+      { "baslik": "Kamu filoları", "aciklama": "Belediye ve kurum araçlarını birim bazında izleyin, periyodik bakımı otomatik hatırlatın." }
+    ],
+    "sss": [
+      { "soru": "Malatya'da araç takip sistemi için kime başvurabilirim?", "cevap": "3 Bay Teknoloji'nin Malatya ofisi Özalper Mahallesi, Turgut Özal Bulvarı No: 19/1, Leventoğlu İş Merkezi, Yeşilyurt adresinde; hafta içi 09:00–18:00 arasında hizmet veriyor. Telefon: 0422 504 32 22." },
+      { "soru": "Uzun yolda sürücü yorgunluğu nasıl tespit ediliyor?", "cevap": "Araç içi kamera sürücünün göz ve baş hareketlerini izler; göz kapanması ya da esneme algılandığında sürücü sesli uyarılır, yöneticiye görüntülü bildirim gider." },
+      { "soru": "Dolmuş ve minibüslerde kamera ne zaman zorunlu?", "cevap": "Kapsamdaki araçlarda zorunluluk model yılına göre kademeli: 2023–2025 modellerde 1 Ocak 2026, 2018–2022 modellerde 1 Ocak 2027, 2017 ve öncesinde 1 Ocak 2028 tarihinden sonraki ilk muayenede aranıyor." },
+      { "soru": "Kurulumdan sonra destek alabilir miyim?", "cevap": "Evet. Kullanım eğitimi, arıza ve servis ihtiyaçlarınız için Malatya ofisimiz ve diğer şubelerimiz hafta içi çalışma saatlerinde yanınızda." }
+    ]
+  }
+]

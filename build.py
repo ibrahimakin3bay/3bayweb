@@ -117,10 +117,14 @@ def bloklar(site, kok):
         paneller.append(f'''<div class="branch" data-panel-of="sube" data-panel="s{i}"{"" if i == 0 else " hidden"}>
 <div class="info"><h3 style="font-size:28px">{e(s["ad"])}</h3><p style="color:var(--muted);line-height:1.6">{e(s["adres"])}</p>
 <a class="tel gt" href="{tel_link(s["telefon"])}">{e(s["telefon"])}</a>{saat}
-<a class="btn btn-deep" style="align-self:flex-start" href="https://www.google.com/maps/search/?api=1&amp;query={q}" rel="noopener" target="_blank">Yol tarifi al</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><a class="btn btn-deep" href="https://www.google.com/maps/search/?api=1&amp;query={q}" rel="noopener" target="_blank">Yol tarifi al</a><a class="gt" style="font-weight:700" href="{kok}{s["sayfa"]}">{e(s["il"])} hizmetlerimiz →</a></div></div>
 <iframe title="{e(s["ad"])} haritası" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={q}&amp;output=embed"></iframe>
 </div>''')
     b["sube_panelleri"] = "\n".join(paneller)
+    b["bolge_kartlari"] = "\n".join(
+        f'''<a class="card" href="{kok}{s["sayfa"]}"><span class="tag">{e(s["il"])}</span><h3>{e(s["il"])} araç takip ve araç kamerası</h3><p>{e(s["adres"])}</p><p style="color:var(--ink);font-weight:600">{e(s["telefon"])} · {e(site.get("calisma_saatleri", ""))}</p><span class="more gt">{e(s["il"])} sayfası →</span></a>'''
+        for s in subeler)
+    b["bolge_linkleri"] = " · ".join(f'<a href="{kok}{s["sayfa"]}">{e(s["il"])} araç takip</a>' for s in subeler) + f' · <a href="{kok}arac-kamerasi-zorunlulugu.html">Kamera zorunluluğu</a>'
 
     # Çözümler
     cozumler = oku_json("cozumler.json")
@@ -197,6 +201,63 @@ def blog_bloklari(liste, kok):
     return {"blog_filtreleri": f'<div class="chips" data-filter="yazilar" style="margin-bottom:24px">{filtre}</div>', "blog_kartlari": kartlar}
 
 
+# ---------- Yapısal veri ----------
+def ld(veri):
+    return f'<script type="application/ld+json">{json.dumps(veri, ensure_ascii=False)}</script>'
+
+
+def yerel_isletme(site, s):
+    taban = site["site_url"].rstrip("/")
+    adres = {"@type": "PostalAddress", "streetAddress": s["sokak"], "addressLocality": s["ilce"],
+             "addressRegion": s["il"], "addressCountry": "TR"}
+    if s.get("posta_kodu"):
+        adres["postalCode"] = s["posta_kodu"]
+    return {"@context": "https://schema.org", "@type": "LocalBusiness",
+            "@id": f'{taban}/{s["sayfa"]}#isletme',
+            "name": f'{site["kisa_ad"]} {s["kisa"]}', "legalName": site["firma"],
+            "description": f'{s["il"]} Arvento araç takip sistemi, araç kamerası ve filo yönetimi. {site["unvan"]}.',
+            "url": f'{taban}/{s["sayfa"]}', "telephone": "+90" + re.sub(r"\D", "", s["telefon"]).lstrip("0"),
+            "image": f"{taban}/assets/logo/3bay-logo-unvan.svg", "logo": f"{taban}/assets/logo/3bay-logo-unvan.svg",
+            "address": adres, "areaServed": {"@type": "AdministrativeArea", "name": s["il"]},
+            "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "18:00"}],
+            "sameAs": [u for u in site["sosyal"].values() if u],
+            "parentOrganization": {"@type": "Organization", "name": site["firma"], "url": taban + "/"}}
+
+
+IL_DE = {"Hatay": "Hatay'da", "Gaziantep": "Gaziantep'te", "Malatya": "Malatya'da"}
+
+
+def sehir_sayfalari(site, ortak, adresler):
+    sablon = (KOK / "sablonlar/sehir.html").read_text(encoding="utf-8")
+    sehirler = oku_json("sehirler.json")
+    subeler = {s["kisa"]: s for s in site["subeler"]}
+    taban = site["site_url"].rstrip("/")
+    for c in sehirler:
+        s = subeler[c["sube"]]
+        q = e(s["adres"]).replace(" ", "+")
+        diger = " · ".join(f'<a href="{o["sayfa"]}">{e(o["il"])} araç takip</a>' for o in site["subeler"] if o is not s)
+        degerler = dict(ortak)
+        degerler.update({
+            "il": e(s["il"]), "il_de": e(c.get("il_de") or IL_DE.get(s["il"], s["il"] + "'de")),
+            "sehir_baslik": e(c["baslik"]), "giris_1": e(c["giris"][0]), "giris_2": e(c["giris"][1]),
+            "sube_ad": e(s["ad"]), "adres": e(s["adres"]), "telefon": e(s["telefon"]), "tel_link": tel_link(s["telefon"]),
+            "saat": e(site.get("calisma_saatleri", "")),
+            "harita_link": f"https://www.google.com/maps/search/?api=1&amp;query={q}",
+            "harita_gomme": f"https://maps.google.com/maps?q={q}&amp;output=embed",
+            "sektor_kartlari": "\n".join(f'<div class="card"><h3>{e(k["baslik"])}</h3><p>{e(k["aciklama"])}</p></div>' for k in c["sektorler"]),
+            "sss": "\n".join(f'<details class="sss"><summary>{e(x["soru"])}</summary><div>{e(x["cevap"])}</div></details>' for x in c["sss"]),
+            "diger_iller": diger,
+        })
+        govde = doldur(sablon, degerler)
+        yolu = [{"@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": taban + "/"},
+                {"@type": "ListItem", "position": 2, "name": c["baslik"], "item": f'{taban}/{s["sayfa"]}'}]
+        meta = {"baslik": c["seo_baslik"], "aciklama": c["aciklama"],
+                "yapisal_veri": ld(yerel_isletme(site, s)) + ld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": yolu})}
+        sayfa_yaz(CIKTI / s["sayfa"], govde, meta, site, ortak, "")
+        adresler.append(s["sayfa"])
+
+
 # ---------- Derleme ----------
 def doldur(sablon, degerler):
     return re.sub(r"\{\{(\w+)\}\}", lambda m: degerler.get(m.group(1), m.group(0)), sablon)
@@ -217,6 +278,12 @@ def sayfa_yaz(yol, govde, meta, site, ortak, kok=""):
         "yapisal_veri": meta.get("yapisal_veri", ""),
     })
     degerler["icerik"] = doldur(govde, degerler)
+    sss = re.findall(r'<details class="sss"><summary>(.*?)</summary><div>(.*?)</div></details>', degerler["icerik"], re.S)
+    if sss:
+        temiz = lambda t: html.unescape(re.sub(r"<[^>]+>", "", t)).strip()
+        faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": temiz(q), "acceptedAnswer": {"@type": "Answer", "text": temiz(a)}} for q, a in sss]}
+        degerler["yapisal_veri"] += ld(faq)
     yol.parent.mkdir(parents=True, exist_ok=True)
     yol.write_text(doldur(layout, degerler), encoding="utf-8")
 
@@ -236,6 +303,7 @@ def main():
     }
     org = {"@context": "https://schema.org", "@type": "Organization", "name": site["firma"], "url": site["site_url"],
            "logo": site["site_url"].rstrip("/") + "/assets/logo/3bay-logo-unvan.svg",
+           "areaServed": [{"@type": "AdministrativeArea", "name": s["il"]} for s in site["subeler"]],
            "sameAs": [u for u in site["sosyal"].values() if u],
            "contactPoint": [{"@type": "ContactPoint", "telephone": "+90" + re.sub(r"\D", "", s["telefon"]).lstrip("0"),
                              "contactType": "sales", "areaServed": "TR", "availableLanguage": "Turkish"} for s in site["subeler"]]}
@@ -250,8 +318,14 @@ def main():
         ortak_s["cta_genel"] = cta("Filonuz için ücretsiz demo", "Filonuzu birlikte inceleyelim, size özel öneriyi hazırlayalım.", kok)
         if sablon.stem == "index":
             meta["yapisal_veri"] = org_json
+        if sablon.stem == "iletisim":
+            meta["yapisal_veri"] = "".join(ld(yerel_isletme(site, s)) for s in site["subeler"])
         sayfa_yaz(CIKTI / sablon.name, govde, meta, site, ortak_s, kok)
         adresler.append(sablon.name)
+
+    ortak_sehir = dict(ortak)
+    ortak_sehir["cta_genel"] = cta("Filonuz için ücretsiz keşif", "Ofisimize gelin ya da sizi ziyaret edelim; filonuza uygun çözümü birlikte belirleyelim.", "")
+    sehir_sayfalari(site, ortak_sehir, adresler)
 
     for y in liste:
         kok = "../"

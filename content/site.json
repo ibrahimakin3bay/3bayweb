@@ -5,7 +5,7 @@
   "site_url": "https://ibrahimakin3bay.github.io/3bayweb",
   "whatsapp": "",
   "eposta": "",
-  "calisma_saatleri": "",
+  "calisma_saatleri": "Hafta içi 09:00–18:00",
   "sosyal": {
     "instagram": "https://www.instagram.com/3baygroup/",
     "facebook": "https://www.facebook.com/3baygroup/",
@@ -18,19 +18,34 @@
       "ad": "Gaziantep (Merkez)",
       "kisa": "Gaziantep",
       "adres": "15 Temmuz Mah. Alparslan Türkeş Cad. No: 112/E/0, 27560 Şehitkamil / Gaziantep",
-      "telefon": "0342 235 44 44"
+      "telefon": "0342 235 44 44",
+      "il": "Gaziantep",
+      "ilce": "Şehitkamil",
+      "sokak": "15 Temmuz Mah. Alparslan Türkeş Cad. No: 112/E/0",
+      "posta_kodu": "27560",
+      "sayfa": "gaziantep-arac-takip.html"
     },
     {
       "ad": "Hatay",
       "kisa": "Hatay",
       "adres": "Akasya Mah. 170. Sokak, 10. Kat D: 1005, 31030 Antakya / Hatay",
-      "telefon": "0326 502 61 01"
+      "telefon": "0326 502 61 01",
+      "il": "Hatay",
+      "ilce": "Antakya",
+      "sokak": "Akasya Mah. 170. Sokak, 10. Kat D: 1005",
+      "posta_kodu": "31030",
+      "sayfa": "hatay-arac-takip.html"
     },
     {
       "ad": "Malatya",
       "kisa": "Malatya",
       "adres": "Özalper Mah. Turgut Özal Blv. No: 19/1, Leventoğlu İş Merkezi D: 2, Yeşilyurt / Malatya",
-      "telefon": "0422 504 32 22"
+      "telefon": "0422 504 32 22",
+      "il": "Malatya",
+      "ilce": "Yeşilyurt",
+      "sokak": "Özalper Mah. Turgut Özal Blv. No: 19/1, Leventoğlu İş Merkezi D: 2",
+      "posta_kodu": "",
+      "sayfa": "malatya-arac-takip.html"
     }
   ],
   "google_form": {
@@ -43,5 +58,6 @@
       "konu": "entry.1366685753",
       "mesaj": ""
     }
-  }
+  },
+  "hizmet_yili": 15
 }

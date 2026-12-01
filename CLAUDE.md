@@ -12,6 +12,7 @@ Site Türkçedir; tüm metinleri Türkçe ve kurumsal ama sade bir dille yaz.
 | `content/cozumler.json` | Çözümler (kategori: Güvenli, Kârlı, Verimli, Yasal, Kamu; isteğe bağlı `baglanti`: kartın gideceği sayfa, yoksa İletişim) | Çözüm ekleme/çıkarma |
 | `content/urunler.json` | Araç takip paketleri ve nesne takibi ürünleri | Paket içeriği değişince |
 | `content/referanslar.json` | Referans kurumlar (tur: Kamu / Özel) | Yeni referans |
+| `content/sehirler.json` | Şehir sayfaları (Hatay, Gaziantep, Malatya): başlık, SEO başlığı, giriş metinleri, sektörler, SSS. Şablon: `sablonlar/sehir.html` | Yerel içerik güncellenince |
 | `content/blog/*.md` | Blog yazıları | Yeni yazı |
 | `sayfalar/*.html` | Sayfa şablonları (her sayfanın düzeni ve sabit metinleri) | Sayfa metni/düzeni değişince |
 | `sablonlar/layout.html` | Tüm sayfalarda ortak üst menü, alt bilgi, `<head>` | Ortak öğe değişince |
@@ -38,6 +39,14 @@ Sitedeki formlar, `content/site.json` → `google_form` ayarındaki Google Form'
 - Formda `firma` sorusu yoksa firma adı, `ad` alanına parantez içinde eklenir; `kaynak` sorusu yoksa kaynak, mesajın başına `[...]` olarak yazılır.
 - `konu` Google Form'da tek seçimli sorudur; sitedeki konu butonlarının `data-value` değerleri formdaki seçeneklerle birebir aynı olmalı (DEMO TALEBİ, CİHAZ TALEBİ, BİLGİ ALMA, GÖRÜŞ VE ÖNERİ). Ana sayfa formu konu olarak DEMO TALEBİ gönderir.
 - `adres`, `ad` ve `telefon` dolu değilse form çalışmaz; ziyaretçiye telefonla ulaşmasını söyler.
+
+## SEO kuralları
+
+- Her sayfanın `baslik` (title) ve `aciklama` (meta description) satırı anahtar kelime içerir: "Arvento", "araç takip", "araç kamerası", şehir adları. Başlık en fazla ~65, açıklama ~160 karakter olsun.
+- Sayfada tek `<h1>` olur. Görsel slogan `<p class="display">`, anahtar kelimeli başlık `<h1 class="kicker">` olarak yazılır.
+- Şehir sayfalarının metinleri birbirinin kopyası olmamalı; her il için özgün içerik yaz.
+- `<details class="sss"><summary>Soru</summary><div>Cevap</div></details>` biçimindeki SSS'lerden FAQPage yapısal verisi otomatik üretilir; şehir sayfaları ve İletişim için LocalBusiness verisi `site.json` şubelerinden üretilir.
+- Mevzuat sayfası (`arac-kamerasi-zorunlulugu.html`) resmi kaynağa dayanır; değişiklik varsa kaynağını doğrulamadan güncelleme ve "Son kontrol" tarihini yenile.
 
 ## Blog yazısı ekleme
 
