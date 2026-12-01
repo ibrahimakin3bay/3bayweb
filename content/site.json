@@ -6,7 +6,6 @@
   "whatsapp": "",
   "eposta": "",
   "calisma_saatleri": "",
-  "form_adresi": "",
   "sosyal": {
     "instagram": "https://www.instagram.com/3baygroup/",
     "facebook": "https://www.facebook.com/3baygroup/",
@@ -33,5 +32,17 @@
       "adres": "Özalper Mah. Turgut Özal Blv. No: 19/1, Leventoğlu İş Merkezi D: 2, Yeşilyurt / Malatya",
       "telefon": "0422 504 32 22"
     }
-  ]
+  ],
+  "google_form": {
+    "adres": "",
+    "alanlar": {
+      "ad": "",
+      "firma": "",
+      "telefon": "",
+      "eposta": "",
+      "konu": "",
+      "mesaj": "",
+      "kaynak": ""
+    }
+  }
 }

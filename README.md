@@ -11,9 +11,9 @@ Arvento Kurumsal İş Ortağı 3 Bay Teknoloji'nin tanıtım sitesi.
 1. **Settings → Pages → Build and deployment → Source:** "GitHub Actions" seçin.
 2. Sitenin adresi: `https://ibrahimakin3bay.github.io/3bayweb/`
 
-## Formu e-postaya bağlama
+## İletişim formu
 
-İletişim formları statik sitede kendi başına e-posta gönderemez. Ücretsiz bir form hizmeti (ör. Formspree) hesabı açıp size verilen adresi `content/site.json` içindeki `form_adresi` alanına yazın. Boş kalırsa form, ziyaretçiye telefonla ulaşmasını söyler.
+Sitedeki formlar bir Google Form'a bağlanır; yanıtlar Google Formlar'da toplanır, e-posta bildirimi Formlar'ın **Yanıtlar → ⋮ → Yeni yanıtlar için e-posta bildirimi al** ayarından açılır. Bağlantı bilgileri `content/site.json` → `google_form` içindedir (ayrıntı: `CLAUDE.md`).
 
 ## Yerelde derleme
 

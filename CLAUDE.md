@@ -8,7 +8,7 @@ Site Türkçedir; tüm metinleri Türkçe ve kurumsal ama sade bir dille yaz.
 
 | Yol | Ne içerir | Ne zaman düzenlenir |
 |---|---|---|
-| `content/site.json` | Firma adı, telefonlar, şubeler, sosyal medya, WhatsApp, çalışma saatleri, form adresi, site adresi | İletişim bilgisi değişince |
+| `content/site.json` | Firma adı, telefonlar, şubeler, sosyal medya, WhatsApp, çalışma saatleri, Google Form bağlantısı, site adresi | İletişim bilgisi değişince |
 | `content/cozumler.json` | Sektörel çözümler (kategori: Kamu, Güvenli, Kârlı, Verimli, Yasal) | Çözüm ekleme/çıkarma |
 | `content/urunler.json` | Araç takip paketleri ve nesne takibi ürünleri | Paket içeriği değişince |
 | `content/referanslar.json` | Referans kurumlar (tur: Kamu / Özel) | Yeni referans |
@@ -28,7 +28,14 @@ Site Türkçedir; tüm metinleri Türkçe ve kurumsal ama sade bir dille yaz.
 4. Doğrulanmamış rakam, ödül, müşteri adı veya iddia ekleme. Arvento'ya ait rakamları "Arvento beyanı" diye belirt.
 5. Tasarım dili: Aurora paleti (mor #7B3BFF → mavi #3D6BFF → turkuaz #13BFD9 geçişi, koyu zemin #150A3D). Yeni renk ekleme; `style.css`'teki sınıfları (`.card`, `.chip`, `.btn`, `.hero`, `.section`, `.flow`, `.gt`) kullan.
 6. Commit mesajları Türkçe ve kısa olsun (ör. "Hatay şubesi telefonu güncellendi").
-7. Kişisel veri, şifre, API anahtarı ya da gizli form anahtarı depoya yazma. (Formspree/Web3Forms form adresi herkese açık olacak şekilde tasarlanmıştır; o eklenebilir.)
+7. Kişisel veri, şifre ya da API anahtarı depoya yazma.
+
+## İletişim formu (Google Form)
+
+Sitedeki formlar, `content/site.json` → `google_form` ayarındaki Google Form'a arka planda gönderilir; yanıtlar Google Formlar'da (ve bağlı E-Tablo'da) toplanır.
+- `adres`: Formun `.../formResponse` adresi (`/viewform` verilirse derleyici kendisi çevirir).
+- `alanlar`: Sitedeki alan adlarının (`ad`, `firma`, `telefon`, `eposta`, `konu`, `mesaj`, `kaynak`) Google Form'daki `entry.123456789` kimlikleri. Kimlikler, formun "Önceden doldurulmuş bağlantı" adresinden okunur.
+- `adres`, `ad` ve `telefon` dolu değilse form çalışmaz; ziyaretçiye telefonla ulaşmasını söyler.
 
 ## Blog yazısı ekleme
 

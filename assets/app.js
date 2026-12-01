@@ -107,11 +107,18 @@
       if (!action) { say('Form henüz bağlanmadı. Lütfen bizi telefonla ya da WhatsApp üzerinden arayın.', true); return; }
       const data = Object.fromEntries(new FormData(form));
       $$('.chip[aria-pressed="true"]', form).forEach(c => { data[c.parentElement.dataset.field || 'secim'] = c.dataset.value; });
+      delete data.kvkk;
+      // Google Form: site alan adlarını entry.XXXX kimliklerine çevirip arka planda gönder
+      const alanlar = JSON.parse(form.dataset.alanlar || '{}');
+      const govde = new URLSearchParams();
+      Object.entries(data).forEach(([k, v]) => { if (alanlar[k] && v) govde.append(alanlar[k], v); });
+      const btn = $('button[type=submit]', form);
+      btn.disabled = true;
       try {
-        const r = await fetch(action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-        if (!r.ok) throw new Error();
+        // Google Forms CORS yanıtı vermez; no-cors ile gönderilir, yanıt okunamaz ama kayıt düşer.
+        await fetch(action, { method: 'POST', mode: 'no-cors', body: govde });
         form.hidden = true; say('Teşekkürler, talebiniz alındı. En kısa sürede sizi arayacağız.');
-      } catch { say('Gönderilemedi. Lütfen telefonla ulaşın.', true); }
+      } catch { btn.disabled = false; say('Gönderilemedi. Lütfen telefonla ulaşın.', true); }
     });
     // form içindeki tek seçimli çipler
     $$('[data-field]', form).forEach(g => {

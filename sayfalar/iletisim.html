@@ -15,7 +15,7 @@ aciklama: 3 Bay Teknoloji ile iletişime geçin. Ücretsiz demo ve keşif talebi
 <div>
 <div class="card" style="padding:36px;box-shadow:0 30px 70px rgba(0,0,0,.3);border:0;color:var(--ink)">
 <h2 style="font-size:26px;font-weight:800">Mesaj gönderin</h2>
-<form class="form" data-form action="{{form_adresi}}" method="post">
+<form class="form" data-form data-alanlar="{{form_alanlari}}" action="{{form_adresi}}" method="post">
 <input type="hidden" name="kaynak" value="İletişim formu">
 <div class="two"><label>Ad Soyad<input type="text" name="ad" required autocomplete="name"></label><label>Firma / Kurum<input type="text" name="firma" autocomplete="organization"></label></div>
 <div class="two"><label>Telefon<input type="tel" name="telefon" required autocomplete="tel" placeholder="05XX XXX XX XX"></label><label>E-posta<input type="email" name="eposta" autocomplete="email"></label></div>

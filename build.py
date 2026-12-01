@@ -96,7 +96,13 @@ def bloklar(site, kok):
     else:
         b["whatsapp_buton"] = ""
         b["whatsapp_link"] = ""
-    b["form_adresi"] = e(site.get("form_adresi", ""))
+    gf = site.get("google_form") or {}
+    adres = (gf.get("adres") or "").strip()
+    if adres and "/viewform" in adres:
+        adres = adres.split("/viewform")[0] + "/formResponse"
+    alanlar = {k: v for k, v in (gf.get("alanlar") or {}).items() if v}
+    b["form_adresi"] = e(adres) if alanlar.get("ad") and alanlar.get("telefon") else ""
+    b["form_alanlari"] = e(json.dumps(alanlar, ensure_ascii=False))
     b["calisma_saatleri"] = e(site["calisma_saatleri"]) if site.get("calisma_saatleri") else ""
 
     # Şubeler
