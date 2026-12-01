@@ -35,6 +35,8 @@ Site Türkçedir; tüm metinleri Türkçe ve kurumsal ama sade bir dille yaz.
 Sitedeki formlar, `content/site.json` → `google_form` ayarındaki Google Form'a arka planda gönderilir; yanıtlar Google Formlar'da (ve bağlı E-Tablo'da) toplanır.
 - `adres`: Formun `.../formResponse` adresi (`/viewform` verilirse derleyici kendisi çevirir).
 - `alanlar`: Sitedeki alan adlarının (`ad`, `firma`, `telefon`, `eposta`, `konu`, `mesaj`, `kaynak`) Google Form'daki `entry.123456789` kimlikleri. Kimlikler, formun "Önceden doldurulmuş bağlantı" adresinden okunur.
+- Formda `firma` sorusu yoksa firma adı, `ad` alanına parantez içinde eklenir; `kaynak` sorusu yoksa kaynak, mesajın başına `[...]` olarak yazılır.
+- `konu` Google Form'da tek seçimli sorudur; sitedeki konu butonlarının `data-value` değerleri formdaki seçeneklerle birebir aynı olmalı (DEMO TALEBİ, CİHAZ TALEBİ, BİLGİ ALMA, GÖRÜŞ VE ÖNERİ). Ana sayfa formu konu olarak DEMO TALEBİ gönderir.
 - `adres`, `ad` ve `telefon` dolu değilse form çalışmaz; ziyaretçiye telefonla ulaşmasını söyler.
 
 ## Blog yazısı ekleme

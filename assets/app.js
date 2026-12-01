@@ -110,6 +110,10 @@
       delete data.kvkk;
       // Google Form: site alan adlarını entry.XXXX kimliklerine çevirip arka planda gönder
       const alanlar = JSON.parse(form.dataset.alanlar || '{}');
+      // Formda ayrı soru yoksa: firma adın yanına, kaynak mesajın başına eklenir
+      if (!alanlar.firma && data.firma) data.ad = `${data.ad} (${data.firma})`;
+      if (!alanlar.kaynak && data.kaynak) data.mesaj = `[${data.kaynak}] ${data.mesaj || ''}`.trim();
+      if (!data.konu && alanlar.konu) data.konu = 'DEMO TALEBİ';
       const govde = new URLSearchParams();
       Object.entries(data).forEach(([k, v]) => { if (alanlar[k] && v) govde.append(alanlar[k], v); });
       const btn = $('button[type=submit]', form);

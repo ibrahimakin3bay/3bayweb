@@ -34,15 +34,14 @@
     }
   ],
   "google_form": {
-    "adres": "",
+    "adres": "https://docs.google.com/forms/d/e/1FAIpQLSdn5M90Ijf3LKy95KPn1omz-k6_7FkXIRzDTmbGyn7WPKREsg/formResponse",
     "alanlar": {
       "ad": "",
       "firma": "",
       "telefon": "",
       "eposta": "",
       "konu": "",
-      "mesaj": "",
-      "kaynak": ""
+      "mesaj": ""
     }
   }
 }
