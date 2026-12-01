@@ -231,9 +231,11 @@ def main():
     bugun = datetime.date.today()
     ortak = {
         "firma": e(site["firma"]), "kisa_ad": e(site["kisa_ad"]), "unvan": e(site["unvan"]),
-        "yil": str(bugun.year), "surum": bugun.strftime("%Y%m%d"),
+        "yil": str(bugun.year), "surum": bugun.strftime("%Y%m%d%H%M"),
+        "site_url": e(site["site_url"].rstrip("/")),
     }
     org = {"@context": "https://schema.org", "@type": "Organization", "name": site["firma"], "url": site["site_url"],
+           "logo": site["site_url"].rstrip("/") + "/assets/logo/3bay-logo.svg",
            "sameAs": [u for u in site["sosyal"].values() if u],
            "contactPoint": [{"@type": "ContactPoint", "telephone": "+90" + re.sub(r"\D", "", s["telefon"]).lstrip("0"),
                              "contactType": "sales", "areaServed": "TR", "availableLanguage": "Turkish"} for s in site["subeler"]]}
