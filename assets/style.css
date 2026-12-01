@@ -200,3 +200,4 @@ button,input,textarea,select{font:inherit}
 .wa{position:fixed;right:24px;bottom:24px;z-index:60;width:58px;height:58px;border-radius:999px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(40,20,120,.35)}
 .placeholder{color:var(--muted-2);font-size:13px}
 @media (max-width:600px){.cam-alert{padding:8px 12px;left:8px;right:8px;bottom:8px}.cam-alert [data-cam-desc]{display:none}.cam-label{top:8px;right:8px;font-size:11px;padding:4px 10px}}
+.tag.flow{background:var(--grad);background-size:220% 220%;color:#fff}
