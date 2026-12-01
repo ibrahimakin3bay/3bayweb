@@ -1,0 +1,45 @@
+---
+baslik: İletişim | Gaziantep, Hatay, Malatya Şubeleri | 3 Bay Teknoloji
+aciklama: 3 Bay Teknoloji ile iletişime geçin. Ücretsiz demo ve keşif talebi, şube adresleri ve telefonları.
+---
+<section class="hero">
+<div class="blob a" style="width:520px;height:520px;left:-140px;top:-180px"></div>
+<div class="blob b" style="width:440px;height:440px;right:-60px;top:80px"></div>
+<div class="blob c" style="width:380px;height:380px;left:35%;bottom:-220px"></div>
+<div class="wrap hero-split" style="align-items:flex-start">
+<div>
+<h1>Hadi <span class="gl">konuşalım.</span></h1>
+<p class="lead">Filonuza uygun çözümü birlikte belirleyelim. Formu doldurun ya da bize doğrudan yazın.</p>
+<div style="display:flex;flex-direction:column;gap:10px;max-width:440px;margin-top:24px">{{whatsapp_link}}{{iletisim_sosyal}}</div>
+</div>
+<div>
+<div class="card" style="padding:36px;box-shadow:0 30px 70px rgba(0,0,0,.3);border:0;color:var(--ink)">
+<h2 style="font-size:26px;font-weight:800">Mesaj gönderin</h2>
+<form class="form" data-form action="{{form_adresi}}" method="post">
+<input type="hidden" name="kaynak" value="İletişim formu">
+<div class="two"><label>Ad Soyad<input type="text" name="ad" required autocomplete="name"></label><label>Firma / Kurum<input type="text" name="firma" autocomplete="organization"></label></div>
+<div class="two"><label>Telefon<input type="tel" name="telefon" required autocomplete="tel" placeholder="05XX XXX XX XX"></label><label>E-posta<input type="email" name="eposta" autocomplete="email"></label></div>
+<div style="font-size:13px;font-weight:600">İlgilendiğiniz konu
+<div class="chips" data-field="konu" style="margin-top:8px">
+<button type="button" class="chip" data-value="Araç takip" aria-pressed="true">Araç takip</button>
+<button type="button" class="chip" data-value="Güvenli sürüş kamerası" aria-pressed="false">Güvenli sürüş kamerası</button>
+<button type="button" class="chip" data-value="Kamu / belediye" aria-pressed="false">Kamu / belediye</button>
+<button type="button" class="chip" data-value="Teknik destek" aria-pressed="false">Teknik destek</button>
+</div></div>
+<label>Mesajınız<textarea name="mesaj" rows="4"></textarea></label>
+<label class="consent"><input type="checkbox" name="kvkk" required><span><a href="kvkk.html">KVKK Aydınlatma Metni</a>'ni okudum, onaylıyorum.</span></label>
+<button class="btn flow" type="submit" style="align-self:flex-start">Gönder</button>
+</form>
+<p class="form-msg" role="status" hidden></p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section tint">
+<div class="wrap">
+<h2>Şubelerimiz</h2>
+<div class="chips" data-tabs="sube" role="tablist" style="margin-bottom:24px">{{sube_sekmeleri}}</div>
+{{sube_panelleri}}
+</div>
+</section>

@@ -1,0 +1,26 @@
+{
+  "paketler": [
+    {
+      "ad": "Standart Araç Takip",
+      "ozet": "Temel ihtiyaçlar için hızlı ve ekonomik başlangıç.",
+      "ozellikler": ["Anlık konum ve rota geçmişi", "Hız ve rölanti uyarıları", "Mobil uygulama", "Temel raporlar"],
+      "one_cikan": false
+    },
+    {
+      "ad": "Profesyonel Araç Takip",
+      "ozet": "Büyüyen filolar için tam kontrol.",
+      "ozellikler": ["Standart paketin tümü", "CANbus ile yakıt ve motor verisi", "Sürücü tanıma", "Bakım planlama ve detaylı raporlar"],
+      "one_cikan": true
+    },
+    {
+      "ad": "Güvenli Sürüş Kamerası",
+      "ozet": "Araç içi ve yol kamerası, yapay zekâ destekli algılama.",
+      "ozellikler": ["Yorgunluk ve telefon algılama", "Çarpışma ve şerit uyarısı", "1080p olay kaydı", "Canlı izleme"],
+      "one_cikan": false
+    }
+  ],
+  "nesne_takibi": [
+    { "ad": "Konteyner Takip Paketi", "ozet": "Konteyner, iş makinesi ve ekipmanların yerini ve hareketini uzaktan izleyin.", "not": "" },
+    { "ad": "Treyki Mini", "ozet": "Değerli eşyalar için cep boyutunda takip cihazı. Mobil uygulamadan tanımlanır.", "not": "Kutu içeriği: cihaz, USB şarj kablosu, kurulum ve kullanım kılavuzu." }
+  ]
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{baslik}}</title>
+<meta name="description" content="{{aciklama}}">
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="{{kisa_ad}}">
+<meta property="og:title" content="{{baslik}}">
+<meta property="og:description" content="{{aciklama}}">
+<meta property="og:url" content="{{canonical}}">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#150A3D">
+<link rel="icon" href="{{kok}}assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{kok}}assets/style.css?v={{surum}}">
+{{yapisal_veri}}
+</head>
+<body>
+<a class="sr-only" href="#icerik">İçeriğe geç</a>
+<header class="site-header">
+<div class="wrap" style="position:relative">
+<a class="logo" href="{{kok}}index.html" aria-label="{{kisa_ad}} ana sayfa"><span class="logo-mark flow">3B</span>{{kisa_ad}}</a>
+<nav class="nav" aria-label="Ana menü">
+{{menu}}
+</nav>
+<div class="head-right">
+{{sosyal_ikonlar}}
+<a class="btn flow" href="{{kok}}iletisim.html" style="margin-left:10px;padding:10px 18px;font-size:14px">Demo İste</a>
+<button class="menu-btn" aria-label="Menüyü aç" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div>
+</header>
+<main id="icerik">
+{{icerik}}
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<span>© {{yil}} {{firma}} · {{unvan}}</span>
+<nav aria-label="Alt menü">
+<a href="{{kok}}kvkk.html">KVKK</a>
+<a href="{{kok}}cerez-politikasi.html">Çerez Politikası</a>
+{{alt_sosyal}}
+</nav>
+</div>
+</footer>
+{{whatsapp_buton}}
+<script src="{{kok}}assets/app.js?v={{surum}}" defer></script>
+</body>
+</html>

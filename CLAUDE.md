@@ -1,0 +1,58 @@
+# 3 Bay Teknoloji web sitesi — Claude için çalışma talimatları
+
+Bu depo 3 Bay Teknoloji'nin (Arvento Kurumsal İş Ortağı) tanıtım sitesidir.
+`main` dalına yapılan her push, GitHub Actions ile siteyi derleyip GitHub Pages'e yayınlar.
+Site Türkçedir; tüm metinleri Türkçe ve kurumsal ama sade bir dille yaz.
+
+## Yapı
+
+| Yol | Ne içerir | Ne zaman düzenlenir |
+|---|---|---|
+| `content/site.json` | Firma adı, telefonlar, şubeler, sosyal medya, WhatsApp, çalışma saatleri, form adresi, site adresi | İletişim bilgisi değişince |
+| `content/cozumler.json` | Sektörel çözümler (kategori: Kamu, Güvenli, Kârlı, Verimli, Yasal) | Çözüm ekleme/çıkarma |
+| `content/urunler.json` | Araç takip paketleri ve nesne takibi ürünleri | Paket içeriği değişince |
+| `content/referanslar.json` | Referans kurumlar (tur: Kamu / Özel) | Yeni referans |
+| `content/blog/*.md` | Blog yazıları | Yeni yazı |
+| `sayfalar/*.html` | Sayfa şablonları (her sayfanın düzeni ve sabit metinleri) | Sayfa metni/düzeni değişince |
+| `sablonlar/layout.html` | Tüm sayfalarda ortak üst menü, alt bilgi, `<head>` | Ortak öğe değişince |
+| `assets/style.css`, `assets/app.js` | Tasarım (Aurora paleti) ve etkileşimler | Görsel/etkileşim değişince |
+| `build.py` | Derleyici (yalnızca Python standart kütüphanesi) | Nadiren |
+
+`_site/` derleme çıktısıdır; depoya eklenmez, elle düzenlenmez.
+
+## Çalışma kuralları
+
+1. Değişiklikten sonra mutlaka `python3 build.py` çalıştır. Hata verirse (ör. "Doldurulmamış alanlar") düzelt, sonra commit et.
+2. İçerik değişikliklerini önce `content/` dosyalarında yap; aynı bilgiyi şablonlara elle kopyalama.
+3. Şablonlarda `{{alan_adi}}` yer tutucuları `build.py` tarafından doldurulur. Yeni bir yer tutucu eklersen `build.py`'de karşılığını da ekle.
+4. Doğrulanmamış rakam, ödül, müşteri adı veya iddia ekleme. Arvento'ya ait rakamları "Arvento beyanı" diye belirt.
+5. Tasarım dili: Aurora paleti (mor #7B3BFF → mavi #3D6BFF → turkuaz #13BFD9 geçişi, koyu zemin #150A3D). Yeni renk ekleme; `style.css`'teki sınıfları (`.card`, `.chip`, `.btn`, `.hero`, `.section`, `.flow`, `.gt`) kullan.
+6. Commit mesajları Türkçe ve kısa olsun (ör. "Hatay şubesi telefonu güncellendi").
+7. Kişisel veri, şifre, API anahtarı ya da gizli form anahtarı depoya yazma. (Formspree/Web3Forms form adresi herkese açık olacak şekilde tasarlanmıştır; o eklenebilir.)
+
+## Blog yazısı ekleme
+
+`content/blog/` içine `kisa-baslik.md` adıyla dosya oluştur:
+
+```
+---
+baslik: Yazının başlığı
+tarih: 2026-12-15
+kategori: Güvenli Sürüş
+ozet: Listede görünecek bir-iki cümlelik özet.
+taslak: hayır
+---
+Paragraf metni...
+
+## Ara başlık
+
+- madde
+```
+
+`taslak: evet` olan yazılar yayınlanmaz. Kategoriler: Güvenli Sürüş, Yakıt, Mevzuat, Kamu, Sahadan (gerekirse yenisi açılabilir).
+Desteklenen biçim: `## başlık`, `- liste`, `**kalın**`, `[metin](adres)` ve paragraflar.
+
+## Alan adı
+
+Site şu an `https://ibrahimakin3bay.github.io/3bayweb` adresinde. 3bayteknoloji.com'a geçildiğinde:
+`content/site.json` içindeki `site_url` değerini `https://3bayteknoloji.com` yap ve depo köküne içinde yalnızca `3bayteknoloji.com` yazan bir `CNAME` dosyası ekle.

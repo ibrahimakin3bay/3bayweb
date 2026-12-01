@@ -1,0 +1,12 @@
+[
+  { "ad": "T.C. Sağlık Bakanlığı", "tur": "Kamu" },
+  { "ad": "T.C. Ticaret Bakanlığı", "tur": "Kamu" },
+  { "ad": "Bursa Büyükşehir Belediyesi", "tur": "Kamu" },
+  { "ad": "Kahramanmaraş Büyükşehir Belediyesi", "tur": "Kamu" },
+  { "ad": "İstanbul Toplu Taşımacılar Birliği", "tur": "Özel" },
+  { "ad": "Kamil Koç", "tur": "Özel" },
+  { "ad": "MNG Kargo", "tur": "Özel" },
+  { "ad": "Socar", "tur": "Özel" },
+  { "ad": "Acunmedya", "tur": "Özel" },
+  { "ad": "Massar Solutions", "tur": "Özel" }
+]

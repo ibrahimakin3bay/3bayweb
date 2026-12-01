@@ -1,0 +1,37 @@
+{
+  "firma": "3 Bay Teknoloji ve Bilişim Sistemleri",
+  "kisa_ad": "3 Bay Teknoloji",
+  "unvan": "Arvento Kurumsal İş Ortağı",
+  "site_url": "https://ibrahimakin3bay.github.io/3bayweb",
+  "whatsapp": "",
+  "eposta": "",
+  "calisma_saatleri": "",
+  "form_adresi": "",
+  "sosyal": {
+    "instagram": "https://www.instagram.com/3baygroup/",
+    "facebook": "https://www.facebook.com/3baygroup/",
+    "x": "https://x.com/3_bay",
+    "linkedin": "",
+    "youtube": ""
+  },
+  "subeler": [
+    {
+      "ad": "Gaziantep (Merkez)",
+      "kisa": "Gaziantep",
+      "adres": "15 Temmuz Mah. Alparslan Türkeş Cad. No: 112/E/0, 27560 Şehitkamil / Gaziantep",
+      "telefon": "0342 235 44 44"
+    },
+    {
+      "ad": "Hatay",
+      "kisa": "Hatay",
+      "adres": "Akasya Mah. 170. Sokak, 10. Kat D: 1005, 31030 Antakya / Hatay",
+      "telefon": "0326 502 61 01"
+    },
+    {
+      "ad": "Malatya",
+      "kisa": "Malatya",
+      "adres": "Özalper Mah. Turgut Özal Blv. No: 19/1, Leventoğlu İş Merkezi D: 2, Yeşilyurt / Malatya",
+      "telefon": "0422 504 32 22"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+[
+  { "kategori": "Kamu", "baslik": "Mobil Atık Takip Sistemi", "aciklama": "Çöp toplama araçlarının güzergâhını, konteyner boşaltmalarını ve hizmet saatlerini izleyin." },
+  { "kategori": "Kamu", "baslik": "Halk Otobüsleri ve Toplu Taşıma", "aciklama": "Hat, sefer ve durak uyumunu takip edin; yolcuya doğru bilgi verin." },
+  { "kategori": "Kamu", "baslik": "Acil Durum Operasyon Yönetimi", "aciklama": "Ambulans ve kurtarma araçlarını en yakın göreve yönlendirin." },
+  { "kategori": "Kamu", "baslik": "Yangın Yönetim Sistemi", "aciklama": "İtfaiye araçlarının konumu ve müdahale sürelerini tek ekrandan yönetin." },
+  { "kategori": "Güvenli", "baslik": "Güvenli ve Ekonomik Sürüş", "aciklama": "Hız, ani fren ve rölanti gibi davranışları puanlayın; yakıtı ve riski birlikte düşürün." },
+  { "kategori": "Güvenli", "baslik": "Servis Araçları Takip ve Kontrol", "aciklama": "Okul ve personel servislerinde güzergâh, saat ve sürücü davranışını denetleyin." },
+  { "kategori": "Kârlı", "baslik": "Yakıt Yönetimi ve Güvenlik", "aciklama": "Yakıt seviyesi, şüpheli boşaltma ve tüketim farklarını anında görün." },
+  { "kategori": "Kârlı", "baslik": "Filo Periyodik Bakım ve Servis", "aciklama": "Kilometreye göre bakım hatırlatmaları; sigorta, muayene ve sözleşmeler tek yerde." },
+  { "kategori": "Verimli", "baslik": "Soğuk Zincir Takip Sistemi", "aciklama": "Gıda ve ilaç taşımalarında sıcaklık ve nemi anlık izleyin, sınır aşımında uyarı alın." },
+  { "kategori": "Yasal", "baslik": "Arvento Takograf Çözümleri", "aciklama": "Takograf verilerini uzaktan indirin, sürüş ve dinlenme sürelerini otomatik kontrol edin." },
+  { "kategori": "Yasal", "baslik": "Transit Geçiş Kontrol Sistemi", "aciklama": "Transit taşımalarda araçların güzergâh ve süre uyumunu izleyin." }
+]
