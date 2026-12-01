@@ -9,7 +9,7 @@ Site Türkçedir; tüm metinleri Türkçe ve kurumsal ama sade bir dille yaz.
 | Yol | Ne içerir | Ne zaman düzenlenir |
 |---|---|---|
 | `content/site.json` | Firma adı, telefonlar, şubeler, sosyal medya, WhatsApp, çalışma saatleri, Google Form bağlantısı, site adresi | İletişim bilgisi değişince |
-| `content/cozumler.json` | Sektörel çözümler (kategori: Kamu, Güvenli, Kârlı, Verimli, Yasal) | Çözüm ekleme/çıkarma |
+| `content/cozumler.json` | Çözümler (kategori: Güvenli, Kârlı, Verimli, Yasal, Kamu; isteğe bağlı `baglanti`: kartın gideceği sayfa, yoksa İletişim) | Çözüm ekleme/çıkarma |
 | `content/urunler.json` | Araç takip paketleri ve nesne takibi ürünleri | Paket içeriği değişince |
 | `content/referanslar.json` | Referans kurumlar (tur: Kamu / Özel) | Yeni referans |
 | `content/blog/*.md` | Blog yazıları | Yeni yazı |

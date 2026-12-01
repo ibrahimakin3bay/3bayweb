@@ -129,7 +129,7 @@ def bloklar(site, kok):
         f'<button class="chip" data-value="{e(k)}" aria-pressed="{"true" if k == "Tümü" else "false"}">{e(k)}</button>' for k in kategoriler)
     b["cozum_sayisi"] = str(len(cozumler))
     b["cozum_kartlari"] = "\n".join(
-        f'''<a class="card" data-cat="{e(c["kategori"])}" href="{kok}iletisim.html"><span class="tag">{e(c["kategori"])}</span><h3>{e(c["baslik"])}</h3><p>{e(c["aciklama"])}</p><span class="more gt">Teklif al →</span></a>'''
+        f'''<a class="card" data-cat="{e(c["kategori"])}" href="{kok}{e(c.get("baglanti", "iletisim.html"))}"><span class="tag">{e(c["kategori"])}</span><h3>{e(c["baslik"])}</h3><p>{e(c["aciklama"])}</p><span class="more gt">{"İncele" if c.get("baglanti") else "Teklif al"} →</span></a>'''
         for c in cozumler)
 
     # Ürünler
