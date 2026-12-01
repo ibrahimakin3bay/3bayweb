@@ -80,14 +80,14 @@ button,input,textarea,select{font:inherit}
 .note-light{font-size:13px;color:rgba(255,255,255,.7);margin-top:18px}
 
 /* AI demo */
-.cam{position:relative;background:rgba(8,6,20,.55);border:1px solid rgba(255,255,255,.16);border-radius:22px;height:340px;overflow:hidden;backdrop-filter:blur(8px)}
-.cam-label{position:absolute;top:16px;left:16px;display:flex;gap:8px;align-items:center;color:rgba(255,255,255,.8);font-size:12px;font-weight:600}
+.cam{position:relative;background:#0b0818;border:1px solid rgba(255,255,255,.16);border-radius:22px;aspect-ratio:16/9;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.cam-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s ease}
+.cam-img.fade{opacity:.15}
+.cam-label{position:absolute;top:12px;right:12px;display:flex;gap:8px;align-items:center;color:#fff;font-size:12px;font-weight:600;background:rgba(8,6,20,.72);padding:6px 12px;border-radius:999px}
 .cam-label i{width:8px;height:8px;border-radius:9px;background:#FF4D6D}
-.cam-res{position:absolute;top:16px;right:16px;color:rgba(255,255,255,.6);font-size:12px}
-.cam-box{position:absolute;border:2px solid #FFB020;border-radius:12px;transition:all .35s ease}
-.cam-alert{position:absolute;left:16px;right:16px;bottom:16px;background:#fff;color:var(--ink);border-radius:14px;padding:14px 16px;display:flex;gap:14px;align-items:center}
+.cam-alert{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(255,255,255,.96);color:var(--ink);border-radius:14px;padding:11px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .cam-dot{width:12px;height:12px;flex:none;border-radius:9px;background:#FFB020}
-.cam-alert strong{display:block;font-size:15px}.cam-alert span{font-size:13px;color:var(--muted)}
+.cam-alert strong{display:block;font-size:14px}.cam-alert span{font-size:13px;color:var(--muted)}
 
 /* Bölümler */
 .section{padding:88px 0}
@@ -194,3 +194,4 @@ button,input,textarea,select{font:inherit}
 .site-footer nav a{color:var(--muted)}
 .wa{position:fixed;right:24px;bottom:24px;z-index:60;width:58px;height:58px;border-radius:999px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(40,20,120,.35)}
 .placeholder{color:var(--muted-2);font-size:13px}
+@media (max-width:600px){.cam-alert{padding:8px 12px;left:8px;right:8px;bottom:8px}.cam-alert [data-cam-desc]{display:none}.cam-label{top:8px;right:8px;font-size:11px;padding:4px 10px}}

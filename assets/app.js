@@ -33,23 +33,33 @@
     }));
   });
 
-  // Güvenli sürüş canlı demo
+  // Güvenli sürüş canlı demo: gerçek kamera görüntüleri, kendiliğinden sırayla döner
   const cam = $('[data-cam]');
   if (cam) {
-    const box = $('.cam-box', cam), dot = $('.cam-dot', cam);
+    const img = $('.cam-img', cam), dot = $('.cam-dot', cam);
     const chips = $$('[data-event]');
+    chips.forEach(c => { const p = new Image(); p.src = c.dataset.img; });  // önceden yükle
+    let i = 0, timer = null;
     const show = chip => {
+      i = chips.indexOf(chip);
       chips.forEach(c => c.setAttribute('aria-pressed', c === chip));
-      const [l, t, w, h] = chip.dataset.box.split(',');
+      if (!img.src.endsWith(chip.dataset.img)) {
+        img.classList.add('fade');
+        setTimeout(() => { img.src = chip.dataset.img; img.alt = 'Kamera görüntüsü: ' + chip.dataset.alert; img.classList.remove('fade'); }, 180);
+      }
       const col = chip.dataset.col;
-      Object.assign(box.style, { left: l + '%', top: t + '%', width: w + '%', height: h + '%', borderColor: col, boxShadow: `0 0 24px ${col}88` });
       dot.style.background = col; dot.style.boxShadow = `0 0 0 5px ${col}33`;
       $('[data-cam-name]', cam).textContent = chip.dataset.cam;
       $('[data-cam-alert]', cam).textContent = chip.dataset.alert;
       $('[data-cam-desc]', cam).textContent = chip.dataset.desc;
     };
-    chips.forEach(c => c.addEventListener('click', () => show(c)));
+    const stop = () => { clearInterval(timer); timer = null; };
+    chips.forEach(c => c.addEventListener('click', () => { stop(); show(c); }));
     if (chips[0]) show(chips[0]);
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!calm) {
+      timer = setInterval(() => { if (!document.hidden) show(chips[(i + 1) % chips.length]); }, 4500);
+    }
   }
 
   // Tasarruf hesaplayıcı
