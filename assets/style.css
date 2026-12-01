@@ -188,6 +188,9 @@ button,input,textarea,select{font:inherit}
 .prose{max-width:760px;line-height:1.75;color:#2B2846}
 .prose h2{font-size:24px;margin:28px 0 10px}
 .prose p{margin:0 0 14px}
+.prose ul{padding-left:22px;margin:0 0 14px}
+.prose li{margin-bottom:6px}
+.prose a{color:var(--primary);text-decoration:underline}
 
 /* Alt bilgi */
 .site-footer{border-top:1px solid var(--line)}
