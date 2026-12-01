@@ -47,11 +47,6 @@
     "aciklama": "Gerektiğinde araç, motor blokaj rölesi üzerinden yazılımla uzaktan durdurulabilir."
   },
   {
-    "kategori": "Güvenli",
-    "baslik": "Damper Takibi",
-    "aciklama": "Damper sensörlerimiz ve Hafriyat Yönetim Sistemimiz ile kaçak dökümlerin önüne geçiyoruz; büyükşehir belediyelerimizin hem çevre temizliğini ve güvenliğini koruyor hem de dökümden elde edilecek gelirin kayba uğramasını önlüyoruz."
-  },
-  {
     "kategori": "Kârlı",
     "baslik": "Filo Periyodik Bakım ve Servis",
     "aciklama": "Kilometreye göre bakım hatırlatmaları; sigorta, muayene ve sözleşmeler tek yerde."
@@ -110,6 +105,11 @@
     "kategori": "Yasal",
     "baslik": "Transit Geçiş Kontrol Sistemi",
     "aciklama": "Transit taşımalarda araçların güzergâh ve süre uyumunu izleyin."
+  },
+  {
+    "kategori": "Kamu",
+    "baslik": "Damper Takibi",
+    "aciklama": "Damper sensörlerimiz ve Hafriyat Yönetim Sistemimiz ile kaçak dökümlerin önüne geçiyoruz; büyükşehir belediyelerimizin hem çevre temizliğini ve güvenliğini koruyor hem de dökümden elde edilecek gelirin kayba uğramasını önlüyoruz."
   },
   {
     "kategori": "Kamu",
