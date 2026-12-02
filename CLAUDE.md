@@ -68,7 +68,7 @@ Paragraf metni...
 - madde
 ```
 
-`taslak: evet` olan yazılar yayınlanmaz. Kategoriler: Güvenli Sürüş, Yakıt, Mevzuat, Kamu, Sahadan (gerekirse yenisi açılabilir).
+`taslak: evet` olan yazılar yayınlanmaz. Kategoriler: Güvenli Sürüş, Yakıt, Mevzuat, Kamu, Sektör, Sahadan (gerekirse yenisi açılabilir). Başka sitelerin haberlerinden yazı hazırlarken metni kopyalama; kendi cümlelerinle özetle, filo yönetimi açısından yorum ekle ve sonuna `Kaynak: [Başlık](adres)` satırı koy.
 Desteklenen biçim: `## başlık`, `- liste`, `**kalın**`, `[metin](adres)` ve paragraflar.
 
 ## Alan adı

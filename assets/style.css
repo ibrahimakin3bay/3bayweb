@@ -234,3 +234,4 @@ details.sss>div{padding:0 0 18px;color:var(--muted);line-height:1.7}
   .rakam-bandi .noktalar button{width:10px;height:10px;border-radius:9px;border:0;background:rgba(255,255,255,.3);padding:0;cursor:pointer}
   .rakam-bandi .noktalar button[aria-current="true"]{background:#fff;width:24px}
 }
+.article a{color:var(--primary);text-decoration:underline;text-underline-offset:3px}
