@@ -93,6 +93,39 @@
     git(0, true);
   }
 
+  // Kaydırma efektleri: ekrana giren içerik sırayla belirir; üst menüde ilerleme çizgisi; giriş bölümü derinleşir
+  window.__belir = true;
+  if (document.documentElement.classList.contains('hareket')) {
+    const SEC = '.section h2, .section .sub, .section .row-head, .card, .pkg, .ref, .post, details.sss, .rakam, .cta, .branch, .panel, .tablo, .logo-bandi, .form, .prose>*, .section .chips';
+    const KUTU = '.card, .pkg, .ref, .post, .cta, .branch, .panel, .rakam';
+    const hedefler = $$(SEC).filter(el => !el.closest('.hero') && !el.parentElement.closest('.row-head, .card, .pkg, .post, .cta, .panel, .form, details.sss, .branch'));
+    const sira = new Map();
+    hedefler.forEach(el => {
+      const n = sira.get(el.parentElement) || 0; sira.set(el.parentElement, n + 1);
+      el.style.setProperty('--gec', (Math.min(n, 5) * 0.08) + 's');
+      el.classList.add('belir'); if (el.matches(KUTU)) el.classList.add('kutu');
+    });
+    const gozcu = new IntersectionObserver(kayitlar => kayitlar.forEach(k => {
+      if (!k.isIntersecting) return;
+      const el = k.target; gozcu.unobserve(el); el.classList.add('gorundu');
+      setTimeout(() => { el.classList.remove('belir', 'kutu', 'gorundu'); el.style.removeProperty('--gec'); }, 1500);
+    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    hedefler.forEach(el => gozcu.observe(el));
+
+    const ust = $('.site-header'), cizgi = document.createElement('span');
+    cizgi.className = 'ilerleme'; cizgi.setAttribute('aria-hidden', 'true'); ust && ust.appendChild(cizgi);
+    const girisler = $$('.hero');
+    let bekliyor = false;
+    const guncelle = () => {
+      bekliyor = false;
+      const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+      if (ust) { ust.style.setProperty('--ilerle', h > 0 ? (y / h).toFixed(4) : 0); ust.classList.toggle('kaydi', y > 8); }
+      girisler.forEach(g => { const k = Math.min(Math.max(y / (g.offsetHeight || 1), 0), 1); g.style.setProperty('--k', k.toFixed(3)); });
+    };
+    addEventListener('scroll', () => { if (!bekliyor) { bekliyor = true; requestAnimationFrame(guncelle); } }, { passive: true });
+    addEventListener('resize', guncelle); guncelle();
+  }
+
   // Rakam bandı: görünür olunca sayarak artar; telefonda kaydırmalı slayt ve noktalar
   $$('[data-rakamlar]').forEach(bant => {
     const sayaclar = $$('[data-sayac]', bant);
