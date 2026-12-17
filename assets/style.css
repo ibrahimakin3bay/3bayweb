@@ -256,3 +256,14 @@ details.sss>div{padding:0 0 18px;color:var(--muted);line-height:1.7}
 .logo-kart span{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;color:var(--ink-2);text-align:center}
 @media (prefers-reduced-motion:reduce){.logo-iz{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.logo-kart[aria-hidden]{display:none}.logo-bandi{-webkit-mask-image:none;mask-image:none}}
 @media (max-width:600px){.logo-kart{width:170px;height:96px;padding:14px}.logo-kart img{max-height:64px}.logo-iz{gap:14px;animation-duration:40s}@keyframes logo-kay{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 7px))}}}
+
+/* ── Sayfa geçişi: Aurora açılış (View Transitions; desteklemeyen tarayıcıda normal geçiş) ── */
+@view-transition{navigation:auto}
+.site-header{view-transition-name:ust-menu}
+::view-transition{background:radial-gradient(60% 80% at var(--gx,50%) var(--gy,50%),#13BFD9 0%,#3D6BFF 45%,#7B3BFF 80%,#150A3D 100%)}
+::view-transition-group(ust-menu){animation:none;z-index:2}
+::view-transition-old(root){animation:gecis-cik .42s cubic-bezier(.4,0,.2,1) both;transform-origin:var(--gx,50%) var(--gy,50%)}
+::view-transition-new(root){animation:gecis-gir .62s cubic-bezier(.7,0,.25,1) .14s both}
+@keyframes gecis-cik{to{opacity:0;transform:scale(.93);filter:blur(8px)}}
+@keyframes gecis-gir{from{clip-path:circle(0% at var(--gx,50%) var(--gy,50%))}to{clip-path:circle(142% at var(--gx,50%) var(--gy,50%))}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}

@@ -21,6 +21,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{kok}}assets/style.css?v={{surum}}">
 {{yapisal_veri}}
+<script>/* Sayfa geçişi: tıklanan noktayı hatırla, yeni sayfa oradan açılsın */
+(function(){var K="gecis-noktasi";
+addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target||a.origin!==location.origin||a.hash&&a.pathname===location.pathname)return;try{sessionStorage.setItem(K,(e.clientX/innerWidth*100).toFixed(1)+","+(e.clientY/innerHeight*100).toFixed(1))}catch(_){}},true);
+addEventListener("pagereveal",function(e){var v;try{v=sessionStorage.getItem(K);sessionStorage.removeItem(K)}catch(_){}if(!e.viewTransition||!v)return;v=v.split(",");var r=document.documentElement.style;r.setProperty("--gx",v[0]+"%");r.setProperty("--gy",v[1]+"%")});})();
+</script>
 </head>
 <body>
 <a class="sr-only" href="#icerik">İçeriğe geç</a>
