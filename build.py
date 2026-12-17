@@ -69,6 +69,15 @@ def tel_link(t):
     return "tel:+90" + re.sub(r"\D", "", t).lstrip("0")
 
 
+# Türkçe alfabe sırası (referanslar vb. için)
+TR_ALFABE = "abcçdefgğhıijklmnoöprsştuüvyz"
+
+
+def tr_sira(metin):
+    kucuk = metin.replace("I", "ı").replace("İ", "i").lower()
+    return [TR_ALFABE.index(h) if h in TR_ALFABE else 100 + ord(h) for h in kucuk]
+
+
 # ---------- Bloklar ----------
 IKON = {
     "instagram": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg>',
@@ -152,7 +161,7 @@ def bloklar(site, kok):
         for n in urun["nesne_takibi"])
 
     # Referanslar
-    refs = oku_json("referanslar.json")
+    refs = sorted(oku_json("referanslar.json"), key=lambda r: tr_sira(r["ad"]))
     def ref_kart(r):
         logo = r.get("logo")
         ad = e(r["ad"])
