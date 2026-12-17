@@ -33,33 +33,64 @@
     }));
   });
 
-  // Güvenli sürüş canlı demo: gerçek kamera görüntüleri, kendiliğinden sırayla döner
-  const cam = $('[data-cam]');
-  if (cam) {
-    const img = $('.cam-img', cam), dot = $('.cam-dot', cam);
-    const chips = $$('[data-event]');
-    chips.forEach(c => { const p = new Image(); p.src = c.dataset.img; });  // önceden yükle
-    let i = 0, timer = null;
-    const show = chip => {
-      i = chips.indexOf(chip);
-      chips.forEach(c => c.setAttribute('aria-pressed', c === chip));
-      if (!img.src.endsWith(chip.dataset.img)) {
-        img.classList.add('fade');
-        setTimeout(() => { img.src = chip.dataset.img; img.alt = 'Kamera görüntüsü: ' + chip.dataset.alert; img.classList.remove('fade'); }, 180);
-      }
-      const col = chip.dataset.col;
-      dot.style.background = col; dot.style.boxShadow = `0 0 0 5px ${col}33`;
-      $('[data-cam-name]', cam).textContent = chip.dataset.cam;
-      $('[data-cam-alert]', cam).textContent = chip.dataset.alert;
-      $('[data-cam-desc]', cam).textContent = chip.dataset.desc;
+  // Ana sayfa giriş sahnesi: gerçek kamera görüntüleri sırayla, algılama noktasından açılarak geçer
+  const sahne = $('[data-sahne]');
+  if (sahne) {
+    const medya = $('.sahne-medya', sahne), katmanlar = $$('.sahne-katman', sahne);
+    const dugmeler = $$('[data-git]', sahne), fiiller = $$('.fiiller>span', sahne);
+    const tarama = $('.tarama', sahne), govde = $('.algi-govde', sahne), kart = $('.algi-kart', sahne);
+    const SURE = 5600, sakin = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let i = 0, f = 0, zaman = null, bas = 0, kalan = SURE, adimZ = [];
+    const durak = new Set();
+    const merkez = k => {
+      const n = $('.nisan', k).getBoundingClientRect(), m = medya.getBoundingClientRect();
+      k.style.setProperty('--cx', (n.left + n.width / 2 - m.left) + 'px');
+      k.style.setProperty('--cy', (n.top + n.height / 2 - m.top) + 'px');
     };
-    const stop = () => { clearInterval(timer); timer = null; };
-    chips.forEach(c => c.addEventListener('click', () => { stop(); show(c); }));
-    if (chips[0]) show(chips[0]);
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!calm) {
-      timer = setInterval(() => { if (!document.hidden) show(chips[(i + 1) % chips.length]); }, 4500);
+    const kartYaz = k => {
+      const d = k.dataset;
+      kart.style.setProperty('--renk', k.style.getPropertyValue('--renk'));
+      $('[data-hud]', sahne).textContent = d.kam;
+      govde.classList.add('degis');
+      adimZ.forEach(clearTimeout); adimZ = [];
+      setTimeout(() => {
+        $('[data-kart-kam]', sahne).textContent = d.kam;
+        $('[data-kart-baslik]', sahne).textContent = d.baslik;
+        $('[data-kart-aciklama]', sahne).textContent = d.aciklama;
+        const ol = $('[data-kart-adim]', sahne);
+        ol.innerHTML = d.adimlar.split('|').map(t => `<li>${t}</li>`).join('');
+        govde.classList.remove('degis');
+        $$('li', ol).forEach((li, n) => adimZ.push(setTimeout(() => li.classList.add('ok'), sakin ? 0 : 700 + n * 750)));
+      }, 300);
+    };
+    const oynat = () => { clearTimeout(zaman); if (durak.size) return; bas = performance.now(); zaman = setTimeout(() => git(i + 1), kalan); };
+    const durdur = neden => { durak.add(neden); if (zaman) { clearTimeout(zaman); zaman = null; kalan -= performance.now() - bas; } sahne.classList.add('durdu'); };
+    const devam = neden => { durak.delete(neden); if (!durak.size) { sahne.classList.remove('durdu'); oynat(); } };
+    function git(n, ilk) {
+      n = (n + katmanlar.length) % katmanlar.length;
+      const eski = katmanlar[i], yeni = katmanlar[n];
+      if (!ilk && n !== i) {
+        katmanlar.forEach(k => k.classList.remove('cikis', 'giris'));
+        eski.classList.remove('aktif'); eski.classList.add('cikis');
+        merkez(yeni);
+        yeni.classList.add('aktif', 'giris');
+        setTimeout(() => eski.classList.remove('cikis'), 1200);
+        const eskiF = fiiller[f]; f = (f + 1) % fiiller.length;
+        eskiF.classList.replace('on', 'kalk'); setTimeout(() => eskiF.classList.remove('kalk'), 700);
+        fiiller[f].classList.add('on');
+      }
+      i = n;
+      dugmeler.forEach((d, k) => { d.toggleAttribute('aria-current', k === i); if (k === i) d.setAttribute('aria-current', 'true'); d.parentElement.classList.toggle('gecti', k < i); });
+      tarama.classList.remove('git'); void tarama.offsetWidth; if (!sakin) tarama.classList.add('git');
+      kartYaz(yeni);
+      kalan = SURE; oynat();
     }
+    dugmeler.forEach((d, k) => d.addEventListener('click', () => git(k)));
+    $('.sahne-alt', sahne).addEventListener('mouseenter', () => durdur('fare'));
+    $('.sahne-alt', sahne).addEventListener('mouseleave', () => devam('fare'));
+    document.addEventListener('visibilitychange', () => document.hidden ? durdur('sekme') : devam('sekme'));
+    new IntersectionObserver(([e]) => e.isIntersecting ? devam('ekran') : durdur('ekran'), { threshold: .25 }).observe(sahne);
+    git(0, true);
   }
 
   // Rakam bandı: görünür olunca sayarak artar; telefonda kaydırmalı slayt ve noktalar
