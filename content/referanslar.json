@@ -105,48 +105,248 @@
     "logo": "assets/referans/diyarbakir-su.webp"
   },
   {
-    "ad": "T.C. Sağlık Bakanlığı",
-    "tur": "Kamu",
-    "grup": "arvento"
+    "ad": "Tüpraş",
+    "tur": "Özel",
+    "grup": "arvento",
+    "logo": "assets/referans/arv-tupras.webp",
+    "arac": null
+  },
+  {
+    "ad": "Altur",
+    "tur": "Özel",
+    "grup": "arvento",
+    "logo": "assets/referans/arv-altur.webp",
+    "arac": null
   },
   {
     "ad": "T.C. Ticaret Bakanlığı",
     "tur": "Kamu",
-    "grup": "arvento"
+    "grup": "arvento",
+    "logo": "assets/referans/arv-ticaret-bakanligi.webp",
+    "arac": null
+  },
+  {
+    "ad": "T.C. Sağlık Bakanlığı",
+    "tur": "Kamu",
+    "grup": "arvento",
+    "logo": "assets/referans/arv-saglik-bakanligi.webp",
+    "arac": null
+  },
+  {
+    "ad": "Ankara Büyükşehir Belediyesi",
+    "tur": "Kamu",
+    "grup": "arvento",
+    "logo": "assets/referans/arv-ankara-bb.webp",
+    "arac": null
+  },
+  {
+    "ad": "Kocaeli Büyükşehir Belediyesi",
+    "tur": "Kamu",
+    "grup": "arvento",
+    "logo": "assets/referans/arv-kocaeli-bb.webp",
+    "arac": null
+  },
+  {
+    "ad": "Karayolları Genel Müdürlüğü",
+    "tur": "Kamu",
+    "grup": "arvento",
+    "logo": "assets/referans/arv-kgm.webp",
+    "arac": null
+  },
+  {
+    "ad": "Orman Genel Müdürlüğü",
+    "tur": "Kamu",
+    "grup": "arvento",
+    "logo": "assets/referans/arv-ogm.webp",
+    "arac": null
+  },
+  {
+    "ad": "İSBAK",
+    "tur": "Kamu",
+    "grup": "arvento",
+    "logo": "assets/referans/arv-isbak.webp",
+    "arac": null
   },
   {
     "ad": "Bursa Büyükşehir Belediyesi",
     "tur": "Kamu",
-    "grup": "arvento"
+    "grup": "arvento",
+    "logo": "assets/referans/arv-bursa-bb.webp",
+    "arac": null
   },
   {
-    "ad": "İstanbul Toplu Taşımacılar Birliği",
+    "ad": "Enerjisa",
     "tur": "Özel",
-    "grup": "arvento"
+    "grup": "arvento",
+    "logo": "assets/referans/arv-enerjisa.webp",
+    "arac": null
   },
   {
-    "ad": "Kamil Koç",
+    "ad": "Transpet",
     "tur": "Özel",
-    "grup": "arvento"
+    "grup": "arvento",
+    "logo": "assets/referans/arv-transpet.webp",
+    "arac": null
   },
   {
     "ad": "MNG Kargo",
     "tur": "Özel",
-    "grup": "arvento"
+    "grup": "arvento",
+    "logo": "assets/referans/arv-mng-kargo.webp",
+    "arac": null
+  },
+  {
+    "ad": "Transport Authority",
+    "tur": "Kamu",
+    "grup": "arvento",
+    "logo": "assets/referans/arv-transport-authority.webp",
+    "arac": null
+  },
+  {
+    "ad": "Tunas Rent",
+    "tur": "Özel",
+    "grup": "arvento",
+    "logo": "assets/referans/arv-tunas-rent.webp",
+    "arac": null
+  },
+  {
+    "ad": "Karel",
+    "tur": "Özel",
+    "grup": "arvento",
+    "logo": "assets/referans/arv-karel.webp",
+    "arac": null
+  },
+  {
+    "ad": "Kamil Koç",
+    "tur": "Özel",
+    "grup": "arvento",
+    "logo": "assets/referans/arv-kamil-koc.webp",
+    "arac": null
+  },
+  {
+    "ad": "Tarım İşletmeleri Genel Müdürlüğü (TİGEM)",
+    "tur": "Kamu",
+    "grup": "arvento",
+    "logo": "assets/referans/arv-tigem.webp",
+    "arac": null
+  },
+  {
+    "ad": "AFAD",
+    "tur": "Kamu",
+    "grup": "arvento",
+    "logo": "assets/referans/arv-afad.webp",
+    "arac": null
+  },
+  {
+    "ad": "Akçansa",
+    "tur": "Özel",
+    "grup": "arvento",
+    "logo": "assets/referans/arv-akcansa.webp",
+    "arac": null
+  },
+  {
+    "ad": "Sakarya Büyükşehir Belediyesi",
+    "tur": "Kamu",
+    "grup": "arvento",
+    "logo": "assets/referans/arv-sakarya-bb.webp",
+    "arac": null
+  },
+  {
+    "ad": "Sütaş",
+    "tur": "Özel",
+    "grup": "arvento",
+    "logo": "assets/referans/arv-sutas.webp",
+    "arac": null
+  },
+  {
+    "ad": "Liscon International",
+    "tur": "Özel",
+    "grup": "arvento",
+    "logo": "assets/referans/arv-liscon.webp",
+    "arac": null
+  },
+  {
+    "ad": "Konya Büyükşehir Belediyesi",
+    "tur": "Kamu",
+    "grup": "arvento",
+    "logo": "assets/referans/arv-konya-bb.webp",
+    "arac": null
+  },
+  {
+    "ad": "Samsun Büyükşehir Belediyesi",
+    "tur": "Kamu",
+    "grup": "arvento",
+    "logo": "assets/referans/arv-samsun-bb.webp",
+    "arac": null
+  },
+  {
+    "ad": "Mersin Büyükşehir Belediyesi",
+    "tur": "Kamu",
+    "grup": "arvento",
+    "logo": "assets/referans/arv-mersin-bb.webp",
+    "arac": null
+  },
+  {
+    "ad": "Murat Lojistik",
+    "tur": "Özel",
+    "grup": "arvento",
+    "logo": "assets/referans/arv-murat-lojistik.webp",
+    "arac": null
+  },
+  {
+    "ad": "Tarım Kredi Teknoloji",
+    "tur": "Özel",
+    "grup": "arvento",
+    "logo": "assets/referans/arv-tarim-kredi-teknoloji.webp",
+    "arac": null
+  },
+  {
+    "ad": "CEVA Logistics",
+    "tur": "Özel",
+    "grup": "arvento",
+    "logo": "assets/referans/arv-ceva.webp",
+    "arac": null
+  },
+  {
+    "ad": "Netlog Lojistik",
+    "tur": "Özel",
+    "grup": "arvento",
+    "logo": "assets/referans/arv-netlog.webp",
+    "arac": null
+  },
+  {
+    "ad": "Enlog",
+    "tur": "Özel",
+    "grup": "arvento",
+    "logo": "assets/referans/arv-enlog.webp",
+    "arac": null
+  },
+  {
+    "ad": "Karba",
+    "tur": "Özel",
+    "grup": "arvento",
+    "logo": "assets/referans/arv-karba.webp",
+    "arac": null
   },
   {
     "ad": "Socar",
     "tur": "Özel",
-    "grup": "arvento"
+    "grup": "arvento",
+    "logo": "assets/referans/arv-socar.webp",
+    "arac": null
   },
   {
-    "ad": "Acunmedya",
+    "ad": "Turex",
     "tur": "Özel",
-    "grup": "arvento"
+    "grup": "arvento",
+    "logo": "assets/referans/arv-turex.webp",
+    "arac": null
   },
   {
-    "ad": "Massar Solutions",
+    "ad": "Efatur",
     "tur": "Özel",
-    "grup": "arvento"
+    "grup": "arvento",
+    "logo": "assets/referans/arv-efatur.webp",
+    "arac": null
   }
 ]

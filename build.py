@@ -172,7 +172,9 @@ def bloklar(site, kok):
             icerik = f'{ad}{alt}'
         return f'<div class="ref{" ref-logo" if logo and (KOK / logo).exists() else ""}" data-cat="{e(r["tur"])}">{icerik}</div>'
     b["referans_bolge"] = "\n".join(ref_kart(r) for r in refs if r.get("grup") == "bolge")
-    b["referans_kartlari"] = "\n".join(ref_kart(r) for r in refs if r.get("grup") != "bolge")
+    # Arvento referansları: araç sayısı ("arac") girilenler büyükten küçüğe en önde, kalanlar alfabetik
+    arv = sorted((r for r in refs if r.get("grup") != "bolge"), key=lambda r: -(r.get("arac") or 0))
+    b["referans_kartlari"] = "\n".join(ref_kart(r) for r in arv)
     def serit_ogesi(r, gizli=False):
         logo = r.get("logo")
         if logo and (KOK / logo).exists():
