@@ -4,7 +4,7 @@
     "tur": "Kamu",
     "grup": "bolge",
     "il": "Kahramanmaraş",
-    "logo": "assets/referans/kahramanmaras-bb.png"
+    "logo": "assets/referans/kahramanmaras-bb.webp"
   },
   {
     "ad": "Kahramanmaraş Su ve Kanalizasyon İdaresi",
@@ -12,14 +12,14 @@
     "tur": "Kamu",
     "grup": "bolge",
     "il": "Kahramanmaraş",
-    "logo": "assets/referans/kahramanmaras-su.png"
+    "logo": "assets/referans/kahramanmaras-su.webp"
   },
   {
     "ad": "Gaziantep Büyükşehir Belediyesi",
     "tur": "Kamu",
     "grup": "bolge",
     "il": "Gaziantep",
-    "logo": "assets/referans/gaziantep-bb.png"
+    "logo": "assets/referans/gaziantep-bb.webp"
   },
   {
     "ad": "Gaziantep Su ve Kanalizasyon İdaresi",
@@ -27,14 +27,14 @@
     "tur": "Kamu",
     "grup": "bolge",
     "il": "Gaziantep",
-    "logo": "assets/referans/gaziantep-su.png"
+    "logo": "assets/referans/gaziantep-su.webp"
   },
   {
     "ad": "Hatay Büyükşehir Belediyesi",
     "tur": "Kamu",
     "grup": "bolge",
     "il": "Hatay",
-    "logo": "assets/referans/hatay-bb.png"
+    "logo": "assets/referans/hatay-bb.webp"
   },
   {
     "ad": "Hatay Su ve Kanalizasyon İdaresi",
@@ -42,14 +42,14 @@
     "tur": "Kamu",
     "grup": "bolge",
     "il": "Hatay",
-    "logo": "assets/referans/hatay-su.png"
+    "logo": "assets/referans/hatay-su.webp"
   },
   {
     "ad": "Şanlıurfa Büyükşehir Belediyesi",
     "tur": "Kamu",
     "grup": "bolge",
     "il": "Şanlıurfa",
-    "logo": "assets/referans/sanliurfa-bb.png"
+    "logo": "assets/referans/sanliurfa-bb.webp"
   },
   {
     "ad": "Şanlıurfa Su ve Kanalizasyon İdaresi",
@@ -57,14 +57,14 @@
     "tur": "Kamu",
     "grup": "bolge",
     "il": "Şanlıurfa",
-    "logo": "assets/referans/sanliurfa-su.png"
+    "logo": "assets/referans/sanliurfa-su.webp"
   },
   {
     "ad": "Malatya Büyükşehir Belediyesi",
     "tur": "Kamu",
     "grup": "bolge",
     "il": "Malatya",
-    "logo": "assets/referans/malatya-bb.png"
+    "logo": "assets/referans/malatya-bb.webp"
   },
   {
     "ad": "Malatya Su ve Kanalizasyon İdaresi",
@@ -72,14 +72,14 @@
     "tur": "Kamu",
     "grup": "bolge",
     "il": "Malatya",
-    "logo": "assets/referans/malatya-su.png"
+    "logo": "assets/referans/malatya-su.webp"
   },
   {
     "ad": "Mardin Büyükşehir Belediyesi",
     "tur": "Kamu",
     "grup": "bolge",
     "il": "Mardin",
-    "logo": "assets/referans/mardin-bb.png"
+    "logo": "assets/referans/mardin-bb.webp"
   },
   {
     "ad": "Mardin Su ve Kanalizasyon İdaresi",
@@ -87,14 +87,14 @@
     "tur": "Kamu",
     "grup": "bolge",
     "il": "Mardin",
-    "logo": "assets/referans/mardin-su.png"
+    "logo": "assets/referans/mardin-su.webp"
   },
   {
     "ad": "Diyarbakır Büyükşehir Belediyesi",
     "tur": "Kamu",
     "grup": "bolge",
     "il": "Diyarbakır",
-    "logo": "assets/referans/diyarbakir-bb.png"
+    "logo": "assets/referans/diyarbakir-bb.webp"
   },
   {
     "ad": "Diyarbakır Su ve Kanalizasyon İdaresi",
@@ -102,7 +102,7 @@
     "tur": "Kamu",
     "grup": "bolge",
     "il": "Diyarbakır",
-    "logo": "assets/referans/diyarbakir-su.png"
+    "logo": "assets/referans/diyarbakir-su.webp"
   },
   {
     "ad": "T.C. Sağlık Bakanlığı",
