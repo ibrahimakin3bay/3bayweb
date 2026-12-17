@@ -11,7 +11,7 @@ Site Türkçedir; tüm metinleri Türkçe ve kurumsal ama sade bir dille yaz.
 | `content/site.json` | Firma adı, telefonlar, şubeler, sosyal medya, WhatsApp, çalışma saatleri, Google Form bağlantısı, site adresi | İletişim bilgisi değişince |
 | `content/cozumler.json` | Çözümler (kategori: Güvenli, Kârlı, Verimli, Yasal, Kamu; isteğe bağlı `baglanti`: kartın gideceği sayfa, yoksa İletişim) | Çözüm ekleme/çıkarma |
 | `content/urunler.json` | Araç takip paketleri ve nesne takibi ürünleri | Paket içeriği değişince |
-| `content/referanslar.json` | Referans kurumlar (tur: Kamu / Özel) | Yeni referans |
+| `content/referanslar.json` | Referanslar. `grup: bolge` = 3 Bay'in bölge referansları (Kurumsal sayfasında ve ana sayfa şeridinde en önde), diğerleri Arvento referansları. `logo`: `assets/referans/` içindeki dosya; dosya yoksa kurum adı metin olarak gösterilir | Yeni referans ya da logo |
 | `content/rakamlar.json` | Ana sayfa ve Teknoloji sayfasındaki Arvento altyapı rakamları (sayarak artan slayt bandı). Rakamlar Arvento beyanıdır; kaynağı arvento.com/teknoloji | Arvento rakamları güncellenince |
 | `content/sehirler.json` | Şehir sayfaları (Hatay, Gaziantep, Malatya): başlık, SEO başlığı, giriş metinleri, sektörler, SSS. Şablon: `sablonlar/sehir.html` | Yerel içerik güncellenince |
 | `content/blog/*.md` | Blog yazıları | Yeni yazı |

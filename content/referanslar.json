@@ -1,12 +1,152 @@
 [
-  { "ad": "T.C. Sağlık Bakanlığı", "tur": "Kamu" },
-  { "ad": "T.C. Ticaret Bakanlığı", "tur": "Kamu" },
-  { "ad": "Bursa Büyükşehir Belediyesi", "tur": "Kamu" },
-  { "ad": "Kahramanmaraş Büyükşehir Belediyesi", "tur": "Kamu" },
-  { "ad": "İstanbul Toplu Taşımacılar Birliği", "tur": "Özel" },
-  { "ad": "Kamil Koç", "tur": "Özel" },
-  { "ad": "MNG Kargo", "tur": "Özel" },
-  { "ad": "Socar", "tur": "Özel" },
-  { "ad": "Acunmedya", "tur": "Özel" },
-  { "ad": "Massar Solutions", "tur": "Özel" }
+  {
+    "ad": "Kahramanmaraş Büyükşehir Belediyesi",
+    "tur": "Kamu",
+    "grup": "bolge",
+    "il": "Kahramanmaraş",
+    "logo": "assets/referans/kahramanmaras-bb.png"
+  },
+  {
+    "ad": "Kahramanmaraş Su ve Kanalizasyon İdaresi",
+    "kisa": "KASKİ",
+    "tur": "Kamu",
+    "grup": "bolge",
+    "il": "Kahramanmaraş",
+    "logo": "assets/referans/kahramanmaras-su.png"
+  },
+  {
+    "ad": "Gaziantep Büyükşehir Belediyesi",
+    "tur": "Kamu",
+    "grup": "bolge",
+    "il": "Gaziantep",
+    "logo": "assets/referans/gaziantep-bb.png"
+  },
+  {
+    "ad": "Gaziantep Su ve Kanalizasyon İdaresi",
+    "kisa": "GASKİ",
+    "tur": "Kamu",
+    "grup": "bolge",
+    "il": "Gaziantep",
+    "logo": "assets/referans/gaziantep-su.png"
+  },
+  {
+    "ad": "Hatay Büyükşehir Belediyesi",
+    "tur": "Kamu",
+    "grup": "bolge",
+    "il": "Hatay",
+    "logo": "assets/referans/hatay-bb.png"
+  },
+  {
+    "ad": "Hatay Su ve Kanalizasyon İdaresi",
+    "kisa": "HATSU",
+    "tur": "Kamu",
+    "grup": "bolge",
+    "il": "Hatay",
+    "logo": "assets/referans/hatay-su.png"
+  },
+  {
+    "ad": "Şanlıurfa Büyükşehir Belediyesi",
+    "tur": "Kamu",
+    "grup": "bolge",
+    "il": "Şanlıurfa",
+    "logo": "assets/referans/sanliurfa-bb.png"
+  },
+  {
+    "ad": "Şanlıurfa Su ve Kanalizasyon İdaresi",
+    "kisa": "ŞUSKİ",
+    "tur": "Kamu",
+    "grup": "bolge",
+    "il": "Şanlıurfa",
+    "logo": "assets/referans/sanliurfa-su.png"
+  },
+  {
+    "ad": "Malatya Büyükşehir Belediyesi",
+    "tur": "Kamu",
+    "grup": "bolge",
+    "il": "Malatya",
+    "logo": "assets/referans/malatya-bb.png"
+  },
+  {
+    "ad": "Malatya Su ve Kanalizasyon İdaresi",
+    "kisa": "MASKİ",
+    "tur": "Kamu",
+    "grup": "bolge",
+    "il": "Malatya",
+    "logo": "assets/referans/malatya-su.png"
+  },
+  {
+    "ad": "Mardin Büyükşehir Belediyesi",
+    "tur": "Kamu",
+    "grup": "bolge",
+    "il": "Mardin",
+    "logo": "assets/referans/mardin-bb.png"
+  },
+  {
+    "ad": "Mardin Su ve Kanalizasyon İdaresi",
+    "kisa": "MARSU",
+    "tur": "Kamu",
+    "grup": "bolge",
+    "il": "Mardin",
+    "logo": "assets/referans/mardin-su.png"
+  },
+  {
+    "ad": "Diyarbakır Büyükşehir Belediyesi",
+    "tur": "Kamu",
+    "grup": "bolge",
+    "il": "Diyarbakır",
+    "logo": "assets/referans/diyarbakir-bb.png"
+  },
+  {
+    "ad": "Diyarbakır Su ve Kanalizasyon İdaresi",
+    "kisa": "DİSKİ",
+    "tur": "Kamu",
+    "grup": "bolge",
+    "il": "Diyarbakır",
+    "logo": "assets/referans/diyarbakir-su.png"
+  },
+  {
+    "ad": "T.C. Sağlık Bakanlığı",
+    "tur": "Kamu",
+    "grup": "arvento"
+  },
+  {
+    "ad": "T.C. Ticaret Bakanlığı",
+    "tur": "Kamu",
+    "grup": "arvento"
+  },
+  {
+    "ad": "Bursa Büyükşehir Belediyesi",
+    "tur": "Kamu",
+    "grup": "arvento"
+  },
+  {
+    "ad": "İstanbul Toplu Taşımacılar Birliği",
+    "tur": "Özel",
+    "grup": "arvento"
+  },
+  {
+    "ad": "Kamil Koç",
+    "tur": "Özel",
+    "grup": "arvento"
+  },
+  {
+    "ad": "MNG Kargo",
+    "tur": "Özel",
+    "grup": "arvento"
+  },
+  {
+    "ad": "Socar",
+    "tur": "Özel",
+    "grup": "arvento"
+  },
+  {
+    "ad": "Acunmedya",
+    "tur": "Özel",
+    "grup": "arvento"
+  },
+  {
+    "ad": "Massar Solutions",
+    "tur": "Özel",
+    "grup": "arvento"
+  }
 ]

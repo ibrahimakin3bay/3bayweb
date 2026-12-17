@@ -153,8 +153,18 @@ def bloklar(site, kok):
 
     # Referanslar
     refs = oku_json("referanslar.json")
-    b["referans_kartlari"] = "\n".join(f'<div class="ref" data-cat="{e(r["tur"])}">{e(r["ad"])}<small>{e(r["tur"])}</small></div>' for r in refs)
-    b["referans_seridi"] = "\n".join(f"<span>{e(r['ad'])}</span>" for r in refs[:7])
+    def ref_kart(r):
+        logo = r.get("logo")
+        ad = e(r["ad"])
+        alt = f'<small>{e(r.get("kisa") or r["tur"])}</small>'
+        if logo and (KOK / logo).exists():
+            icerik = f'<img src="{kok}{e(logo)}" alt="{ad}" loading="lazy"><span class="ref-ad">{ad}</span>'
+        else:
+            icerik = f'{ad}{alt}'
+        return f'<div class="ref{" ref-logo" if logo and (KOK / logo).exists() else ""}" data-cat="{e(r["tur"])}">{icerik}</div>'
+    b["referans_bolge"] = "\n".join(ref_kart(r) for r in refs if r.get("grup") == "bolge")
+    b["referans_kartlari"] = "\n".join(ref_kart(r) for r in refs if r.get("grup") != "bolge")
+    b["referans_seridi"] = "\n".join(f"<span>{e(r.get('kisa') or r['ad'])}</span>" for r in refs if r.get("grup") == "bolge")
     return b
 
 

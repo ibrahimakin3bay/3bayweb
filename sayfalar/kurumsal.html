@@ -35,19 +35,28 @@ aciklama: 3 Bay Teknoloji, Arvento Kurumsal İş Ortağı olarak araç takip ve 
 <h2 style="font-size:clamp(30px,3.6vw,42px);font-weight:800;margin-bottom:28px">Neden <span class="gl">Arvento?</span></h2>
 <div class="grid">
 <div class="card" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);box-shadow:none"><h3 style="color:#fff">Yerli teknoloji</h3><p style="color:rgba(255,255,255,.78)">Cihazlar ve yazılım Türkiye’de, yerli AR-GE ekibiyle geliştirilir.</p></div>
-<div class="card" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);box-shadow:none"><h3 style="color:#fff">Geniş kullanıcı ağı</h3><p style="color:rgba(255,255,255,.78)">100.000’i aşkın müşteri ve 1.000.000’u aşkın araç (Arvento beyanı).</p></div>
+<div class="card" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);box-shadow:none"><h3 style="color:#fff">Geniş kullanıcı ağı</h3><p style="color:rgba(255,255,255,.78)">130.000’i aşkın müşteri ve 1.400.000’i aşkın araç (Arvento beyanı).</p></div>
 <div class="card" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);box-shadow:none"><h3 style="color:#fff">Belgeli kalite</h3><p style="color:rgba(255,255,255,.78)">ISO 9001, ISO 14001 ve ISO 27001 belgeleri.</p></div>
 <div class="card" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);box-shadow:none"><h3 style="color:#fff">Doğrudan destek</h3><p style="color:rgba(255,255,255,.78)">Kurulum, eğitim ve servis doğrudan ekibimizden.</p></div>
 </div>
 </div>
 </section>
 
-<section class="section">
+<section class="section" id="referanslar">
 <div class="wrap">
-<div class="row-head"><h2>Referanslar</h2>
-<div class="chips" data-filter="referanslar"><button class="chip" data-value="Tümü" aria-pressed="true">Tümü</button><button class="chip" data-value="Kamu" aria-pressed="false">Kamu</button><button class="chip" data-value="Özel" aria-pressed="false">Özel</button></div></div>
-<div class="grid" id="referanslar" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">{{referans_kartlari}}</div>
-<p class="placeholder" style="margin-top:16px">Arvento’nun kurumsal referanslarından.</p>
+<h2>Bölgemizdeki <span class="gt">referanslarımız</span></h2>
+<p class="sub">Güneydoğu ve Doğu Akdeniz'deki büyükşehir belediyeleri ve su ve kanalizasyon idareleri filolarında bizimle çalışıyor.</p>
+<div class="grid ref-grid">{{referans_bolge}}</div>
+</div>
+</section>
+
+<section class="section tint">
+<div class="wrap">
+<div class="row-head"><h2>Arvento referansları</h2>
+<div class="chips" data-filter="referanslar-arvento"><button class="chip" data-value="Tümü" aria-pressed="true">Tümü</button><button class="chip" data-value="Kamu" aria-pressed="false">Kamu</button><button class="chip" data-value="Özel" aria-pressed="false">Özel</button></div></div>
+<p class="sub">Türkiye genelinde 130.000'i aşkın müşteri ve 1.400.000'i aşkın araç Arvento ile takip ediliyor. Arvento'nun kurumsal referanslarından bazıları:</p>
+<div class="grid ref-grid" id="referanslar-arvento">{{referans_kartlari}}</div>
+<p class="placeholder" style="margin-top:16px">Rakamlar ve bu bölümdeki referanslar Arvento beyanıdır.</p>
 </div>
 </section>
 {{cta_genel}}
