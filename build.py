@@ -173,7 +173,16 @@ def bloklar(site, kok):
         return f'<div class="ref{" ref-logo" if logo and (KOK / logo).exists() else ""}" data-cat="{e(r["tur"])}">{icerik}</div>'
     b["referans_bolge"] = "\n".join(ref_kart(r) for r in refs if r.get("grup") == "bolge")
     b["referans_kartlari"] = "\n".join(ref_kart(r) for r in refs if r.get("grup") != "bolge")
-    b["referans_seridi"] = "\n".join(f"<span>{e(r.get('kisa') or r['ad'])}</span>" for r in refs if r.get("grup") == "bolge")
+    def serit_ogesi(r, gizli=False):
+        logo = r.get("logo")
+        if logo and (KOK / logo).exists():
+            ic = f'<img src="{kok}{e(logo)}" alt="{"" if gizli else e(r["ad"])}" loading="lazy">'
+        else:
+            ic = f'<span>{e(r.get("kisa") or r["ad"])}</span>'
+        return f'<li class="logo-kart"{" aria-hidden=\"true\"" if gizli else ""} title="{e(r["ad"])}">{ic}</li>'
+    bolge = [r for r in refs if r.get("grup") == "bolge"]
+    # Kesintisiz kayma için liste iki kez yazılır; ikinci kopya ekran okuyuculardan gizlenir
+    b["referans_seridi"] = "".join(serit_ogesi(r) for r in bolge) + "".join(serit_ogesi(r, True) for r in bolge)
     return b
 
 

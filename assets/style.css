@@ -242,3 +242,17 @@ details.sss>div{padding:0 0 18px;color:var(--muted);line-height:1.7}
 .ref-logo img{max-height:76px;max-width:170px;object-fit:contain;transition:transform .25s}
 .ref-logo:hover img{transform:scale(1.05)}
 .ref-logo .ref-ad{font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:500;color:var(--muted-2);margin-top:10px;line-height:1.3}
+
+/* Ana sayfa: kayan referans logoları */
+.logo-bolumu{padding-bottom:72px}
+.logo-ust{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);margin-bottom:8px}
+.logo-bandi{overflow:hidden;padding:12px 0 36px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.logo-iz{list-style:none;margin:0;padding:0;display:flex;gap:20px;width:max-content;animation:logo-kay 55s linear infinite}
+.logo-bandi:hover .logo-iz{animation-play-state:paused}
+@keyframes logo-kay{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 10px))}}
+.logo-kart{flex:none;width:220px;height:120px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px rgba(40,20,120,.06);padding:18px 22px;transition:transform .25s,box-shadow .25s}
+.logo-kart:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(40,20,120,.12)}
+.logo-kart img{max-width:100%;max-height:80px;object-fit:contain}
+.logo-kart span{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;color:var(--ink-2);text-align:center}
+@media (prefers-reduced-motion:reduce){.logo-iz{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.logo-kart[aria-hidden]{display:none}.logo-bandi{-webkit-mask-image:none;mask-image:none}}
+@media (max-width:600px){.logo-kart{width:170px;height:96px;padding:14px}.logo-kart img{max-height:64px}.logo-iz{gap:14px;animation-duration:40s}@keyframes logo-kay{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 7px))}}}
