@@ -8,7 +8,7 @@ Site Türkçedir; tüm metinleri Türkçe ve kurumsal ama sade bir dille yaz.
 
 | Yol | Ne içerir | Ne zaman düzenlenir |
 |---|---|---|
-| `content/site.json` | Firma adı, telefonlar, şubeler, sosyal medya, WhatsApp, çalışma saatleri, Google Form bağlantısı, site adresi | İletişim bilgisi değişince |
+| `content/site.json` | Firma adı, telefonlar, şubeler, sosyal medya, WhatsApp, çalışma saatleri, Google Form bağlantısı, site adresi. `adres`/`telefon` girilmeyen il (şu an Hatay) ofissiz hizmet bölgesi sayılır: İletişim sekmelerinde çıkmaz, şehir sayfasında ofis yerine keşif bölümü ve LocalBusiness yerine Service yapısal verisi üretilir | İletişim bilgisi değişince |
 | `content/cozumler.json` | Çözümler (kategori: Güvenli, Kârlı, Verimli, Yasal, Kamu; isteğe bağlı `baglanti`: kartın gideceği sayfa, yoksa İletişim) | Çözüm ekleme/çıkarma |
 | `content/urunler.json` | Araç takip paketleri ve nesne takibi ürünleri | Paket içeriği değişince |
 | `content/referanslar.json` | Referanslar. `grup: bolge` = 3 Bay'in bölge referansları (Kurumsal sayfasında ve ana sayfa şeridinde en önde), diğerleri Arvento referansları. `logo`: `assets/referans/` içindeki dosya; dosya yoksa kurum adı metin olarak gösterilir. Bölge referansları Türkçe alfabe sırasıyla dizilir. Arvento referanslarında `arac` (araç sayısı) girilirse büyükten küçüğe sıralanır, girilmeyenler alfabetik kalır; araç sayısı sitede gösterilmez. Arvento listesinin kaynağı arvento.com/referanslar (1.000+ araçlı referanslar) | Yeni referans ya da logo |

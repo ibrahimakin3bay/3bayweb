@@ -117,11 +117,12 @@ def bloklar(site, kok):
 
     # Şubeler
     subeler = site["subeler"]
+    ofisler = [x for x in subeler if x.get("adres")]  # adresi olmayan il: ofissiz hizmet bölgesi
     b["sube_sekmeleri"] = "\n".join(
         f'<button class="chip" role="tab" data-tab="s{i}" aria-selected="{"true" if i == 0 else "false"}">{e(s["kisa"])}</button>'
-        for i, s in enumerate(subeler))
+        for i, s in enumerate(ofisler))
     paneller = []
-    for i, s in enumerate(subeler):
+    for i, s in enumerate(ofisler):
         q = e(s["adres"]).replace(" ", "+")
         saat = f'<span class="placeholder">Çalışma saatleri: {e(site["calisma_saatleri"])}</span>' if site.get("calisma_saatleri") else ""
         paneller.append(f'''<div class="branch" data-panel-of="sube" data-panel="s{i}"{"" if i == 0 else " hidden"}>
@@ -131,9 +132,14 @@ def bloklar(site, kok):
 <iframe title="{e(s["ad"])} haritası" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={q}&amp;output=embed"></iframe>
 </div>''')
     b["sube_panelleri"] = "\n".join(paneller)
-    b["bolge_kartlari"] = "\n".join(
-        f'''<a class="card" href="{kok}{s["sayfa"]}"><span class="tag">{e(s["il"])}</span><h3>{e(s["il"])} araç takip ve araç kamerası</h3><p>{e(s["adres"])}</p><p style="color:var(--ink);font-weight:600">{e(s["telefon"])} · {e(site.get("calisma_saatleri", ""))}</p><span class="more gt">{e(s["il"])} sayfası →</span></a>'''
-        for s in subeler)
+    def bolge_karti(s):
+        if s.get("adres"):
+            ic = f'<p>{e(s["adres"])}</p><p style="color:var(--ink);font-weight:600">{e(s["telefon"])} · {e(site.get("calisma_saatleri", ""))}</p>'
+        else:
+            ic = f'<p>{e(s["il"])} genelinde yerinde keşif, kurulum ve teknik destek.</p><p style="color:var(--ink);font-weight:600">Keşif ve demo için iletişim formu</p>'
+        return (f'<a class="card" href="{kok}{s["sayfa"]}"><span class="tag">{e(s["il"])}</span>'
+                f'<h3>{e(s["il"])} araç takip ve araç içi kamera</h3>{ic}<span class="more gt">{e(tr_buyuk(s["il"]))} →</span></a>')
+    b["bolge_kartlari"] = "\n".join(bolge_karti(s) for s in subeler)
     b["bolge_linkleri"] = " · ".join(f'<a href="{kok}{s["sayfa"]}">{e(s["il"])} araç takip</a>' for s in subeler) + f' · <a href="{kok}arac-kamerasi-zorunlulugu.html">Kamera zorunluluğu</a>'
 
     # Çözümler
@@ -276,6 +282,10 @@ def yerel_isletme(site, s):
             "parentOrganization": {"@type": "Organization", "name": site["firma"], "url": taban + "/"}}
 
 
+def tr_buyuk(m):
+    return m.replace("i", "İ").replace("ı", "I").upper()
+
+
 IL_DE = {"Hatay": "Hatay'da", "Gaziantep": "Gaziantep'te", "Malatya": "Malatya'da"}
 
 
@@ -286,16 +296,43 @@ def sehir_sayfalari(site, ortak, adresler):
     taban = site["site_url"].rstrip("/")
     for c in sehirler:
         s = subeler[c["sube"]]
-        q = e(s["adres"]).replace(" ", "+")
+        q = e(s.get("adres", "")).replace(" ", "+")
+        il_de = e(c.get("il_de") or IL_DE.get(s["il"], s["il"] + "'de"))
+        if s.get("adres"):
+            ikinci = f'<a class="btn btn-ghost" href="{tel_link(s["telefon"])}">{e(s["telefon"])}</a>'
+            ofis = f'''<section class="section tint">
+<div class="wrap">
+<h2>{e(s["il"])} ofisimiz</h2>
+<div class="branch">
+<div class="info"><h3 style="font-size:28px">3 Bay Teknoloji {e(s["ad"])}</h3>
+<p style="color:var(--muted);line-height:1.6">{e(s["adres"])}</p>
+<a class="tel gt" href="{tel_link(s["telefon"])}">{e(s["telefon"])}</a>
+<span class="placeholder">Çalışma saatleri: {e(site.get("calisma_saatleri", ""))}</span>
+<a class="btn btn-deep" style="align-self:flex-start" href="https://www.google.com/maps/search/?api=1&amp;query={q}" rel="noopener" target="_blank">Yol tarifi al</a></div>
+<iframe title="3 Bay Teknoloji {e(s["il"])} ofisi haritası" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={q}&amp;output=embed"></iframe>
+</div>
+</div>
+</section>'''
+            veri = yerel_isletme(site, s)
+        else:
+            ikinci = '<a class="btn btn-ghost" href="urunler.html">Paketleri gör</a>'
+            ofis = f'''<section class="section tint">
+<div class="wrap" style="max-width:860px">
+<h2>{il_de} keşif ve kurulum</h2>
+<p class="sub">{e(s["il"])} genelinde filonuzu yerinde inceliyor, kurulumu ve kullanım eğitimini araçlarınızın bulunduğu yerde yapıyoruz. Keşif ve demo için formu doldurun, ekibimiz sizi arasın.</p>
+<a class="btn btn-deep" href="iletisim.html">İletişim formuna git →</a>
+</div>
+</section>'''
+            veri = {"@context": "https://schema.org", "@type": "Service", "@id": f'{taban}/{s["sayfa"]}#hizmet',
+                    "name": f'{s["il"]} araç takip ve araç içi kamera', "serviceType": "Araç takip sistemi ve araç içi kamera",
+                    "description": c["aciklama"], "url": f'{taban}/{s["sayfa"]}',
+                    "areaServed": {"@type": "AdministrativeArea", "name": s["il"]},
+                    "provider": {"@type": "Organization", "name": site["firma"], "url": taban + "/"}}
         diger = " · ".join(f'<a href="{o["sayfa"]}">{e(o["il"])} araç takip</a>' for o in site["subeler"] if o is not s)
         degerler = dict(ortak)
         degerler.update({
-            "il": e(s["il"]), "il_de": e(c.get("il_de") or IL_DE.get(s["il"], s["il"] + "'de")),
+            "il": e(s["il"]), "il_de": il_de, "ikinci_buton": ikinci, "ofis_bolumu": ofis,
             "sehir_baslik": e(c["baslik"]), "giris_1": e(c["giris"][0]), "giris_2": e(c["giris"][1]),
-            "sube_ad": e(s["ad"]), "adres": e(s["adres"]), "telefon": e(s["telefon"]), "tel_link": tel_link(s["telefon"]),
-            "saat": e(site.get("calisma_saatleri", "")),
-            "harita_link": f"https://www.google.com/maps/search/?api=1&amp;query={q}",
-            "harita_gomme": f"https://maps.google.com/maps?q={q}&amp;output=embed",
             "sektor_kartlari": "\n".join(f'<div class="card"><h3>{e(k["baslik"])}</h3><p>{e(k["aciklama"])}</p></div>' for k in c["sektorler"]),
             "sss": "\n".join(f'<details class="sss"><summary>{e(x["soru"])}</summary><div>{e(x["cevap"])}</div></details>' for x in c["sss"]),
             "diger_iller": diger,
@@ -304,7 +341,7 @@ def sehir_sayfalari(site, ortak, adresler):
         yolu = [{"@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": taban + "/"},
                 {"@type": "ListItem", "position": 2, "name": c["baslik"], "item": f'{taban}/{s["sayfa"]}'}]
         meta = {"baslik": c["seo_baslik"], "aciklama": c["aciklama"],
-                "yapisal_veri": ld(yerel_isletme(site, s)) + ld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": yolu})}
+                "yapisal_veri": ld(veri) + ld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": yolu})}
         sayfa_yaz(CIKTI / s["sayfa"], govde, meta, site, ortak, "")
         adresler.append(s["sayfa"])
 
@@ -357,7 +394,7 @@ def main():
            "areaServed": [{"@type": "AdministrativeArea", "name": s["il"]} for s in site["subeler"]],
            "sameAs": [u for u in site["sosyal"].values() if u],
            "contactPoint": [{"@type": "ContactPoint", "telephone": "+90" + re.sub(r"\D", "", s["telefon"]).lstrip("0"),
-                             "contactType": "sales", "areaServed": "TR", "availableLanguage": "Turkish"} for s in site["subeler"]]}
+                             "contactType": "sales", "areaServed": "TR", "availableLanguage": "Turkish"} for s in site["subeler"] if s.get("telefon")]}
     org_json = f'<script type="application/ld+json">{json.dumps(org, ensure_ascii=False)}</script>'
 
     adresler = []
@@ -372,7 +409,7 @@ def main():
         if sablon.stem == "index":
             meta["yapisal_veri"] = org_json
         if sablon.stem == "iletisim":
-            meta["yapisal_veri"] = "".join(ld(yerel_isletme(site, s)) for s in site["subeler"])
+            meta["yapisal_veri"] = "".join(ld(yerel_isletme(site, s)) for s in site["subeler"] if s.get("adres"))
         sayfa_yaz(CIKTI / sablon.name, govde, meta, site, ortak_s, kok)
         adresler.append(sablon.name)
 
