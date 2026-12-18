@@ -24,7 +24,7 @@ Takograf bulundurmayan ya da kullanmayan sürücüye 75.000 TL idari para cezas�
 
 ## Filo yöneticileri için
 
-Belediyeler, hafriyat ve inşaat firmaları ile şehir içi dağıtım yapan işletmeler bu değişiklikten en çok etkilenecek kesim. İlk adım, filodaki 3.500 kg üstü araçları model yılına göre listelemek ve muayene tarihlerini çıkarmak. Takograf cihazı takıldıktan sonra sürücü kartı verilerinin en geç 25 günde bir, araç ünitesi verilerinin en geç 3 ayda bir indirilmesi gerekiyor. Arvento takograf çözümleri bu indirmeyi uzaktan yaparak elle takibi ortadan kaldırıyor.
+Belediyeler, hafriyat ve inşaat firmaları ile şehir içi dağıtım yapan işletmeler bu değişiklikten en çok etkilenecek kesim. İlk adım, filodaki 3.500 kg üstü araçları model yılına göre listelemek ve muayene tarihlerini çıkarmak. Takograf cihazı takıldıktan sonra sürücü kartı verilerinin en geç 25 günde bir, araç ünitesi verilerinin en geç 3 ayda bir indirilmesi gerekiyor. Arvento Takograf Yönetim Modülü sayısal takograf verilerini uzaktan indiriyor, TOBB'a iletiyor; sürüş sürelerini ve ihlalleri raporlayıp analiz ediyor.
 
 Kapsam, tarihler, cezalar ve sık sorulan sorular için [Takograf zorunluluğu rehberimize](../takograf-zorunlulugu.html) göz atabilirsiniz.
 
