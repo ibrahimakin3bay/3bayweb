@@ -96,8 +96,8 @@
   // Kaydırma efektleri: ekrana giren içerik sırayla belirir; üst menüde ilerleme çizgisi; giriş bölümü derinleşir
   window.__belir = true;
   if (document.documentElement.classList.contains('hareket')) {
-    const SEC = '.section h2, .section .sub, .section .row-head, .card, .pkg, .ref, .post, details.sss, .rakam, .cta, .branch, .panel, .tablo, .logo-bandi, .form, .prose>*, .section .chips';
-    const KUTU = '.card, .pkg, .ref, .post, .cta, .branch, .panel, .rakam';
+    const SEC = '.section h2, .section .sub, .section .row-head, .card, .pkg, .ref, .post, details.sss, .rakam, .sektor, .cta, .branch, .panel, .tablo, .logo-bandi, .form, .prose>*, .section .chips';
+    const KUTU = '.card, .pkg, .ref, .post, .cta, .branch, .panel, .rakam, .sektor';
     const hedefler = $$(SEC).filter(el => !el.closest('.hero') && !el.parentElement.closest('.row-head, .card, .pkg, .post, .cta, .panel, .form, details.sss, .branch'));
     const sira = new Map();
     hedefler.forEach(el => {
@@ -124,6 +124,18 @@
     };
     addEventListener('scroll', () => { if (!bekliyor) { bekliyor = true; requestAnimationFrame(guncelle); } }, { passive: true });
     addEventListener('resize', guncelle); guncelle();
+  }
+
+  // Sektör karoları: imleci takip eden ışık ve hafif 3B eğim (yalnızca fareyle)
+  if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    $$('.sektor').forEach(k => {
+      k.addEventListener('pointermove', e => {
+        const r = k.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        k.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); k.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+        k.style.setProperty('--ry', ((x - .5) * 6).toFixed(2) + 'deg'); k.style.setProperty('--rx', ((.5 - y) * 6).toFixed(2) + 'deg');
+      });
+      k.addEventListener('pointerleave', () => { k.style.setProperty('--rx', '0deg'); k.style.setProperty('--ry', '0deg'); });
+    });
   }
 
   // Rakam bandı: görünür olunca sayarak artar; telefonda kaydırmalı slayt ve noktalar

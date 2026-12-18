@@ -142,6 +142,15 @@ def bloklar(site, kok):
     b["bolge_kartlari"] = "\n".join(bolge_karti(s) for s in subeler)
     b["bolge_linkleri"] = " · ".join(f'<a href="{kok}{s["sayfa"]}">{e(s["il"])} araç takip</a>' for s in subeler) + f' · <a href="{kok}arac-kamerasi-zorunlulugu.html">Kamera zorunluluğu</a> · <a href="{kok}takograf-zorunlulugu.html">Takograf zorunluluğu</a>'
 
+    # Sektörler (ana sayfa mozaiği): content/sektorler.json, görseller assets/sektor/<gorsel>.webp
+    def sektor_karo(k, i):
+        oz = "".join(f"<li>{e(x)}</li>" for x in k["ozellikler"])
+        return (f'<a class="sektor{" " + k["boyut"] if k.get("boyut") else ""}" href="{kok}cozumler.html" style="--i:{i}">'
+                f'<img src="{kok}assets/sektor/{e(k["gorsel"])}.webp" alt="{e(k["ad"])} araç takip" loading="lazy" decoding="async">'
+                f'<span class="sektor-isik" aria-hidden="true"></span><span class="sektor-ok" aria-hidden="true">→</span>'
+                f'<div class="sektor-govde"><h3>{e(k["ad"])}</h3><div class="sektor-detay"><div><p>{e(k["ozet"])}</p><ul>{oz}</ul></div></div></div></a>')
+    b["sektor_karolari"] = "\n".join(sektor_karo(k, i) for i, k in enumerate(oku_json("sektorler.json")))
+
     # Çözümler
     cozumler = oku_json("cozumler.json")
     kategoriler = ["Tümü"] + sorted({c["kategori"] for c in cozumler}, key=["Kamu", "Güvenli", "Kârlı", "Verimli", "Yasal"].index)

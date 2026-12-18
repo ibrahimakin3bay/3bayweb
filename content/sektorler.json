@@ -1,0 +1,13 @@
+[
+  {"ad": "Belediye ve Kamu", "gorsel": "kamu", "boyut": "buyuk", "ozet": "Çöp toplama, hafriyat, toplu taşıma ve fen işleri araçlarını tek panelden izleyin; birim bazında raporlayın.", "ozellikler": ["Mobil atık takip", "Yakıt yönetimi ve güvenliği", "Periyodik bakım takibi", "Hafriyat ve damper takibi"]},
+  {"ad": "Lojistik ve Taşımacılık", "gorsel": "lojistik", "boyut": "genis", "ozet": "Ağır vasıta, dorse ve yükünüzü uçtan uca görün; takograf verilerinizi uzaktan yönetin.", "ozellikler": ["Uzaktan takograf", "Dorse takibi", "Yakıt deposu güvenliği", "Yapay zekâ destekli güvenli sürüş"]},
+  {"ad": "Okul ve Personel Taşımacılığı", "gorsel": "okul", "ozet": "Yolcu güvenliğini ve güzergâh uyumunu kontrol edin.", "ozellikler": ["Canlı konum paylaşımı", "Güzergâh ve durak kontrolü", "Sürücü davranış analizi"]},
+  {"ad": "Yolcu Taşımacılığı", "gorsel": "yolcu", "ozet": "Otobüs ve minibüslerde kamera ve takip zorunluluğuna uyumlu çözümler.", "ozellikler": ["Araç içi ve yol kamerası", "Hız limiti uyarıları", "Acil durum butonu"]},
+  {"ad": "İnşaat ve Hafriyat", "gorsel": "insaat", "boyut": "buyuk", "ozet": "İş makinesi ve kamyonlarınızın çalışma saatlerini, bölgelerini ve yakıtını takip edin.", "ozellikler": ["Çalışma saati takibi", "Bölge dışı hareket uyarısı", "Damper sensörü", "Yakıt kaçağı kontrolü"]},
+  {"ad": "Hızlı Tüketim ve Perakende", "gorsel": "perakende", "boyut": "uzun", "ozet": "Dağıtım araçlarınızın rotasını, teslimat duraklarını ve kapı açılışlarını izleyin.", "ozellikler": ["Rota ve bölge tanımlama", "Kapı durum takibi", "Soğuk zincir sıcaklık takibi"]},
+  {"ad": "Soğuk Zincir", "gorsel": "soguk", "ozet": "Yükün sıcaklığını yol boyunca kayıt altına alın.", "ozellikler": ["Sıcaklık takibi ve alarm", "Kapı durum takibi", "Rota geçmişi"]},
+  {"ad": "Araç Kiralama", "gorsel": "kiralama", "ozet": "Kiradaki araçlarınızın konumunu ve kullanımını görün.", "ozellikler": ["Anlık konum ve rota geçmişi", "Kilometre ve bakım takibi", "Hız ve bölge uyarıları"]},
+  {"ad": "Sağlık", "gorsel": "saglik", "ozet": "Ambulans ve sağlık araçlarını anlık konumla yönetin.", "ozellikler": ["Canlı konum", "Sürüş davranışı analizi", "İlaç ve aşı için sıcaklık takibi"]},
+  {"ad": "Enerji", "gorsel": "enerji", "ozet": "Sahaya dağılmış ekip araçlarını tek ekranda toplayın.", "ozellikler": ["Saha ekibi konumu", "Bölge tanımlama", "Yakıt tüketimi takibi"]},
+  {"ad": "Finans", "gorsel": "finans", "boyut": "genis", "ozet": "Para nakil araçlarında güzergâhı, kapı açılışlarını ve araç içini kontrol altında tutun.", "ozellikler": ["Rota sapma uyarısı", "Kapı durum takibi", "Araç içi kamera", "Acil durum butonu"]}
+]
