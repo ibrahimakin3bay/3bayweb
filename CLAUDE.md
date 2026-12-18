@@ -73,5 +73,5 @@ Desteklenen biçim: `## başlık`, `- liste`, `**kalın**`, `[metin](adres)` ve 
 
 ## Alan adı
 
-Site şu an `https://ibrahimakin3bay.github.io/3bayweb` adresinde. 3bayteknoloji.com'a geçildiğinde:
-`content/site.json` içindeki `site_url` değerini `https://3bayteknoloji.com` yap ve depo köküne içinde yalnızca `3bayteknoloji.com` yazan bir `CNAME` dosyası ekle.
+Site şu an `https://ibrahimakin3bay.github.io/3bayweb` adresinde. 3bayteknoloji.com'a geçildiğinde `content/site.json` içindeki `site_url` değerini `https://3bayteknoloji.com` yap (site haritası, robots.txt ve kanonik adresler buradan üretilir).
+Site GitHub Actions ile yayınlandığı için `CNAME` dosyası dikkate alınmaz; alan adını depo sahibi GitHub'da Settings → Pages → Custom domain alanından girer. DNS'te yalnızca web kayıtları (A, AAAA, www CNAME) değişir; MX ve e-posta TXT kayıtlarına dokunulmaz. Ayrıntılar "3bayteknoloji.com yayına alma rehberi" dokümanındadır.
