@@ -99,7 +99,8 @@
   {
     "kategori": "Yasal",
     "baslik": "Arvento Takograf Çözümleri",
-    "aciklama": "Takograf verilerini uzaktan indirin, sürüş ve dinlenme sürelerini otomatik kontrol edin."
+    "aciklama": "Takograf verilerini uzaktan indirin, sürüş ve dinlenme sürelerini otomatik kontrol edin.",
+    "baglanti": "takograf-zorunlulugu.html"
   },
   {
     "kategori": "Yasal",

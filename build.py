@@ -140,7 +140,7 @@ def bloklar(site, kok):
         return (f'<a class="card" href="{kok}{s["sayfa"]}"><span class="tag">{e(s["il"])}</span>'
                 f'<h3>{e(s["il"])} araç takip ve araç içi kamera</h3>{ic}<span class="more gt">{e(tr_buyuk(s["il"]))} →</span></a>')
     b["bolge_kartlari"] = "\n".join(bolge_karti(s) for s in subeler)
-    b["bolge_linkleri"] = " · ".join(f'<a href="{kok}{s["sayfa"]}">{e(s["il"])} araç takip</a>' for s in subeler) + f' · <a href="{kok}arac-kamerasi-zorunlulugu.html">Kamera zorunluluğu</a>'
+    b["bolge_linkleri"] = " · ".join(f'<a href="{kok}{s["sayfa"]}">{e(s["il"])} araç takip</a>' for s in subeler) + f' · <a href="{kok}arac-kamerasi-zorunlulugu.html">Kamera zorunluluğu</a> · <a href="{kok}takograf-zorunlulugu.html">Takograf zorunluluğu</a>'
 
     # Çözümler
     cozumler = oku_json("cozumler.json")

@@ -47,7 +47,7 @@ Sitedeki formlar, `content/site.json` → `google_form` ayarındaki Google Form'
 - Sayfada tek `<h1>` olur. Görsel slogan `<p class="display">`, anahtar kelimeli başlık `<h1 class="kicker">` olarak yazılır.
 - Şehir sayfalarının metinleri birbirinin kopyası olmamalı; her il için özgün içerik yaz.
 - `<details class="sss"><summary>Soru</summary><div>Cevap</div></details>` biçimindeki SSS'lerden FAQPage yapısal verisi otomatik üretilir; şehir sayfaları ve İletişim için LocalBusiness verisi `site.json` şubelerinden üretilir.
-- Mevzuat sayfası (`arac-kamerasi-zorunlulugu.html`) resmi kaynağa dayanır; değişiklik varsa kaynağını doğrulamadan güncelleme ve "Son kontrol" tarihini yenile.
+- Mevzuat sayfaları (`arac-kamerasi-zorunlulugu.html`, `takograf-zorunlulugu.html`) resmi kaynağa dayanır; değişiklik varsa kaynağını doğrulamadan güncelleme ve "Son kontrol" tarihini yenile.
 
 ## Blog yazısı ekleme
 
