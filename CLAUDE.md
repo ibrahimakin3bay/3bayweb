@@ -71,7 +71,10 @@ Paragraf metni...
 `taslak: evet` olan yazılar yayınlanmaz. Kategoriler: Güvenli Sürüş, Yakıt, Mevzuat, Kamu, Sektör, Sahadan (gerekirse yenisi açılabilir). Başka sitelerin haberlerinden yazı hazırlarken metni kopyalama; kendi cümlelerinle özetle, filo yönetimi açısından yorum ekle ve sonuna `Kaynak: [Başlık](adres)` satırı koy.
 Desteklenen biçim: `## başlık`, `- liste`, `**kalın**`, `[metin](adres)` ve paragraflar.
 
-## Alan adı
+## Yayın adresi ve hosting'e taşıma
 
-Site şu an `https://ibrahimakin3bay.github.io/3bayweb` adresinde. 3bayteknoloji.com'a geçildiğinde `content/site.json` içindeki `site_url` değerini `https://3bayteknoloji.com` yap (site haritası, robots.txt ve kanonik adresler buradan üretilir).
-Site GitHub Actions ile yayınlandığı için `CNAME` dosyası dikkate alınmaz; alan adını depo sahibi GitHub'da Settings → Pages → Custom domain alanından girer. DNS'te yalnızca web kayıtları (A, AAAA, www CNAME) değişir; MX ve e-posta TXT kayıtlarına dokunulmaz. Ayrıntılar "3bayteknoloji.com yayına alma rehberi" dokümanındadır.
+Site şu an `https://ibrahimakin3bay.github.io/3bayweb` adresinde. Plan: site 3bayteknoloji.com'un kendi hosting'ine taşınacak; DNS ve e-posta kayıtları değişmeyecek. Adımlar "3bayteknoloji.com yayına alma rehberi" dokümanındadır. Taşıma günü:
+- `content/site.json` → `site_url` = `https://3bayteknoloji.com` (site haritası, robots.txt ve kanonik adresler buradan üretilir).
+- `.github/workflows/` içindeki akış, derlenen `_site/` klasörünü FTP ile hosting'e yükleyecek şekilde değiştirilir. FTP bilgileri yalnızca GitHub Secrets'ta durur (`FTP_SUNUCU`, `FTP_KULLANICI`, `FTP_SIFRE`); depoya ya da sohbete yazılmaz.
+- Sunucu Linux ise `.htaccess`, Windows ise `web.config` eklenir: HTTPS'e ve tek adrese (www/www'suz) yönlendirme, 404 sayfası, eski site adreslerinin 301 yönlendirmesi, sıkıştırma ve önbellek. Dosyanın `_site/` içine kopyalandığını kontrol et.
+- Hosting'e yükleme çalışınca GitHub Pages yayını akıştan çıkarılır.
