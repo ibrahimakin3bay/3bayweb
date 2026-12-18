@@ -291,6 +291,12 @@ def yerel_isletme(site, s):
             "parentOrganization": {"@type": "Organization", "name": site["firma"], "url": taban + "/"}}
 
 
+def kisalt(m, n=158):
+    """Meta açıklamayı arama sonucunda kesilmeyecek uzunluğa indirir (kelime sınırında)."""
+    m = " ".join(m.split())
+    return m if len(m) <= n else m[:n].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
 def tr_buyuk(m):
     return m.replace("i", "İ").replace("ı", "I").upper()
 
@@ -370,7 +376,7 @@ def sayfa_yaz(yol, govde, meta, site, ortak, kok=""):
         "kok": kok,
         "menu": menu,
         "baslik": e(meta.get("baslik", site["kisa_ad"])),
-        "aciklama": e(meta.get("aciklama", "")),
+        "aciklama": e(kisalt(meta.get("aciklama", ""))),
         "canonical": site["site_url"].rstrip("/") + "/" + str(yol.relative_to(CIKTI)).replace("index.html", ""),
         "yapisal_veri": meta.get("yapisal_veri", ""),
     })
@@ -432,7 +438,8 @@ def main():
 <div class="wrap"><a class="kicker" href="{kok}blog.html">← Blog · {e(y.get("kategori", "Genel"))}</a><h1>{e(y.get("baslik", ""))}</h1><p class="lead">{e(tarih_tr(y.get("tarih", "")))}</p></div></section>
 <article class="article">{markdown(y["govde"])}</article>
 {cta("Yazıda anlatılanları filonuzda görün", "Ücretsiz demo için bize ulaşın.", kok)}'''
-        meta = {"baslik": f'{y.get("baslik", "")} | {site["kisa_ad"]}', "aciklama": y.get("ozet", "")}
+        bb = y.get("baslik", "")
+        meta = {"baslik": bb if len(bb) + len(site["kisa_ad"]) + 3 > 65 else f'{bb} | {site["kisa_ad"]}', "aciklama": y.get("ozet", "")}
         sayfa_yaz(CIKTI / "blog" / f'{y["slug"]}.html', govde, meta, site, ortak, kok)
         adresler.append(f'blog/{y["slug"]}.html')
 
