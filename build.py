@@ -140,7 +140,7 @@ def bloklar(site, kok):
         return (f'<a class="card" href="{kok}{s["sayfa"]}"><span class="tag">{e(s["il"])}</span>'
                 f'<h3>{e(s["il"])} araç takip ve araç içi kamera</h3>{ic}<span class="more gt">{e(tr_buyuk(s["il"]))} →</span></a>')
     b["bolge_kartlari"] = "\n".join(bolge_karti(s) for s in subeler)
-    b["bolge_linkleri"] = " · ".join(f'<a href="{kok}{s["sayfa"]}">{e(s["il"])} araç takip</a>' for s in subeler) + f' · <a href="{kok}arac-kamerasi-zorunlulugu.html">Kamera zorunluluğu</a> · <a href="{kok}takograf-zorunlulugu.html">Takograf zorunluluğu</a> · <a href="{kok}uyum-kontrol.html">Uyum testi</a>'
+    b["bolge_linkleri"] = " · ".join(f'<a href="{kok}{s["sayfa"]}">{e(s["il"])} araç takip</a>' for s in subeler) + f' · <a href="{kok}arac-kamerasi-zorunlulugu.html">Kamera zorunluluğu</a> · <a href="{kok}takograf-zorunlulugu.html">Takograf zorunluluğu</a> · <a href="{kok}uetds-zorunlulugu.html">U-ETDS zorunluluğu</a> · <a href="{kok}uyum-kontrol.html">Uyum testi</a>'
 
     b["arac3d"] = arac3d_bolumu(kok)
     b["kamera_konsol"] = kamera_konsol(kok)
@@ -284,7 +284,7 @@ def uyum_araci(kok, form_alanlari, form_adresi):
 <label class="consent"><input type="checkbox" name="kvkk" required><span><a href="{kok}kvkk.html">KVKK Aydınlatma Metni</a>'ni okudum, onaylıyorum.</span></label>
 <button class="btn flow" type="submit">Beni arayın</button>
 </form><p class="form-msg" role="status" hidden></p></div>
-<p class="uy-dipnot">Kaynak: Resmî Gazete 19.08.2025/32991 ve 27.02.2026/33181. Bilgilendirme amaçlıdır; aracınızın durumunu muayene istasyonuyla teyit edin. Son kontrol: {e(u["son_kontrol"])}.</p>
+<p class="uy-dipnot">Kaynak: Resmî Gazete 19.08.2025/32991 ve 27.02.2026/33181; Karayolu Taşıma Yönetmeliği md. 40 (U-ETDS). Bilgilendirme amaçlıdır; aracınızın durumunu muayene istasyonuyla teyit edin. Son kontrol: {e(u["son_kontrol"])}.</p>
 </div>
 </div>
 </div>

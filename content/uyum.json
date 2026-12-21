@@ -1,25 +1,108 @@
 {
-  "_aciklama": "Mevzuat uyum kontrolcüsünün kuralları. Kaynaklar: 19.08.2025 tarihli ve 32991 sayılı Resmî Gazete (Karayolları Trafik Yönetmeliği değişikliği, kamera ve takip sistemi); 27.02.2026 tarihli ve 33181 sayılı Resmî Gazete (7574 sayılı Kanun, takograf). Değişiklik olursa önce resmî kaynağı doğrula, sonra arac-kamerasi-zorunlulugu.html ve takograf-zorunlulugu.html ile birlikte güncelle.",
+  "_aciklama": "Mevzuat uyum kontrolcüsünün kuralları. Kaynaklar: 19.08.2025 tarihli ve 32991 sayılı Resmî Gazete (Karayolları Trafik Yönetmeliği değişikliği, kamera ve takip sistemi); 27.02.2026 tarihli ve 33181 sayılı Resmî Gazete (7574 sayılı Kanun, takograf). U-ETDS: Karayolu Taşıma Yönetmeliği 40. madde ve TOBB 15.11.2023/12458 yazısı (şehirlerarası yolcu taşımacılığında ATS verisi 1.1.2024'ten beri). Değişiklik olursa önce resmî kaynağı doğrula, sonra arac-kamerasi-zorunlulugu.html ve takograf-zorunlulugu.html ile birlikte güncelle.",
   "son_kontrol": "21 Aralık 2026",
   "arac_tipleri": [
-    {"id": "taksi", "ad": "Taksi / taksi dolmuş", "ikon": "taksi", "kamera": true, "takograf": "hayir"},
-    {"id": "minibus", "ad": "Minibüs / midibüs", "alt": "Ticari yolcu (M2)", "ikon": "minibus", "kamera": true, "takograf": "koltuk"},
-    {"id": "otobus", "ad": "Otobüs", "alt": "Ticari yolcu (M3)", "ikon": "otobus", "kamera": true, "takograf": "koltuk", "koltuk_varsayilan": true},
-    {"id": "servis", "ad": "Okul / personel servisi", "ikon": "servis", "kamera": true, "takograf": "koltuk", "okul": true},
-    {"id": "belediye_tt", "ad": "Belediye toplu taşıma", "ikon": "otobus", "kamera": true, "takograf": "koltuk", "koltuk_varsayilan": true, "resmi": true},
-    {"id": "kamyon", "ad": "Kamyon / çekici", "alt": "3.500 kg üstü", "ikon": "kamyon", "kamera": false, "takograf": "evet"},
-    {"id": "belediye_is", "ad": "Belediye hizmet aracı", "alt": "Çöp, hafriyat; 3.500 kg üstü", "ikon": "cop", "kamera": false, "takograf": "evet", "resmi": true},
-    {"id": "hafif", "ad": "Kamyonet / hafif ticari", "alt": "3.500 kg ve altı", "ikon": "kamyonet", "kamera": false, "takograf": "hayir"},
-    {"id": "ozel", "ad": "Özel otomobil", "ikon": "otomobil", "kamera": false, "takograf": "hayir"}
+    {
+      "id": "taksi",
+      "ad": "Taksi / taksi dolmuş",
+      "ikon": "taksi",
+      "kamera": true,
+      "takograf": "hayir"
+    },
+    {
+      "id": "minibus",
+      "ad": "Minibüs / midibüs",
+      "alt": "Ticari yolcu (M2)",
+      "ikon": "minibus",
+      "kamera": true,
+      "takograf": "koltuk",
+      "uetds": true
+    },
+    {
+      "id": "otobus",
+      "ad": "Otobüs",
+      "alt": "Ticari yolcu (M3)",
+      "ikon": "otobus",
+      "kamera": true,
+      "takograf": "koltuk",
+      "koltuk_varsayilan": true,
+      "uetds": true
+    },
+    {
+      "id": "servis",
+      "ad": "Okul / personel servisi",
+      "ikon": "servis",
+      "kamera": true,
+      "takograf": "koltuk",
+      "okul": true
+    },
+    {
+      "id": "belediye_tt",
+      "ad": "Belediye toplu taşıma",
+      "ikon": "otobus",
+      "kamera": true,
+      "takograf": "koltuk",
+      "koltuk_varsayilan": true,
+      "resmi": true
+    },
+    {
+      "id": "kamyon",
+      "ad": "Kamyon / çekici",
+      "alt": "3.500 kg üstü",
+      "ikon": "kamyon",
+      "kamera": false,
+      "takograf": "evet"
+    },
+    {
+      "id": "belediye_is",
+      "ad": "Belediye hizmet aracı",
+      "alt": "Çöp, hafriyat; 3.500 kg üstü",
+      "ikon": "cop",
+      "kamera": false,
+      "takograf": "evet",
+      "resmi": true
+    },
+    {
+      "id": "hafif",
+      "ad": "Kamyonet / hafif ticari",
+      "alt": "3.500 kg ve altı",
+      "ikon": "kamyonet",
+      "kamera": false,
+      "takograf": "hayir"
+    },
+    {
+      "id": "ozel",
+      "ad": "Özel otomobil",
+      "ikon": "otomobil",
+      "kamera": false,
+      "takograf": "hayir"
+    }
   ],
   "kamera": {
     "baslik": "Araç takip sistemi + iç/dış kamera",
-    "gerekenler": ["Araç takip sistemi", "İç ve dış kamera", "Görüntü kayıt cihazı", "Acil durum butonu"],
+    "gerekenler": [
+      "Araç takip sistemi",
+      "İç ve dış kamera",
+      "Görüntü kayıt cihazı",
+      "Acil durum butonu"
+    ],
     "yeni_tescil_yili": 2026,
     "takvim": [
-      {"min": 2023, "max": 2025, "tarih": "2026-01-01"},
-      {"min": 2018, "max": 2022, "tarih": "2027-01-01"},
-      {"min": 0, "max": 2017, "tarih": "2028-01-01"}
+      {
+        "min": 2023,
+        "max": 2025,
+        "tarih": "2026-01-01"
+      },
+      {
+        "min": 2018,
+        "max": 2022,
+        "tarih": "2027-01-01"
+      },
+      {
+        "min": 0,
+        "max": 2017,
+        "tarih": "2028-01-01"
+      }
     ],
     "yaptirim": "Şart aranan muayenede donanımları eksik araç muayeneden geçemez.",
     "okul_notu": "18 Şubat – 1 Ekim 2025 arasında okul servisi olarak tescil edilen ve uygun kamera ile kayıt cihazı bulunan araçlarda şart 31 Aralık 2027 sonrası ilk muayeneye kadar aranmaz.",
@@ -28,18 +111,54 @@
   },
   "takograf": {
     "baslik": "Takograf",
-    "gerekenler": ["Onaylı takograf cihazı (yetkili servis takar ve damgalar)", "Her sürücü için takograf sürücü kartı", "Düzenli veri indirme: kart 25 günde, araç ünitesi 3 ayda bir"],
+    "gerekenler": [
+      "Onaylı takograf cihazı (yetkili servis takar ve damgalar)",
+      "Her sürücü için takograf sürücü kartı",
+      "Düzenli veri indirme: kart 25 günde, araç ünitesi 3 ayda bir"
+    ],
     "yeni_tescil_yili": 2026,
     "takvim": [
-      {"min": 2021, "max": 9999, "tarih": "2026-12-31"},
-      {"min": 2016, "max": 2020, "tarih": "2027-12-31"},
-      {"min": 2011, "max": 2015, "tarih": "2028-12-31"},
-      {"min": 1996, "max": 2010, "tarih": "2029-12-31"},
-      {"min": 1985, "max": 1995, "tarih": "2030-12-31"}
+      {
+        "min": 2021,
+        "max": 9999,
+        "tarih": "2026-12-31"
+      },
+      {
+        "min": 2016,
+        "max": 2020,
+        "tarih": "2027-12-31"
+      },
+      {
+        "min": 2011,
+        "max": 2015,
+        "tarih": "2028-12-31"
+      },
+      {
+        "min": 1996,
+        "max": 2010,
+        "tarih": "2029-12-31"
+      },
+      {
+        "min": 1985,
+        "max": 1995,
+        "tarih": "2030-12-31"
+      }
     ],
     "yaptirim": "Takograf bulundurmamak ya da kullanmamak: sürücüye 75.000 TL; sürücü işleten değilse işletene 150.000 TL. Eksik giderilene kadar araç trafikten men edilir.",
     "resmi_notu": "Belediye ve resmî araçlarda, ilk kez tescil edilecek araçlar için şart 27 Şubat 2027'ye kadar aranmaz.",
     "cozum": "Takograf cihazı satmıyoruz; Arvento Takograf Yönetim Modülü ile sayısal takograf verilerini uzaktan indirip TOBB'a iletiyor, sürüş sürelerini ve ihlalleri raporluyoruz.",
     "sayfa": "takograf-zorunlulugu.html"
+  },
+  "uetds": {
+    "baslik": "U-ETDS bildirimi ve araç takip (ATS)",
+    "gerekenler": [
+      "Sefer, personel ve yolcu bilgilerinin U-ETDS'ye bildirimi (tarifesiz seferlerde seyahatten en geç 1 saat önce)",
+      "Sefer boyunca her 2 dakikada bir araç takip (ATS) konum verisi",
+      "Takip cihazı arızası 24 saatte bildirilir, 72 saatte giderilir"
+    ],
+    "yaptirim": "Karayolu Taşıma Yönetmeliği 69/8: hiç ATS verisi gönderilmeyen her sefer için (a), eksik ya da hatalı veride (b) bendi uygulanır.",
+    "not": "Yükümlülük yetki belgesine göre belirlenir (A1, A2, B1, B2, D1, D2).",
+    "cozum": "Arvento araç takip sistemiyle otobüslerinizin konumunu, hızını ve duraklamalarını anlık izliyoruz; U-ETDS veri aktarımı ve kurulum planını filonuza göre birlikte netleştiriyoruz.",
+    "sayfa": "uetds-zorunlulugu.html"
   }
 }

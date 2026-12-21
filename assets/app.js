@@ -163,7 +163,7 @@
     function hesapla() {
       const tip = U.arac_tipleri.find(t => t.id === deger('uy-tip'));
       const y = +yil.value; yilDeger.textContent = y >= 2027 ? '2026 +' : y;
-      const takografIlgili = tip.takograf === 'evet' || tip.takograf === 'koltuk';
+      const takografIlgili = tip.takograf === 'evet' || tip.takograf === 'koltuk' || !!tip.uetds;
       $('[data-soru="alan"]', uyum).hidden = !takografIlgili;
       $('[data-soru="koltuk"]', uyum).hidden = tip.takograf !== 'koltuk';
       const sonuc = [];
@@ -183,13 +183,17 @@
         else { const r = kural(R, y); o.tarih = r.tarih; o.gun = gunKaldi(r.tarih); o.ne = `${tarihYaz(r.tarih)} sonrası ilk muayenede aranır`; }
         sonuc.push(o);
       }
+      if (tip.uetds && deger('uy-alan') === 'dis' && U.uetds) {
+        const R = U.uetds;
+        sonuc.push({ ad: R.baslik, R, notlar: [R.not], ne: 'Şehirlerarası yolcu taşımacılığında 1 Ocak 2024\'ten beri zorunlu', gun: 0 });
+      }
       // özet
       const sirali = sonuc.filter(o => o.gun !== null).sort((a, b) => a.gun - b.gun);
       const enYakin = sirali[0];
       uyum.dataset.durum = enYakin ? durumOf(enYakin.gun)[0] : 'yok';
       if (!sonuc.length) {
         $('.uy-durum-etiket', uyum).textContent = 'Kapsam dışı';
-        $('.uy-hukum', uyum).textContent = 'Bu iki zorunluluğun kapsamında değilsiniz';
+        $('.uy-hukum', uyum).textContent = 'Bu zorunlulukların kapsamında değilsiniz';
         $('.uy-hukum-alt', uyum).textContent = 'Yine de araç takip ve kamera; yakıt, güvenlik ve sigorta tarafında fark yaratır.';
         say(0); sayiAlt.textContent = 'zorunluluk'; halka.style.setProperty('--oran', 0);
       } else {
