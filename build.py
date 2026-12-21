@@ -143,6 +143,7 @@ def bloklar(site, kok):
     b["bolge_linkleri"] = " · ".join(f'<a href="{kok}{s["sayfa"]}">{e(s["il"])} araç takip</a>' for s in subeler) + f' · <a href="{kok}arac-kamerasi-zorunlulugu.html">Kamera zorunluluğu</a> · <a href="{kok}takograf-zorunlulugu.html">Takograf zorunluluğu</a> · <a href="{kok}uyum-kontrol.html">Uyum testi</a>'
 
     b["arac3d"] = arac3d_bolumu(kok)
+    b["kamera_konsol"] = kamera_konsol(kok)
     b["gun24"] = gun24_bolumu(kok)
     b["panel_demo"] = panel_demo(kok)
     b["yapilandirici"] = yapilandirici(kok, b["form_alanlari"], b["form_adresi"])
@@ -290,6 +291,42 @@ def uyum_araci(kok, form_alanlari, form_adresi):
 <button type="button" class="uy-mini" hidden><span class="uy-mini-metin"></span><span aria-hidden="true">Sonuç ↓</span></button>
 <script type="application/json" class="uy-veri">{veri}</script>
 </section>'''
+
+
+def kamera_konsol(kok):
+    """Güvenli Sürüş girişindeki canlı izleme konsolu (örnek akış): content/kamera_konsol.json."""
+    k = oku_json("kamera_konsol.json")
+    O = k["olaylar"]; ilk = O[0]
+    KANAL = {"ic": "İÇ KAMERA", "yol": "YOL KAMERASI"}
+    def kat(o, i):
+        x, y, w, h = o["kutu"]; fx, fy, z = o["odak"]
+        return (f'<div class="kk-kat{" aktif" if i == 0 else ""}" data-i="{i}" style="--fx:{fx * 100}%;--fy:{fy * 100}%;--z:{z};--bx:{x}%;--by:{y}%;--bw:{w}%;--bh:{h}%">'
+                f'<img src="{kok}assets/kamera/{e(o["gorsel"])}.webp" alt="" width="1280" height="720" decoding="async"{"" if i == 0 else " loading=\"lazy\""}>'
+                f'<span class="kk-kutu" data-seviye="{e(o["seviye"])}"><i></i><i></i><i></i><i></i><b>{e(o["etiket"])}</b></span></div>')
+    katlar = "".join(kat(o, i) for i, o in enumerate(O))
+    pip = "".join(f'<img src="{kok}assets/kamera/{e(o["gorsel"])}.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" data-i="{i}"{" class=\"aktif\"" if i == next(j for j, x in enumerate(O) if x["kanal"] != ilk["kanal"]) else ""}>' for i, o in enumerate(O))
+    dugmeler = "".join(f'<button type="button" data-kk="{i}" aria-pressed="{"true" if i == 0 else "false"}"><span class="kk-d-nokta" data-seviye="{e(o["seviye"])}"></span>{e(o["dugme"])}</button>' for i, o in enumerate(O))
+    adimlar = "".join(f'<li><span></span>{e(a)}</li>' for a in k["adimlar"])
+    veri = json.dumps({"olaylar": O, "kanal": KANAL}, ensure_ascii=False).replace("</", "<\\/")
+    return f'''<div class="kk" data-kk-konsol>
+<div class="kk-ust" aria-hidden="true"><span class="kk-rec"><i></i>CANLI</span><span class="kk-kanal">{KANAL[ilk["kanal"]]}</span><span class="kk-bilgi">ARAÇ 07 · <b class="kk-hiz">58</b> km/s · <b class="kk-saat">--:--:--</b></span><span class="kk-etiket">Örnek akış</span></div>
+<div class="kk-govde">
+<div class="kk-ekran" aria-hidden="true">
+{katlar}
+<div class="kk-tarama"></div>
+<button type="button" class="kk-pip" tabindex="-1" aria-hidden="true"><span class="kk-pip-ad">{KANAL["yol" if ilk["kanal"] == "ic" else "ic"]}</span>{pip}</button>
+<div class="kk-ses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><div><small>Araç içi sesli uyarı</small><p class="kk-ses-metin">“{e(ilk["ses"])}”</p></div><span class="kk-dalga"><i></i><i></i><i></i><i></i><i></i></span></div>
+</div>
+<aside class="kk-yan">
+<div class="kk-olay" aria-live="polite"><small class="kk-olay-kanal">{KANAL[ilk["kanal"]]}</small><strong class="kk-olay-baslik">{e(ilk["baslik"])}</strong></div>
+<ol class="kk-adimlar" aria-label="Olay anında sistemin adımları">{adimlar}</ol>
+<div class="kk-puan"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" class="kk-puan-iz"/><circle cx="32" cy="32" r="27" class="kk-puan-dolu" pathLength="100"/></svg><div><b class="kk-puan-deger">100</b><small>Sürüş puanı<br>örnek veri</small></div></div>
+<ul class="kk-gunluk" aria-label="Son olaylar"></ul>
+</aside>
+</div>
+<div class="kk-secici" role="group" aria-label="Algılama örneğini seçin">{dugmeler}</div>
+<script type="application/json" class="kk-veri">{veri}</script>
+</div>'''
 
 
 def arac3d_bolumu(kok):

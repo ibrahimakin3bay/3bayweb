@@ -247,6 +247,71 @@
     hesapla();
   }
 
+  // Güvenli Sürüş girişi: canlı izleme konsolu (örnek akış) — olaylar sırayla ya da seçilerek oynatılır
+  const kk = $('[data-kk-konsol]');
+  if (kk) {
+    const K = JSON.parse($('.kk-veri', kk).textContent), O = K.olaylar, SURE = 6500, sakin = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const katlar = $$('.kk-kat', kk), pipler = $$('.kk-pip img', kk), dugmeler = $$('[data-kk]', kk), adimlar = $$('.kk-adimlar li', kk);
+    const ses = $('.kk-ses', kk), olayKart = $('.kk-olay', kk), gunluk = $('.kk-gunluk', kk);
+    const puanEl = $('.kk-puan-deger', kk), puanHalka = $('.kk-puan-dolu', kk);
+    const iki = n => String(n).padStart(2, '0');
+    const saatYaz = () => { const d = new Date(); return `${iki(d.getHours())}:${iki(d.getMinutes())}:${iki(d.getSeconds())}`; };
+    let simdi = 0, puan = 100, zamanlar = [], oto = null, durakla = 0, gorunur = true, ustunde = false, hiz = 58;
+    const temizle = () => { zamanlar.forEach(clearTimeout); zamanlar = []; };
+    const sonra = (ms, f) => zamanlar.push(setTimeout(f, sakin ? 0 : ms));
+    const puanYaz = (hedef) => {
+      const bas = +puanEl.textContent, t0 = performance.now();
+      const adim = t => { const k = Math.min(1, (t - t0) / 700); puanEl.textContent = Math.round(bas + (hedef - bas) * k); if (k < 1) requestAnimationFrame(adim); };
+      requestAnimationFrame(adim);
+      puanHalka.style.strokeDashoffset = 100 - hedef;
+      puanHalka.style.stroke = hedef < 75 ? '#FF4D6D' : hedef < 88 ? '#FFB020' : '#13BFD9';
+    };
+    const goster = (i, kullanici) => {
+      temizle(); simdi = i; const o = O[i];
+      katlar.forEach((k, j) => { k.classList.remove('aktif'); if (j === i) { void k.offsetWidth; k.classList.add('aktif'); } });
+      const diger = O.findIndex((x, j) => x.kanal !== o.kanal && j !== i);
+      pipler.forEach((p, j) => p.classList.toggle('aktif', j === diger));
+      $('.kk-pip-ad', kk).textContent = K.kanal[O[diger].kanal];
+      $('.kk-pip', kk).dataset.git = diger;
+      $('.kk-kanal', kk).textContent = K.kanal[o.kanal];
+      dugmeler.forEach((d, j) => { d.setAttribute('aria-pressed', j === i); if (j === i) { d.style.animation = 'none'; void d.offsetWidth; d.style.animation = ''; } });
+      kk.classList.toggle('durdu', !!kullanici || sakin);
+      olayKart.dataset.seviye = o.seviye;
+      $('.kk-olay-kanal', kk).textContent = K.kanal[o.kanal];
+      $('.kk-olay-baslik', kk).textContent = 'Algılanıyor…';
+      olayKart.classList.remove('gir');
+      ses.classList.remove('gir', 'konusuyor');
+      adimlar.forEach(a => a.classList.remove('tamam', 'simdi'));
+      adimlar[0].classList.add('simdi');
+      sonra(900, () => {
+        $('.kk-olay-baslik', kk).textContent = o.baslik; void olayKart.offsetWidth; olayKart.classList.add('gir');
+        adimlar[0].classList.replace('simdi', 'tamam'); adimlar[1].classList.add('simdi');
+        let yeni = puan - o.puan; if (yeni < 60) yeni = 100 - o.puan; puan = yeni; puanYaz(puan);
+        const li = document.createElement('li'); li.innerHTML = `<time>${saatYaz()}</time><span></span>`; li.lastChild.textContent = o.baslik;
+        gunluk.prepend(li); while (gunluk.children.length > 3) gunluk.lastChild.remove();
+      });
+      sonra(1500, () => { $('.kk-ses-metin', kk).textContent = `“${o.ses}”`; ses.classList.add('gir', 'konusuyor'); });
+      sonra(2400, () => { adimlar[1].classList.replace('simdi', 'tamam'); adimlar[2].classList.add('simdi'); });
+      sonra(3300, () => { adimlar[2].classList.replace('simdi', 'tamam'); adimlar[3].classList.add('simdi'); ses.classList.remove('konusuyor'); });
+      sonra(4200, () => { adimlar[3].classList.replace('simdi', 'tamam'); });
+      if (kullanici) durakla = performance.now() + 15000;
+    };
+    const ilerle = () => { if (!gorunur || ustunde || sakin || performance.now() < durakla) return; goster((simdi + 1) % O.length); };
+    kk.style.setProperty('--kk-sure', SURE + 'ms');
+    dugmeler.forEach((d, j) => d.addEventListener('click', () => goster(j, true)));
+    $('.kk-pip', kk).addEventListener('click', e => goster(+e.currentTarget.dataset.git, true));
+    kk.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { ustunde = true; kk.classList.add('durdu'); } });
+    kk.addEventListener('pointerleave', () => { ustunde = false; });
+    new IntersectionObserver(([g]) => { gorunur = g.isIntersecting; }).observe(kk);
+    setInterval(() => {
+      $('.kk-saat', kk).textContent = saatYaz();
+      hiz = Math.max(42, Math.min(74, hiz + Math.round((Math.random() - 0.5) * 4))); $('.kk-hiz', kk).textContent = hiz;
+    }, 1000);
+    $('.kk-saat', kk).textContent = saatYaz();
+    oto = setInterval(ilerle, SURE);
+    goster(0);
+  }
+
   // 3B araç keşfi: Three.js modülü yalnızca bölüm ekrana yaklaşınca yüklenir; araç tipi uyum testinden ya da düğmelerden seçilir
   const a3 = $('[data-arac3d]');
   if (a3) {
