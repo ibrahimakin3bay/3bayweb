@@ -114,7 +114,8 @@
 
     const ust = $('.site-header'), cizgi = document.createElement('span');
     cizgi.className = 'ilerleme'; cizgi.setAttribute('aria-hidden', 'true'); ust && ust.appendChild(cizgi);
-    const girisler = $$('.hero');
+    // yalnızca sayfanın en üstündeki giriş bölümü kaydırınca solar; aşağıdaki koyu bantlar (ör. rakam bandı) etkilenmez
+    const girisler = $$('.hero').filter(g => g.offsetTop < 200);
     let bekliyor = false;
     const guncelle = () => {
       bekliyor = false;
