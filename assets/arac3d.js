@@ -123,6 +123,8 @@ export function baslat(kok, veri) {
         kutu(g, 0.06, 0.14, 0.3, M.stop, -4.97, 1.2, s * 0.9);
       });
       kutu(g, 5.6, 0.22, 1.2, M.koyu, -2.1, 1.12, 0);
+      yuvarlak(g, 0.35, 1.1, 1.7, 0.08, M.koyu, 1.6, 3.2, 0);          // soğutma ünitesi
+      [-0.4, 0, 0.4].forEach(z => kutu(g, 0.03, 0.8, 0.08, M.jant, 1.79, 3.2, z));
       kutu(g, 0.3, 0.6, 0.1, M.jant, 0.2, 0.75, 0.9);                 // destek ayağı
       [-2.9, -3.75].forEach(x => [-1, 1].forEach(s => teker(g, x, s * 1.02)));
       [2.9, 1.0].forEach(x => [-1, 1].forEach(s => teker(g, x, s * 1.02)));
@@ -133,7 +135,7 @@ export function baslat(kok, veri) {
         gps: { p: [3.0, 3.47, 0], n: [0, 1, 0] }, kamera: { p: [3.93, 2.97, 0], n: [0.75, 0, 0.66] },
         takograf: { p: [2.85, 2.3, 1.17], n: [0, 0, 1] }, surucu: { p: [3.2, 2.2, -1.17], n: [0, 0, -1] },
         canbus: { p: [4.02, 1.3, 0.45], n: [0.8, 0, 0.6] }, yakit: { p: [1.65, 0.98, 1.32], n: [0, 0, 1] },
-        dorse: { p: [-5.0, 2.7, 0.55], n: [-0.85, 0, 0.5] } } };
+        dorse: { p: [-5.0, 2.7, 0.55], n: [-0.85, 0, 0.5] }, sicaklik: { p: [-2.2, 3.1, 1.24], n: [0, 0, 1] } } };
     },
     otobus() {
       const g = new THREE.Group(); golgeEkle(g, 10, 3.4);
@@ -211,7 +213,7 @@ export function baslat(kok, veri) {
     return { g, depo, kapi: { o: kapi, eksen: camli ? 'kay' : 'y', aci: camli ? 0 : 1.9 }, merkezY: 1.9, noktalar: {
       gps: { p: [-0.7, 3.8, 0], n: [0, 1, 0] }, kamera: { p: [2.85, 3.0, 0], n: [0.8, 0, 0.6] },
       surucu: { p: [1.9, 2.85, -1.29], n: [0, 0, -1] }, canbus: { p: [3.85, 1.4, 0.4], n: [0.8, 0, 0.6] },
-      kapi: noktaKapi, acil: { p: [-1.9, 2.9, 1.29], n: [0, 0, 1] }, yakit: { p: [-3.0, 1.9, 1.32], n: [0, 0, 1] } } };
+      kapi: noktaKapi, acil: { p: [-1.9, 2.9, 1.29], n: [0, 0, 1] }, yakit: { p: [-3.0, 1.9, 1.32], n: [0, 0, 1] }, sicaklik: { p: [-1.2, 2.6, 1.29], n: [0, 0, 1] } } };
   }
 
   // binek otomobil / taksi: 1.6 kat büyütülür
@@ -319,7 +321,8 @@ export function baslat(kok, veri) {
       while (hedef - donus < -Math.PI) hedef += Math.PI * 2;
       donusHedef = hedef;
     }
-    if (n.v.efekt === 'veri') parcacikKur(n.yerel);
+    if (n.v.efekt === 'veri' || n.v.efekt === 'soguk') parcacikKur(n.yerel);
+    parcacik.material.color.set(n.v.efekt === 'soguk' ? 0xbfe9ff : 0x7fe6f5); parcacik.material.size = n.v.efekt === 'soguk' ? 0.13 : 0.09;
     if (n.v.efekt === 'acil') { acilIsik.position.copy(n.yerel).addScaledVector(n.normal, 0.25); acilHale.position.copy(acilIsik.position); acilHale.lookAt(acilIsik.position.clone().add(n.normal)); }
   }
 
@@ -374,7 +377,8 @@ export function baslat(kok, veri) {
     sinyal.forEach((m, i) => { const k = ((t * 0.8 + i / 3) % 1); m.scale.setScalar(0.4 + k * 2.6); m.material.opacity = e === 'sinyal' ? (1 - k) * 0.9 : 0; });
     gorus.material.opacity += ((e === 'gorus' ? 0.22 + Math.sin(t * 3) * 0.06 : 0) - gorus.material.opacity) * 0.1;
     if (model.depo) model.depo.material.emissiveIntensity += ((e === 'yakit' ? 0.5 + Math.sin(t * 4) * 0.35 : 0) - model.depo.material.emissiveIntensity) * 0.12;
-    parcacik.material.opacity += ((e === 'veri' ? 0.9 : 0) - parcacik.material.opacity) * 0.1;
+    parcacik.material.opacity += ((e === 'veri' || e === 'soguk' ? 0.9 : 0) - parcacik.material.opacity) * 0.1;
+    if (e === 'soguk') { for (let i = 0; i < parcacikSay; i++) { pPos[i * 3 + 1] -= pHiz[i] * dt * 0.9; pPos[i * 3 + 2] = n.yerel.z + 0.3 + Math.sin(t * 2 + i) * 0.25; if (pPos[i * 3 + 1] < n.yerel.y - 1.6) pPos[i * 3 + 1] = n.yerel.y + 1.2; } pGeo.attributes.position.needsUpdate = true; }
     if (e === 'veri') { for (let i = 0; i < parcacikSay; i++) { pPos[i * 3 + 1] += pHiz[i] * dt * 1.6; if (pPos[i * 3 + 1] > n.yerel.y + 3.2) pPos[i * 3 + 1] = n.yerel.y; } pGeo.attributes.position.needsUpdate = true; }
     const nabiz = (Math.sin(t * 6) * 0.5 + 0.5);
     acilIsik.material.opacity += ((e === 'acil' ? 0.45 + nabiz * 0.55 : 0) - acilIsik.material.opacity) * 0.2;

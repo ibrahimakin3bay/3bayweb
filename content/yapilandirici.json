@@ -36,7 +36,7 @@
       "id": "hirsizlik",
       "ad": "Hırsızlık ve güvenlik",
       "moduller": [
-        "Yakıt deposu güvenliği",
+        "360° yakıt güvenliği",
         "Uzaktan araç durdurma",
         "Acil durum butonu"
       ]
@@ -64,7 +64,9 @@
     ],
     "Lojistik ve Taşımacılık": [
       "Dorse takibi",
-      "Uzaktan takograf"
+      "Uzaktan takograf",
+      "360° yakıt güvenliği",
+      "Sıcaklık sensörü (kablolu / Bluetooth)"
     ],
     "Okul ve Personel Taşımacılığı": [
       "Güzergâh ve durak kontrolü"
@@ -82,7 +84,7 @@
       "Kapı durum takibi"
     ],
     "Soğuk Zincir": [
-      "Soğuk zincir sıcaklık takibi",
+      "Sıcaklık ve nem sensörü (kablolu / Bluetooth)",
       "Kapı durum takibi"
     ],
     "Araç Kiralama": [

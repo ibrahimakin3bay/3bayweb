@@ -59,7 +59,7 @@
   {
     "kategori": "Kârlı",
     "baslik": "Yakıt Deposu Güvenliği",
-    "aciklama": "Harici yakıt depolarında kapak açılmalarını izleyin; tanımsız bölgelerde alarm alın."
+    "aciklama": "360° yakıt güvenlik sistemiyle depoya her müdahaleyi, kapak açılmalarını ve ani yakıt düşüşlerini anında görün; tanımsız bölgelerde alarm alın."
   },
   {
     "kategori": "Kârlı",
@@ -69,7 +69,7 @@
   {
     "kategori": "Verimli",
     "baslik": "Soğuk Zincir Takip Sistemi",
-    "aciklama": "Gıda ve ilaç taşımalarında sıcaklık ve nemi anlık izleyin, sınır aşımında uyarı alın."
+    "aciklama": "Gıda ve ilaç taşımalarında sıcaklık ve nemi kablolu ya da kablosuz (Bluetooth) sensörlerle anlık izleyin, sınır aşımında uyarı alın."
   },
   {
     "kategori": "Verimli",
