@@ -143,6 +143,7 @@ def bloklar(site, kok):
     b["bolge_linkleri"] = " · ".join(f'<a href="{kok}{s["sayfa"]}">{e(s["il"])} araç takip</a>' for s in subeler) + f' · <a href="{kok}arac-kamerasi-zorunlulugu.html">Kamera zorunluluğu</a> · <a href="{kok}takograf-zorunlulugu.html">Takograf zorunluluğu</a> · <a href="{kok}uyum-kontrol.html">Uyum testi</a>'
 
     b["arac3d"] = arac3d_bolumu(kok)
+    b["gun24"] = gun24_bolumu(kok)
     b["uyum_araci"] = uyum_araci(kok, b["form_alanlari"], b["form_adresi"])
     # Sektörler (ana sayfa mozaiği): content/sektorler.json, görseller assets/sektor/<gorsel>.webp
     def boyut_sektor(g):
@@ -314,6 +315,59 @@ def arac3d_bolumu(kok):
 </div>
 </div>
 <script type="application/json" class="a3-veri">{veri}</script>
+</section>'''
+
+
+def gun24_bolumu(kok):
+    """'Bir aracın 24 saati' kaydırma hikâyesi (örnek senaryo): content/gun24.json."""
+    import random
+    g = oku_json("gun24.json")
+    rnd = random.Random(24)
+    binalar, pencereler, x = [], [], -10
+    while x < 1210:
+        w = rnd.randint(38, 92); h = rnd.randint(70, 250); y = 470 - h
+        binalar.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h + 40}" rx="2"/>')
+        for py in range(y + 14, 450, 22):
+            for px in range(x + 8, x + w - 10, 16):
+                if rnd.random() < 0.42:
+                    pencereler.append(f'<rect x="{px}" y="{py}" width="7" height="9" class="p{rnd.randint(1, 3)}"/>')
+        x += w + rnd.randint(4, 16)
+    yildiz = "".join(f'<circle cx="{rnd.randint(0, 1200)}" cy="{rnd.randint(10, 260)}" r="{rnd.choice([0.8, 1, 1.4])}"/>' for _ in range(90))
+    olay_liste = "".join(
+        f'<li>{int(o["saat"]) % 24:02d}:{int(round((o["saat"] % 1) * 60)) % 60:02d} · {e(o["baslik"])}: {e(o["metin"])}</li>' for o in g["olaylar"])
+    veri = json.dumps(g["olaylar"], ensure_ascii=False).replace("</", "<\\/")
+    return f'''<section class="gun24" aria-labelledby="g24-baslik" data-gun24>
+<div class="g24-yapis">
+<div class="g24-gok" aria-hidden="true"></div>
+<svg class="g24-sahne" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<g class="g24-yildizlar">{yildiz}</g>
+<g class="g24-gunes"><circle r="34" class="g24-gunes-c"/><circle r="70" class="g24-gunes-hale"/></g>
+<g class="g24-ay"><circle r="22"/><circle r="22" cx="9" cy="-6" class="g24-ay-golge"/></g>
+<path class="g24-tepe" d="M0 430 C150 380 260 410 380 392 S620 350 760 386 S1020 360 1200 392 V600 H0Z"/>
+<g class="g24-binalar">{"".join(binalar)}</g>
+<g class="g24-pencereler">{"".join(pencereler)}</g>
+<path class="g24-zemin" d="M0 470 H1200 V600 H0Z"/>
+<path class="g24-yol" id="g24-yol" d="M-40 548 C120 500 230 570 380 528 S620 470 760 520 S980 572 1100 520 S1220 498 1260 506"/>
+<path class="g24-yol-cizgi" d="M-40 548 C120 500 230 570 380 528 S620 470 760 520 S980 572 1100 520 S1220 498 1260 506"/>
+<g class="g24-imler"></g>
+<g class="g24-arac"><g class="g24-arac-ic">
+<path class="g24-far-isik" d="M30 -6 L120 -26 L120 14 Z"/>
+<rect x="-34" y="-26" width="44" height="24" rx="3" class="g24-kasa"/><rect x="-34" y="-28" width="44" height="4" rx="2" class="g24-serit"/>
+<rect x="10" y="-22" width="20" height="20" rx="4" class="g24-kabin"/><rect x="20" y="-19" width="9" height="8" rx="1.5" class="g24-cam"/>
+<rect x="-34" y="-3" width="64" height="5" rx="2" class="g24-sasi"/>
+<circle cx="-22" cy="4" r="6" class="g24-teker"/><circle cx="-8" cy="4" r="6" class="g24-teker"/><circle cx="20" cy="4" r="6" class="g24-teker"/>
+<circle cx="31" cy="-6" r="2.2" class="g24-far"/></g></g>
+</svg>
+<div class="wrap g24-ust">
+<p class="logo-ust">Örnek senaryo · kaydırarak izleyin</p>
+<h2 id="g24-baslik">Bir belediye aracının <span class="g24-vurgu">24 saati</span></h2>
+<div class="g24-saat"><output class="g24-saat-deger">06:00</output><span class="g24-dilim">Sabah</span></div>
+</div>
+<div class="g24-bildirimler" aria-hidden="true"></div>
+<div class="g24-zaman" aria-hidden="true"><div class="g24-cubuk"><span class="g24-dolu"></span></div><div class="g24-etiketler"><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span><span>00</span><span>03</span></div></div>
+</div>
+<ol class="sr-only">{olay_liste}</ol>
+<script type="application/json" class="g24-veri">{veri}</script>
 </section>'''
 
 

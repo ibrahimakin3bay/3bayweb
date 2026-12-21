@@ -599,3 +599,71 @@ input[type=checkbox]{width:22px;height:22px;accent-color:#3D6BFF;flex:none}
 }
 @media (prefers-reduced-motion:reduce){.a3-nokta span{animation:none}}
 .a3-ipucu{white-space:nowrap}
+
+/* ── Bir aracın 24 saati: kaydırmalı hikâye ── */
+.gun24{--gece:0;position:relative;height:460vh;background:#0b0624}
+.g24-yapis{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:#fff}
+.g24-gok{position:absolute;inset:0}
+.g24-sahne{position:absolute;inset:0;width:100%;height:100%}
+.g24-yildizlar circle{fill:#fff;opacity:calc(var(--gece) * .85)}
+.g24-gunes-c{fill:#fff4d6}
+.g24-gunes-hale{fill:#fff4d6;opacity:.18}
+.g24-gunes,.g24-ay{transition:opacity .6s}
+.g24-ay circle{fill:#eef0ff}
+.g24-ay .g24-ay-golge{fill:#0b0624;opacity:.92}
+.g24-tepe{fill:#2a1d78;opacity:calc(.55 + var(--gece) * .3)}
+.g24-binalar rect{fill:rgba(21,10,61,calc(.72 + var(--gece) * .28))}
+.g24-pencereler rect{fill:#ffd88a}
+.g24-pencereler .p1{opacity:calc(var(--gece) * .95)}
+.g24-pencereler .p2{opacity:calc(var(--gece) * .6)}
+.g24-pencereler .p3{opacity:calc((var(--gece) - .5) * 1.6);fill:#7fe6f5}
+.g24-zemin{fill:#120838}
+.g24-yol{fill:none;stroke:#241a5c;stroke-width:34;stroke-linecap:round}
+.g24-yol-cizgi{fill:none;stroke:rgba(255,255,255,.45);stroke-width:2;stroke-dasharray:14 16}
+.g24-kasa{fill:#e6e3f3}.g24-kabin{fill:#f4f3fb}.g24-cam{fill:#16205a}.g24-sasi{fill:#1c1838}.g24-teker{fill:#0d0b18;stroke:#c9c6dc;stroke-width:2}
+.g24-serit{fill:#7B3BFF}
+.g24-far{fill:#fff;opacity:calc(.4 + var(--gece) * .6)}
+.g24-far-isik{fill:#fff4d6;opacity:calc(var(--gece) * .28)}
+.g24-im-nokta{fill:#13BFD9;stroke:#fff;stroke-width:2}
+.g24-im-hale{fill:#13BFD9;opacity:0;transform-box:fill-box;transform-origin:center}
+.g24-im[data-tur="uyari"] .g24-im-nokta,.g24-im[data-tur="uyari"] .g24-im-hale{fill:#FFB020}
+.g24-im[data-tur="alarm"] .g24-im-nokta,.g24-im[data-tur="alarm"] .g24-im-hale{fill:#FF4D6D}
+.g24-im{opacity:.45;transition:opacity .4s}
+.g24-im.aktif{opacity:1}
+.g24-im.aktif .g24-im-hale{animation:g24-nabiz 1.8s ease-out infinite}
+@keyframes g24-nabiz{0%{opacity:.6;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
+.g24-ust{position:relative;padding-top:96px}
+.g24-ust .logo-ust{color:#7fe6f5}
+.g24-ust h2{font-size:clamp(30px,4.4vw,56px);line-height:1.05;max-width:620px;text-shadow:0 2px 20px rgba(11,6,36,.35)}
+.g24-vurgu{background:linear-gradient(120deg,#c9b6ff,#7fe6f5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.g24-saat{display:flex;align-items:baseline;gap:14px;margin-top:18px}
+.g24-saat-deger{font:800 clamp(52px,7vw,96px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums;text-shadow:0 4px 30px rgba(11,6,36,.35)}
+.g24-dilim{font-size:15px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(11,6,36,.35);border:1px solid rgba(255,255,255,.2)}
+.g24-bildirimler{position:absolute;right:max(24px,calc((100vw - var(--max)) / 2 + 24px));top:110px;width:360px;display:flex;flex-direction:column;gap:10px}
+.g24-not{display:flex;gap:12px;padding:14px 16px;border-radius:18px;background:rgba(11,6,36,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);box-shadow:0 16px 40px rgba(0,0,0,.3);border-left:4px solid #13BFD9}
+.g24-not:nth-child(2){opacity:.75;transform:scale(.97)}
+.g24-not:nth-child(3){opacity:.5;transform:scale(.94)}
+.g24-not.yeni{animation:g24-dus .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes g24-dus{from{opacity:0;transform:translateY(-16px) scale(.96)}to{opacity:1;transform:none}}
+.g24-not[data-tur="uyari"]{border-left-color:#FFB020}
+.g24-not[data-tur="alarm"]{border-left-color:#FF4D6D}
+.g24-not svg{flex:none;width:22px;height:22px;fill:none;stroke:#7fe6f5;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.g24-not[data-tur="uyari"] svg{stroke:#FFB020}.g24-not[data-tur="alarm"] svg{stroke:#FF4D6D}
+.g24-not-ust{font-size:11px;font-weight:700;letter-spacing:.1em;color:rgba(255,255,255,.6)}
+.g24-not strong{display:block;font-size:15px;margin:2px 0}
+.g24-not p{font-size:13px;line-height:1.45;color:rgba(255,255,255,.85)}
+.g24-not span{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.12)}
+.g24-zaman{position:absolute;left:0;right:0;bottom:22px;padding:0 24px;max-width:var(--max);margin:0 auto}
+.g24-cubuk{height:4px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden}
+.g24-dolu{display:block;height:100%;background:linear-gradient(90deg,#7B3BFF,#3D6BFF,#13BFD9);transform-origin:left;transform:scaleX(0)}
+.g24-etiketler{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;font-weight:600;color:rgba(255,255,255,.75)}
+@media (max-width:900px){
+  .gun24{height:520vh}
+  .g24-ust{padding-top:84px}
+  .g24-bildirimler{left:16px;right:16px;width:auto;top:300px;bottom:auto}
+  .g24-not:not(:first-child){display:none}
+  .g24-sahne{height:62%;top:auto;bottom:0}
+}
+@media (prefers-reduced-motion:reduce){.g24-not.yeni,.g24-im.aktif .g24-im-hale{animation:none}}
+.g24-arac-ic{transform:scale(1.45)}
+@media (max-width:900px){.g24-arac-ic{transform:scale(1.25)}}

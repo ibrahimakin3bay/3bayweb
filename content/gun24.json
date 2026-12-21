@@ -1,0 +1,14 @@
+{
+  "_aciklama": "Ana sayfadaki 'Bir aracın 24 saati' kaydırma hikâyesi. ÖRNEK SENARYODUR; rakamlar temsilîdir, sitede de örnek senaryo diye belirtilir. saat: 6.0–27.0 (24+ gece yarısından sonrası), konum: rotadaki yer (0–1).",
+  "olaylar": [
+    {"saat": 6.2, "konum": 0.02, "tur": "bilgi", "baslik": "Kontak açıldı", "metin": "Sürücü kartı okutuldu; araç yetkili sürücüyle göreve çıkıyor.", "cozum": "Sürücü tanıma"},
+    {"saat": 7.6, "konum": 0.12, "tur": "bilgi", "baslik": "Toplama rotası başladı", "metin": "Planlı güzergâh ve konteyner durakları canlı izleniyor.", "cozum": "Mobil atık takip"},
+    {"saat": 9.25, "konum": 0.26, "tur": "uyari", "baslik": "Okul bölgesinde hız ihlali", "metin": "30 km/s sınırlı bölgede 52 km/s. Sürücü araç içinde sesli olarak uyarıldı.", "cozum": "Hız limiti ve araç içi uyarı"},
+    {"saat": 11.5, "konum": 0.4, "tur": "uyari", "baslik": "Sürüş sırasında telefon", "metin": "Yapay zekâ kamera telefon kullanımını algıladı; olay videosu panele düştü.", "cozum": "Yapay zekâ destekli kamera"},
+    {"saat": 13.1, "konum": 0.5, "tur": "bilgi", "baslik": "22 dakika rölanti", "metin": "Motor çalışır halde bekleme raporlandı; gereksiz yakıt tüketimi görünür oldu.", "cozum": "Rölanti takibi"},
+    {"saat": 15.7, "konum": 0.66, "tur": "alarm", "baslik": "İzinsiz bölgede damper kalktı", "metin": "Döküm sahası dışında kasa kalkışı. Konum ve saatle kaçak döküm alarmı üretildi.", "cozum": "Damper sensörü"},
+    {"saat": 18.4, "konum": 0.8, "tur": "alarm", "baslik": "Yakıt deposu açıldı", "metin": "Tanımsız noktada kapak açıldı, depoda ani düşüş. Yakıt hırsızlığı şüphesi bildirildi.", "cozum": "Yakıt deposu güvenliği"},
+    {"saat": 21.0, "konum": 0.95, "tur": "bilgi", "baslik": "Gün sonu raporu", "metin": "Kontak kapandı. Kat edilen yol, ihlaller ve sürüş puanı yöneticinin e-postasında.", "cozum": "Raporlama"},
+    {"saat": 26.5, "konum": 0.97, "tur": "alarm", "baslik": "Mesai dışı hareket", "metin": "Gece 02:30'da kontak kapalıyken araç konum değiştirdi. Anlık alarm gönderildi.", "cozum": "Gerçek zamanlı takip"}
+  ]
+}
