@@ -425,7 +425,8 @@
     const filo = $('.yp-filo', yp), tl = $('.yp-tl', yp);
     const sakin = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ARAC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v10h-11z"/><path d="M13.5 9.5h4l3.5 3.5v3.5h-7.5"/><circle cx="6.5" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/></svg>';
-    let sonTl = 0, anim, sonIkon = -1;
+    const OTOBUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="13.5" rx="2.5"/><path d="M4 10.5h16M8 17v2.5M16 17v2.5"/><circle cx="8" cy="14" r=".8"/><circle cx="16" cy="14" r=".8"/></svg>';
+    let sonTl = 0, anim, sonIkon = '';
     const para = v => Math.round(v).toLocaleString('tr-TR') + ' ₺';
     const sayTl = hedef => { cancelAnimationFrame(anim); if (sakin) { tl.textContent = para(hedef); sonTl = hedef; return; }
       const bas = sonTl, t0 = performance.now(); const adim = t => { const k = Math.min((t - t0) / 800, 1), e = 1 - Math.pow(1 - k, 3); tl.textContent = para(bas + (hedef - bas) * e); if (k < 1) anim = requestAnimationFrame(adim); else sonTl = hedef; }; anim = requestAnimationFrame(adim); };
@@ -442,12 +443,19 @@
       const mod = new Set(A.sektor_modulleri[sektor] || []);
       A.oncelikler.filter(o => onc.includes(o.id)).forEach(o => o.moduller.forEach(m => mod.add(m)));
       $('.yp-moduller', yp).innerHTML = [...mod].map((m, i) => `<span style="--i:${i}">${m}</span>`).join('') || '<span>Temel paket yeterli</span>';
+      // U-ETDS: yolcu taşımacılığında yasal zorunluluk kutusu
+      let ue = $('.yp-uetds', yp);
+      if (!ue) { ue = document.createElement('div'); ue.className = 'yp-uetds'; $('.yp-moduller', yp).after(ue); }
+      const U = A.uetds, goster = U && U.sektorler.includes(sektor);
+      ue.hidden = !goster;
+      if (goster) ue.innerHTML = `<strong>${U.baslik}</strong><p>${U.metin}</p><a href="${U.sayfa}">U-ETDS hakkında →</a>`;
       // tasarruf
       sayTl(n * yakit * 12 * A.tasarruf_orani);
       $('.yp-tasarruf small', yp).textContent = `${n} araç × ${yakit.toLocaleString('tr-TR')} ₺ × 12 ay × %${Math.round(A.tasarruf_orani * 100)} varsayımı. Arvento yakıt giderinde %25'e varan tasarruf beyan ediyor; gerçek sonuç filonuza göre değişir.`;
       // filo görseli: en çok 60 simge
       const birim = Math.ceil(n / 60), adet = Math.ceil(n / birim);
-      if (adet !== sonIkon) { sonIkon = adet; filo.innerHTML = Array.from({ length: adet }, (_, i) => `<i style="--i:${i}">${ARAC}</i>`).join(''); }
+      const ikon = /Yolcu|Okul/.test(sektor) ? OTOBUS : ARAC, anahtar = adet + ':' + (ikon === OTOBUS);
+      if (anahtar !== sonIkon) { sonIkon = anahtar; filo.innerHTML = Array.from({ length: adet }, (_, i) => `<i style="--i:${i}">${ikon}</i>`).join(''); }
       $('.yp-filo-yazi', yp).textContent = birim > 1 ? `Her simge ${birim} aracı temsil ediyor · toplam ${n} araç` : `${n} araç`;
       const k = $('.yp-form input[name=kaynak]', yp); if (k) k.value = `Filo yapılandırıcı: ${sektor}, ${n} araç, öncelik: ${A.oncelikler.filter(o => onc.includes(o.id)).map(o => o.ad).join(', ') || '-'}`;
     }

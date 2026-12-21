@@ -881,3 +881,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:#3D6BFF;flex:none}
 .kk-ust{overflow:hidden}
 @media (max-width:1060px){.hero-kk .kk-izgara{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.kk-pip{left:6px}.kk-bilgi{overflow:hidden;text-overflow:ellipsis}}
+.yp-uetds{margin-top:14px;padding:14px 16px;border-radius:16px;background:linear-gradient(120deg,rgba(123,59,255,.28),rgba(19,191,217,.2));border:1px solid rgba(19,191,217,.45);animation:uy-gir .45s cubic-bezier(.2,.8,.2,1) both}
+.yp-uetds strong{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7fe6f5}
+.yp-uetds p{margin:4px 0 6px;font-size:14px;line-height:1.5;color:#fff}
+.yp-uetds a{font-size:14px;font-weight:700;color:#7fe6f5}
