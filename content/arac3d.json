@@ -1,9 +1,28 @@
-[
-  {"id": "gps", "ad": "Araç takip cihazı", "kisa": "Konum, hız, kontak ve rota geçmişi", "metin": "Aracın anlık konumunu, hızını ve kontak durumunu saniyeler içinde panele iletir; geçmiş rotaları geriye dönük izlersiniz. Rota ve bölge dışına çıkışta alarm verir.", "baglanti": "cozumler.html", "efekt": "sinyal"},
-  {"id": "kamera", "ad": "Yapay zekâ destekli kamera", "kisa": "Sürücüyü ve yolu izler, uyarır", "metin": "Araç içi kamera yorgunluğu, telefon kullanımını ve kemer ihlalini; yol kamerası şerit ihlalini ve takip mesafesini algılar. Sürücü sesli uyarılır, olay görüntüsü merkeze iletilir.", "baglanti": "guvenli-surus.html", "efekt": "gorus"},
-  {"id": "takograf", "ad": "Takograf verisi", "kisa": "Uzaktan indirme ve raporlama", "metin": "Sayısal takograf verileri araç başına gitmeden uzaktan indirilir ve TOBB'a iletilir; sürüş ve dinlenme süreleri ceza doğmadan raporlanır.", "baglanti": "takograf-zorunlulugu.html", "efekt": "veri"},
-  {"id": "surucu", "ad": "Sürücü tanıma", "kisa": "Aracı yalnızca yetkili kullanır", "metin": "Sürücü kartla ya da telefonla kendini tanıtır; her yolculuk ve sürüş puanı doğru kişiye yazılır, yetkisiz kullanım engellenir.", "baglanti": "cozumler.html", "efekt": "veri"},
-  {"id": "canbus", "ad": "CANBUS bağlantısı", "kisa": "Motor ve yakıt verisi aracın bilgisayarından", "metin": "Motor performansı, yakıt tüketimi ve kilometre gibi veriler doğrudan aracın bilgisayarından okunur; rölanti ve verimsiz sürüş görünür hale gelir.", "baglanti": "cozumler.html", "efekt": "veri"},
-  {"id": "yakit", "ad": "Yakıt deposu güvenliği", "kisa": "Kapak açılması ve ani yakıt düşüşü", "metin": "Depo kapağının tanımsız bir bölgede açılması ya da ani yakıt düşüşü anında alarm olarak gelir; yakıt hırsızlığı ve kayıplar raporlanır.", "baglanti": "cozumler.html", "efekt": "yakit"},
-  {"id": "damper", "ad": "Damper sensörü", "kisa": "Nerede, ne zaman döküldüğünü bilin", "metin": "Kasanın her kalkışı konum ve saatle kaydedilir. Hafriyat Yönetim Sistemi ile izinsiz noktadaki döküm anında görülür; kaçak dökümün ve gelir kaybının önüne geçilir.", "baglanti": "cozumler.html", "efekt": "damper"}
-]
+{
+  "_aciklama": "Ana sayfadaki 3B araç keşfi. 'araclar': her araç modelinin başlığı ve gösterilecek sensör noktaları (sırasıyla). 'noktalar': nokta metinleri. 'eslesme': uyum testindeki araç tipi → model. Noktaların 3B konumları assets/arac3d.js içindedir.",
+  "varsayilan": "belediye",
+  "eslesme": {"taksi": "taksi", "minibus": "minibus", "otobus": "otobus", "servis": "servis", "belediye_tt": "otobus", "kamyon": "tir", "belediye_is": "belediye", "hafif": "kamyonet", "ozel": "otomobil"},
+  "araclar": {
+    "belediye": {"dugme": "Belediye aracı", "baslik": "Bir belediye kamyonunu", "noktalar": ["gps", "kamera", "takograf", "surucu", "canbus", "yakit", "damper"]},
+    "taksi": {"dugme": "Taksi", "baslik": "Bir taksiyi", "noktalar": ["gps", "kamera", "surucu", "canbus", "acil"]},
+    "otobus": {"dugme": "Otobüs", "baslik": "Bir otobüsü", "noktalar": ["gps", "kamera", "takograf", "surucu", "canbus", "kapi", "acil"]},
+    "minibus": {"dugme": "Minibüs", "baslik": "Bir minibüsü", "noktalar": ["gps", "kamera", "surucu", "canbus", "kapi", "acil"]},
+    "servis": {"dugme": "Okul servisi", "baslik": "Bir okul servisini", "noktalar": ["gps", "kamera", "surucu", "canbus", "kapi", "acil"]},
+    "tir": {"dugme": "Tır / kamyon", "baslik": "Bir tırı", "noktalar": ["gps", "kamera", "takograf", "surucu", "canbus", "yakit", "dorse"]},
+    "kamyonet": {"dugme": "Kamyonet", "baslik": "Bir kamyoneti", "noktalar": ["gps", "kamera", "surucu", "canbus", "yakit", "kapi"]},
+    "otomobil": {"dugme": "Otomobil", "baslik": "Bir şirket otomobilini", "noktalar": ["gps", "kamera", "surucu", "canbus", "durdurma"]}
+  },
+  "noktalar": {
+    "gps": {"ad": "Araç takip cihazı", "kisa": "Konum, hız, kontak ve rota geçmişi", "metin": "Aracın anlık konumunu, hızını ve kontak durumunu saniyeler içinde panele iletir; geçmiş rotaları geriye dönük izlersiniz. Rota ve bölge dışına çıkışta alarm verir.", "baglanti": "cozumler.html", "efekt": "sinyal"},
+    "kamera": {"ad": "Yapay zekâ destekli kamera", "kisa": "Sürücüyü ve yolu izler, uyarır", "metin": "Araç içi kamera yorgunluğu, telefon kullanımını ve kemer ihlalini; yol kamerası şerit ihlalini ve takip mesafesini algılar. Sürücü sesli uyarılır, olay görüntüsü merkeze iletilir.", "baglanti": "guvenli-surus.html", "efekt": "gorus"},
+    "takograf": {"ad": "Takograf verisi", "kisa": "Uzaktan indirme ve raporlama", "metin": "Sayısal takograf verileri araç başına gitmeden uzaktan indirilir ve TOBB'a iletilir; sürüş ve dinlenme süreleri ceza doğmadan raporlanır.", "baglanti": "takograf-zorunlulugu.html", "efekt": "veri"},
+    "surucu": {"ad": "Sürücü tanıma", "kisa": "Aracı yalnızca yetkili kullanır", "metin": "Sürücü kartla ya da telefonla kendini tanıtır; her yolculuk ve sürüş puanı doğru kişiye yazılır, yetkisiz kullanım engellenir.", "baglanti": "cozumler.html", "efekt": "veri"},
+    "canbus": {"ad": "CANBUS bağlantısı", "kisa": "Motor ve yakıt verisi aracın bilgisayarından", "metin": "Motor performansı, yakıt tüketimi ve kilometre gibi veriler doğrudan aracın bilgisayarından okunur; rölanti ve verimsiz sürüş görünür hale gelir.", "baglanti": "cozumler.html", "efekt": "veri"},
+    "yakit": {"ad": "Yakıt deposu güvenliği", "kisa": "Kapak açılması ve ani yakıt düşüşü", "metin": "Depo kapağının tanımsız bir bölgede açılması ya da ani yakıt düşüşü anında alarm olarak gelir; yakıt hırsızlığı ve kayıplar raporlanır.", "baglanti": "cozumler.html", "efekt": "yakit"},
+    "damper": {"ad": "Damper sensörü", "kisa": "Nerede, ne zaman döküldüğünü bilin", "metin": "Kasanın her kalkışı konum ve saatle kaydedilir. Hafriyat Yönetim Sistemi ile izinsiz noktadaki döküm anında görülür; kaçak dökümün ve gelir kaybının önüne geçilir.", "baglanti": "cozumler.html", "efekt": "damper"},
+    "dorse": {"ad": "Dorse ve kapı takibi", "kisa": "Dorse bağlantısı ve yük kapısı", "metin": "Dorsenin çekiciye bağlanıp ayrılması ve yük kapısının teslimat noktası dışında açılması konum ve saatle bildirilir; yük güvenliği sağlanır.", "baglanti": "cozumler.html", "efekt": "kapi"},
+    "kapi": {"ad": "Kapı durum takibi", "kisa": "Kapı ne zaman, nerede açıldı", "metin": "Yolcu ya da yük kapısının her açılıp kapanması konum ve saatle kaydedilir; tanımsız bir noktada ya da araç hareket halindeyken açılırsa alarm verir.", "baglanti": "cozumler.html", "efekt": "kapi"},
+    "acil": {"ad": "Acil durum butonu", "kisa": "Tek tuşla yardım çağrısı", "metin": "Sürücü tek tuşla yardım ister; aracın konumu ve kamera görüntüsü merkeze anında iletilir, olay kayıt altına alınır.", "baglanti": "cozumler.html", "efekt": "acil"},
+    "durdurma": {"ad": "Uzaktan motor durdurma", "kisa": "Çalınan araç bulunur, durdurulur", "metin": "Kontak kapalıyken araç hareket ederse alarm gelir; araç güvenli koşullarda uzaktan durdurulur ve canlı konumla hızla bulunur.", "baglanti": "cozumler.html", "efekt": "acil"}
+  }
+}

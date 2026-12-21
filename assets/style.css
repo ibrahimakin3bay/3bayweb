@@ -780,3 +780,9 @@ input[type=checkbox]{width:22px;height:22px;accent-color:#3D6BFF;flex:none}
 .g24-ad{white-space:nowrap}
 @media (max-width:900px){.g24-secici{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-24px;padding-right:24px}.g24-secici::-webkit-scrollbar{display:none}.g24-secici button{flex:none}.g24-bildirimler{top:340px}}
 @media (prefers-reduced-motion:reduce){.g24-gecis .g24-tip{animation:none}}
+.a3-secici{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.a3-secici button{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:#fff;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;transition:.2s}
+.a3-secici button:hover{background:rgba(255,255,255,.1)}
+.a3-secici button[aria-pressed="true"]{background:linear-gradient(rgba(21,10,61,.6),rgba(21,10,61,.6)) padding-box,linear-gradient(120deg,#7B3BFF,#13BFD9) border-box;border-color:transparent}
+@media (max-width:640px){.a3-secici{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}.a3-secici::-webkit-scrollbar{display:none}.a3-secici button{flex:none}}
+.arac3d .row-head>div{min-width:0;width:100%}

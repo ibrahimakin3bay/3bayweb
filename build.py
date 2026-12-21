@@ -293,32 +293,36 @@ def uyum_araci(kok, form_alanlari, form_adresi):
 
 
 def arac3d_bolumu(kok):
-    """Ana sayfadaki 3B araç keşfi: content/arac3d.json noktaları; Three.js yalnızca bölüm görünürken yüklenir."""
+    """Ana sayfadaki 3B araç keşfi: content/arac3d.json (araç modelleri ve noktalar); Three.js yalnızca bölüm görünürken yüklenir."""
     v = oku_json("arac3d.json")
+    arac = v["araclar"][v["varsayilan"]]
+    ids = arac["noktalar"]
+    N = v["noktalar"]
     liste = "".join(
-        f'<li><button type="button" data-a3="{e(n["id"])}" aria-pressed="false"><span class="a3-no">{i + 1}</span>'
-        f'<span><b>{e(n["ad"])}</b><small>{e(n["kisa"])}</small></span></button></li>' for i, n in enumerate(v))
-    veri = json.dumps(v, ensure_ascii=False).replace("</", "<\\/")
-    ilk = v[0]
-    return f'''<section class="arac3d" id="arac3d" aria-labelledby="a3-baslik" data-arac3d data-modul="{kok}assets/arac3d.js">
+        f'<li><button type="button" data-a3="{e(i)}" aria-pressed="false"><span class="a3-no">{k + 1}</span>'
+        f'<span><b>{e(N[i]["ad"])}</b><small>{e(N[i]["kisa"])}</small></span></button></li>' for k, i in enumerate(ids))
+    secici = "".join(f'<button type="button" data-a3arac="{e(k)}" aria-pressed="{"true" if k == v["varsayilan"] else "false"}">{e(a["dugme"])}</button>' for k, a in v["araclar"].items())
+    veri = json.dumps({k: v[k] for k in ("varsayilan", "eslesme", "araclar", "noktalar")}, ensure_ascii=False).replace("</", "<\\/")
+    ilk = N[ids[0]]
+    return f'''<section class="arac3d" id="arac3d" aria-labelledby="a3-baslik" data-arac3d data-arac="{e(v["varsayilan"])}" data-modul="{kok}assets/arac3d.js">
 <div class="wrap">
 <div class="row-head" style="align-items:flex-end"><div><p class="logo-ust">3B keşif</p>
-<h2 id="a3-baslik">Bir belediye kamyonunu <span class="gt">katman katman</span> keşfedin</h2>
-<p class="sub" style="margin:10px 0 0">Aracı sürükleyerek döndürün, numaralara dokunun: hangi sensör ne yapıyor, Arvento hangi veriyi topluyor görün.</p></div></div>
+<h2 id="a3-baslik"><span class="a3-ad">{e(arac["baslik"])}</span> <span class="gt">katman katman</span> keşfedin</h2>
+<p class="sub" style="margin:10px 0 0">Aracınızı seçin, sürükleyerek döndürün, numaralara dokunun: hangi sensör ne yapıyor, Arvento hangi veriyi topluyor görün.</p>
+<div class="a3-secici" role="group" aria-label="Araç tipini seçin">{secici}</div></div></div>
 <div class="a3-izgara">
 <div class="a3-sahne">
 <canvas class="a3-tuval" aria-hidden="true"></canvas>
 <div class="a3-noktalar" aria-hidden="true"></div>
 <p class="a3-yukleniyor" aria-hidden="true"><span></span>3B model hazırlanıyor</p>
 <p class="a3-ipucu" aria-hidden="true">↔ Sürükleyerek döndürün</p>
-<div class="a3-panel" aria-live="polite"><p class="a3-panel-no">1 / {len(v)}</p><h3>{e(ilk["ad"])}</h3><p>{e(ilk["metin"])}</p><a href="{kok}{e(ilk["baglanti"])}">Ayrıntılı bilgi →</a></div>
+<div class="a3-panel" aria-live="polite"><p class="a3-panel-no">1 / {len(ids)}</p><h3>{e(ilk["ad"])}</h3><p>{e(ilk["metin"])}</p><a href="{kok}{e(ilk["baglanti"])}">Ayrıntılı bilgi →</a></div>
 </div>
 <ol class="a3-liste">{liste}</ol>
 </div>
 </div>
 <script type="application/json" class="a3-veri">{veri}</script>
 </section>'''
-
 
 def gun24_bolumu(kok):
     """'24 saat' kaydırma hikâyesi (örnek senaryolar): content/gun24.json; araç tipi uyum testinden ya da düğmelerden seçilir."""

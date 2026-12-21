@@ -247,20 +247,36 @@
     hesapla();
   }
 
-  // 3B araç keşfi: Three.js modülü yalnızca bölüm ekrana yaklaşınca yüklenir
+  // 3B araç keşfi: Three.js modülü yalnızca bölüm ekrana yaklaşınca yüklenir; araç tipi uyum testinden ya da düğmelerden seçilir
   const a3 = $('[data-arac3d]');
   if (a3) {
-    const yukle = () => import(new URL(a3.dataset.modul, document.baseURI).href).then(m => m.baslat(a3, JSON.parse($('.a3-veri', a3).textContent))).catch(() => a3.classList.add('a3-yok'));
+    const A3 = JSON.parse($('.a3-veri', a3).textContent);
+    let api = null;
+    const aracSec = ad => {
+      if (!A3.araclar[ad]) return;
+      a3.dataset.arac = ad;
+      if (api) { api.aracSec(ad); return; }
+      // model henüz yüklenmediyse başlığı, düğmeleri ve listeyi şimdiden güncelle
+      $('.a3-ad', a3).textContent = A3.araclar[ad].baslik;
+      $$('[data-a3arac]', a3).forEach(b => b.setAttribute('aria-pressed', b.dataset.a3arac === ad));
+      const ids = A3.araclar[ad].noktalar, n0 = A3.noktalar[ids[0]];
+      $('.a3-liste', a3).innerHTML = ids.map((id, i) => `<li><button type="button" data-a3="${id}" aria-pressed="false"><span class="a3-no">${i + 1}</span><span><b>${A3.noktalar[id].ad}</b><small>${A3.noktalar[id].kisa}</small></span></button></li>`).join('');
+      $('.a3-panel', a3).innerHTML = `<p class="a3-panel-no">1 / ${ids.length}</p><h3>${n0.ad}</h3><p>${n0.metin}</p><a href="${n0.baglanti}">Ayrıntılı bilgi →</a>`;
+    };
+    try { const t = sessionStorage.getItem('g24-arac'); if (t && A3.eslesme[t]) aracSec(A3.eslesme[t]); } catch (_) {}
+    const yukle = () => import(new URL(a3.dataset.modul, document.baseURI).href).then(m => { api = m.baslat(a3, A3); }).catch(() => a3.classList.add('a3-yok'));
     if ('IntersectionObserver' in window) {
       const g = new IntersectionObserver(([k]) => { if (k.isIntersecting) { g.disconnect(); yukle(); } }, { rootMargin: '600px 0px' });
       g.observe(a3);
     } else yukle();
-    $$('[data-a3]', a3).forEach(b => b.addEventListener('click', () => {
-      if (a3.classList.contains('a3-hazir')) return;
-      const v = JSON.parse($('.a3-veri', a3).textContent).find(x => x.id === b.dataset.a3);
+    $$('[data-a3arac]', a3).forEach(b => b.addEventListener('click', () => aracSec(b.dataset.a3arac)));
+    document.addEventListener('arac-tipi', e => aracSec(A3.eslesme[e.detail]));
+    $('.a3-liste', a3).addEventListener('click', e => {
+      const b = e.target.closest('[data-a3]'); if (!b || a3.classList.contains('a3-hazir')) return;
+      const v = A3.noktalar[b.dataset.a3];
       $('.a3-panel', a3).innerHTML = `<h3>${v.ad}</h3><p>${v.metin}</p><a href="${v.baglanti}">Ayrıntılı bilgi →</a>`;
       $$('[data-a3]', a3).forEach(x => x.setAttribute('aria-pressed', x === b));
-    }));
+    });
   }
 
   // "24 saat" hikâyesi: kaydırma ilerlemesi saati, gökyüzünü, aracın yerini ve bildirimleri sürer; araç tipi seçilebilir
