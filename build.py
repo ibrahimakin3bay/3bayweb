@@ -143,10 +143,16 @@ def bloklar(site, kok):
     b["bolge_linkleri"] = " · ".join(f'<a href="{kok}{s["sayfa"]}">{e(s["il"])} araç takip</a>' for s in subeler) + f' · <a href="{kok}arac-kamerasi-zorunlulugu.html">Kamera zorunluluğu</a> · <a href="{kok}takograf-zorunlulugu.html">Takograf zorunluluğu</a>'
 
     # Sektörler (ana sayfa mozaiği): content/sektorler.json, görseller assets/sektor/<gorsel>.webp
+    def boyut_sektor(g):
+        try:
+            w, h = Image_boyut(KOK / "assets" / "sektor" / f"{g}.webp")
+            return f' width="{w}" height="{h}"'
+        except Exception:
+            return ""
     def sektor_karo(k, i):
         oz = "".join(f"<li>{e(x)}</li>" for x in k["ozellikler"])
         return (f'<a class="sektor{" " + k["boyut"] if k.get("boyut") else ""}" href="{kok}cozumler.html" style="--i:{i}">'
-                f'<img src="{kok}assets/sektor/{e(k["gorsel"])}.webp" alt="{e(k["ad"])} araç takip" loading="lazy" decoding="async">'
+                f'<img src="{kok}assets/sektor/{e(k["gorsel"])}.webp" alt="{e(k["ad"])} araç takip"{boyut_sektor(k["gorsel"])} loading="lazy" decoding="async">'
                 f'<span class="sektor-isik" aria-hidden="true"></span><span class="sektor-ok" aria-hidden="true">→</span>'
                 f'<div class="sektor-govde"><h3>{e(k["ad"])}</h3><div class="sektor-detay"><div><p>{e(k["ozet"])}</p><ul>{oz}</ul></div></div></div></a>')
     b["sektor_karolari"] = "\n".join(sektor_karo(k, i) for i, k in enumerate(oku_json("sektorler.json")))
@@ -177,12 +183,18 @@ def bloklar(site, kok):
 
     # Referanslar
     refs = sorted(oku_json("referanslar.json"), key=lambda r: tr_sira(r["ad"]))
+    def boyut(yol):
+        try:
+            w, h = Image_boyut(KOK / yol)
+            return f' width="{w}" height="{h}"'
+        except Exception:
+            return ""
     def ref_kart(r):
         logo = r.get("logo")
         ad = e(r["ad"])
         alt = f'<small>{e(r.get("kisa") or r["tur"])}</small>'
         if logo and (KOK / logo).exists():
-            icerik = f'<img src="{kok}{e(logo)}" alt="{ad}" loading="lazy"><span class="ref-ad">{ad}</span>'
+            icerik = f'<img src="{kok}{e(logo)}" alt="{ad}"{boyut(logo)} loading="lazy"><span class="ref-ad">{ad}</span>'
         else:
             icerik = f'{ad}{alt}'
         return f'<div class="ref{" ref-logo" if logo and (KOK / logo).exists() else ""}" data-cat="{e(r["tur"])}">{icerik}</div>'
@@ -193,7 +205,7 @@ def bloklar(site, kok):
     def serit_ogesi(r, gizli=False):
         logo = r.get("logo")
         if logo and (KOK / logo).exists():
-            ic = f'<img src="{kok}{e(logo)}" alt="{"" if gizli else e(r["ad"])}" loading="lazy">'
+            ic = f'<img src="{kok}{e(logo)}" alt="{"" if gizli else e(r["ad"])}"{boyut(logo)} loading="lazy">'
         else:
             ic = f'<span>{e(r.get("kisa") or r["ad"])}</span>'
         return f'<li class="logo-kart"{" aria-hidden=\"true\"" if gizli else ""} title="{e(r["ad"])}">{ic}</li>'
@@ -260,7 +272,7 @@ def rakam_bolumu(kok, baglanti=True):
 <div class="blob c" style="width:400px;height:400px;right:-80px;bottom:-220px"></div>
 <div class="wrap" style="padding-top:72px;padding-bottom:64px">
 <div class="row-head"><h2 style="font-size:clamp(28px,3.4vw,40px);font-weight:800;margin:0">Arvento altyapısı <span class="gl">rakamlarla</span></h2>{link}</div>
-<div class="rakam-iz">{kartlar}</div>
+<div class="rakam-iz" tabindex="0" role="region" aria-label="Arvento altyapı rakamları">{kartlar}</div>
 <div class="noktalar">{noktalar}</div>
 <p class="note-light" style="margin-top:14px">Rakamlar Arvento beyanıdır. 3 Bay Teknoloji, Arvento Kurumsal İş Ortağıdır.</p>
 </div>
@@ -289,6 +301,23 @@ def yerel_isletme(site, s):
                 "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "18:00"}],
             "sameAs": [u for u in site["sosyal"].values() if u],
             "parentOrganization": {"@type": "Organization", "name": site["firma"], "url": taban + "/"}}
+
+
+def Image_boyut(yol):
+    """WebP/PNG görselin genişlik ve yüksekliğini okur (yalnızca standart kütüphane)."""
+    b = Path(yol).read_bytes()[:40]
+    if b[:8] == b"\x89PNG\r\n\x1a\n":
+        return int.from_bytes(b[16:20], "big"), int.from_bytes(b[20:24], "big")
+    if b[:4] == b"RIFF" and b[8:12] == b"WEBP":
+        k = b[12:16]
+        if k == b"VP8 ":
+            return int.from_bytes(b[26:28], "little") & 0x3FFF, int.from_bytes(b[28:30], "little") & 0x3FFF
+        if k == b"VP8L":
+            v = int.from_bytes(b[21:25], "little")
+            return (v & 0x3FFF) + 1, ((v >> 14) & 0x3FFF) + 1
+        if k == b"VP8X":
+            return int.from_bytes(b[24:27], "little") + 1, int.from_bytes(b[27:30], "little") + 1
+    raise ValueError("bilinmeyen biçim")
 
 
 def kisalt(m, n=158):

@@ -432,3 +432,23 @@ html.hareket .hero:not(.sahne-hero) .hero-split>div{animation:none}
   .sektor-ok{transform:none}
 }
 @media (prefers-reduced-motion:reduce){.sektor,.sektor img,.sektor-detay{transition:none}}
+
+/* ── Erişilebilirlik düzeltmeleri (UI/UX denetimi, Aralık 2026) ── */
+.hero .blob,.cta .blob{opacity:.5}
+.hero .lead,.cta p{color:rgba(255,255,255,.92)}
+.breadcrumb{color:rgba(255,255,255,.88)}
+.hero .kicker,.hero h1.kicker{background:rgba(21,10,61,.35)}
+.btn-ghost{background:rgba(21,10,61,.28)}
+.btn-ghost:hover{background:rgba(21,10,61,.45)}
+.hud-canli,.algi-ust{font-size:12px}
+@media (max-width:900px){.hud-canli{font-size:11px}}
+.tablo-kap:focus-visible,.rakam-iz:focus-visible{outline:3px solid #3D6BFF;outline-offset:4px;border-radius:12px}
+/* dokunma alanları: nokta butonları ve alt bilgi bağlantıları en az 24 px */
+.rakam-bandi .noktalar{gap:0!important}
+.rakam-bandi .noktalar button{position:relative;width:28px!important;height:28px!important;background:none!important;border-radius:0!important}
+.rakam-bandi .noktalar button::before{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;transform:translate(-50%,-50%);border-radius:9px;background:rgba(255,255,255,.3);transition:width .3s,background .3s}
+.rakam-bandi .noktalar button[aria-current="true"]::before{background:#fff;width:24px}
+.site-footer nav a,.breadcrumb a{display:inline-block;padding:6px 0;min-height:24px}
+.hud-canli{font-size:12px!important}
+input[type=checkbox]{width:22px;height:22px;accent-color:#3D6BFF;flex:none}
+@media (max-width:900px){.sahne-hero .sahne-adimlar button{padding:11px 0!important;margin:-11px 0}}
