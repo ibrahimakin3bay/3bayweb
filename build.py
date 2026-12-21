@@ -140,8 +140,9 @@ def bloklar(site, kok):
         return (f'<a class="card" href="{kok}{s["sayfa"]}"><span class="tag">{e(s["il"])}</span>'
                 f'<h3>{e(s["il"])} araç takip ve araç içi kamera</h3>{ic}<span class="more gt">{e(tr_buyuk(s["il"]))} →</span></a>')
     b["bolge_kartlari"] = "\n".join(bolge_karti(s) for s in subeler)
-    b["bolge_linkleri"] = " · ".join(f'<a href="{kok}{s["sayfa"]}">{e(s["il"])} araç takip</a>' for s in subeler) + f' · <a href="{kok}arac-kamerasi-zorunlulugu.html">Kamera zorunluluğu</a> · <a href="{kok}takograf-zorunlulugu.html">Takograf zorunluluğu</a>'
+    b["bolge_linkleri"] = " · ".join(f'<a href="{kok}{s["sayfa"]}">{e(s["il"])} araç takip</a>' for s in subeler) + f' · <a href="{kok}arac-kamerasi-zorunlulugu.html">Kamera zorunluluğu</a> · <a href="{kok}takograf-zorunlulugu.html">Takograf zorunluluğu</a> · <a href="{kok}uyum-kontrol.html">Uyum testi</a>'
 
+    b["uyum_araci"] = uyum_araci(kok, b["form_alanlari"], b["form_adresi"])
     # Sektörler (ana sayfa mozaiği): content/sektorler.json, görseller assets/sektor/<gorsel>.webp
     def boyut_sektor(g):
         try:
@@ -213,6 +214,78 @@ def bloklar(site, kok):
     # Kesintisiz kayma için liste iki kez yazılır; ikinci kopya ekran okuyuculardan gizlenir
     b["referans_seridi"] = "".join(serit_ogesi(r) for r in bolge) + "".join(serit_ogesi(r, True) for r in bolge)
     return b
+
+
+# Mevzuat uyum kontrolcüsü: content/uyum.json kurallarından etkileşimli araç (ana sayfa ve uyum-kontrol.html)
+IKONLAR = {
+    "otomobil": '<path d="M5 16v-3.5L7 7.5h10l2 5V16"/><path d="M3.5 16h17v2.5h-17z"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/>',
+    "taksi": '<path d="M10 4.5h4V7h-4z"/><path d="M5 16v-3.5L7 7.5h10l2 5V16"/><path d="M3.5 16h17v2.5h-17z"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/>',
+    "minibus": '<path d="M3 17V8.5C3 7.7 3.7 7 4.5 7H16l4.5 5v5z"/><path d="M3 12h17.5M8 7v5M13 7v5"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="16.5" cy="17.5" r="1.6"/>',
+    "otobus": '<rect x="4" y="3.5" width="16" height="14" rx="2.5"/><path d="M4 11h16M8 3.5v7.5M16 3.5v7.5"/><path d="M7 17.5V20M17 17.5V20"/><circle cx="8" cy="14.5" r=".8"/><circle cx="16" cy="14.5" r=".8"/>',
+    "servis": '<path d="M3 17V8.5C3 7.7 3.7 7 4.5 7H16l4.5 5v5z"/><path d="M3 12h17.5"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="16.5" cy="17.5" r="1.6"/><path d="M7 9.5h4"/>',
+    "kamyon": '<path d="M2.5 6.5h11v10h-11z"/><path d="M13.5 9.5h4l3.5 3.5v3.5h-7.5"/><circle cx="6.5" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/>',
+    "cop": '<path d="M2.5 8.5c0-1.7 1.3-3 3-3h8v11h-11z"/><path d="M13.5 9.5h4l3.5 3.5v3.5h-7.5"/><path d="M6 8.5v5M9.5 8.5v5"/><circle cx="6.5" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/>',
+    "kamyonet": '<path d="M3 16.5V9h10v7.5"/><path d="M13 11h4l3 3v2.5h-7"/><path d="M3 16.5h17"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="16.5" cy="17.5" r="1.6"/>',
+}
+
+
+def ikon(ad):
+    return (f'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{IKONLAR.get(ad, IKONLAR["otomobil"])}</svg>')
+
+
+def alt_yazi(t):
+    return f'<small>{e(t["alt"])}</small>' if t.get("alt") else ""
+
+
+def uyum_araci(kok, form_alanlari, form_adresi):
+    u = oku_json("uyum.json")
+    secenekler = "".join(
+        f'<label class="uy-tip"><input type="radio" name="uy-tip" value="{e(t["id"])}"{" checked" if i == 0 else ""}>'
+        f'<span class="uy-tip-kart">{ikon(t["ikon"])}<b>{e(t["ad"])}</b>{alt_yazi(t)}</span></label>'
+        for i, t in enumerate(u["arac_tipleri"]))
+    veri = json.dumps({k: v for k, v in u.items() if not k.startswith("_")}, ensure_ascii=False).replace("</", "<\\/")
+    return f'''<section class="uyum" id="uyum" aria-labelledby="uyum-baslik" data-uyum>
+<div class="wrap">
+<div class="uyum-ust"><p class="logo-ust">Mevzuat uyum testi · 30 saniye</p>
+<h2 id="uyum-baslik">Aracınız <span class="gt">zorunluluklara</span> hazır mı?</h2>
+<p class="sub">Araç tipini ve model yılını seçin; kamera, takip sistemi ve takograf zorunluluklarını, son tarihleri ve cezaları anında görün.</p></div>
+<div class="uyum-izgara">
+<form class="uyum-sorular" onsubmit="return false">
+<fieldset><legend><span class="uy-no">1</span> Araç tipi</legend><div class="uy-tipler">{secenekler}</div></fieldset>
+<fieldset><legend><span class="uy-no">2</span> Model yılı</legend>
+<div class="uy-yil"><output class="uy-yil-deger" for="uy-yil">2022</output><input id="uy-yil" type="range" min="1985" max="2027" step="1" value="2022" aria-label="Model yılı"></div>
+<div class="uy-yil-olcek" aria-hidden="true"><span>1985</span><span>2000</span><span>2015</span><span>2027</span></div></fieldset>
+<fieldset class="uy-alan" data-soru="alan"><legend><span class="uy-no">3</span> Araç nerede çalışıyor?</legend>
+<div class="uy-segment"><label><input type="radio" name="uy-alan" value="ic" checked><span>Şehir içi / belediye sınırları</span></label><label><input type="radio" name="uy-alan" value="dis"><span>Şehirlerarası</span></label></div></fieldset>
+<fieldset class="uy-alan" data-soru="koltuk"><legend><span class="uy-no">4</span> Koltuk sayısı</legend>
+<div class="uy-segment"><label><input type="radio" name="uy-koltuk" value="evet"><span>Sürücü dahil 17'den fazla</span></label><label><input type="radio" name="uy-koltuk" value="hayir" checked><span>17 ve altı</span></label></div></fieldset>
+</form>
+<div class="uyum-sonuc" aria-live="polite">
+<div class="uy-ozet"><svg class="uy-halka" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="uy-halka-iz"/><circle cx="60" cy="60" r="52" class="uy-halka-dolu"/></svg>
+<div class="uy-ozet-metin"><strong class="uy-sayi">0</strong><span class="uy-sayi-alt">gün</span></div>
+<div class="uy-ozet-yazi"><p class="uy-durum-etiket"></p><h3 class="uy-hukum"></h3><p class="uy-hukum-alt"></p></div></div>
+<div class="uy-kartlar"></div>
+<div class="uy-cta">
+<button type="button" class="btn flow uy-teklif-ac">Uyum teklifi al</button>
+<a class="btn btn-ghost" href="{kok}takograf-zorunlulugu.html">Mevzuatı oku</a>
+</div>
+<div class="uy-form" hidden>
+<form class="form" data-form data-alanlar="{form_alanlari}" action="{form_adresi}" method="post">
+<input type="hidden" name="kaynak" value="Uyum testi">
+<input type="hidden" name="konu" value="BİLGİ ALMA">
+<div class="two"><label>Ad Soyad<input type="text" name="ad" required autocomplete="name"></label><label>Telefon<input type="tel" name="telefon" required autocomplete="tel" placeholder="05XX XXX XX XX"></label></div>
+<label>Firma / kurum<input type="text" name="firma" autocomplete="organization"></label>
+<label class="consent"><input type="checkbox" name="kvkk" required><span><a href="{kok}kvkk.html">KVKK Aydınlatma Metni</a>'ni okudum, onaylıyorum.</span></label>
+<button class="btn flow" type="submit">Beni arayın</button>
+</form><p class="form-msg" role="status" hidden></p></div>
+<p class="uy-dipnot">Kaynak: Resmî Gazete 19.08.2025/32991 ve 27.02.2026/33181. Bilgilendirme amaçlıdır; aracınızın durumunu muayene istasyonuyla teyit edin. Son kontrol: {e(u["son_kontrol"])}.</p>
+</div>
+</div>
+</div>
+<button type="button" class="uy-mini" hidden><span class="uy-mini-metin"></span><span aria-hidden="true">Sonuç ↓</span></button>
+<script type="application/json" class="uy-veri">{veri}</script>
+</section>'''
 
 
 def cta(baslik, metin, kok):

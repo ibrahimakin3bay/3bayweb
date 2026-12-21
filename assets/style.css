@@ -452,3 +452,93 @@ html.hareket .hero:not(.sahne-hero) .hero-split>div{animation:none}
 .hud-canli{font-size:12px!important}
 input[type=checkbox]{width:22px;height:22px;accent-color:#3D6BFF;flex:none}
 @media (max-width:900px){.sahne-hero .sahne-adimlar button{padding:11px 0!important;margin:-11px 0}}
+
+/* ── Mevzuat uyum kontrolcüsü ── */
+.uyum{padding:96px 0;background:linear-gradient(180deg,#fff 0%,var(--tint) 100%)}
+.uyum-ust{max-width:760px;margin-bottom:36px}
+.uyum-ust h2{font-size:clamp(30px,4vw,46px);line-height:1.08;margin:6px 0 12px}
+.uyum-izgara{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;align-items:start}
+.uyum-sorular{display:flex;flex-direction:column;gap:22px}
+.uyum-sorular fieldset{border:0;margin:0;padding:22px;background:#fff;border:1px solid var(--line-2);border-radius:22px;box-shadow:0 8px 30px rgba(40,20,120,.05)}
+.uyum-sorular fieldset[hidden]{display:none}
+.uyum-sorular legend{float:left;width:100%;display:flex;align-items:center;gap:10px;font:700 17px/1.2 "Inter Tight",Inter,sans-serif;margin-bottom:14px;padding:0}
+.uy-no{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;font-size:13px}
+.uy-tipler{clear:both;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.uy-tip input,.uy-segment input{position:absolute;opacity:0;pointer-events:none}
+.uy-tip-kart{display:flex;flex-direction:column;gap:6px;height:100%;padding:14px 12px;border:1.5px solid var(--line-2);border-radius:16px;cursor:pointer;transition:border-color .2s,background .2s,transform .2s,box-shadow .2s;color:var(--ink-2)}
+.uy-tip-kart svg{color:var(--primary)}
+.uy-tip-kart b{font-size:14px;line-height:1.25;color:var(--ink)}
+.uy-tip-kart small{font-size:12px;color:var(--muted)}
+.uy-tip-kart:hover{border-color:#B9A8FF;transform:translateY(-2px)}
+.uy-tip input:checked+.uy-tip-kart{border-color:transparent;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box;border:1.5px solid transparent;box-shadow:0 10px 26px rgba(91,46,240,.16)}
+.uy-tip input:focus-visible+.uy-tip-kart,.uy-segment input:focus-visible+span{outline:3px solid #3D6BFF;outline-offset:2px}
+.uy-yil{clear:both;display:flex;align-items:center;gap:18px}
+.uy-yil-deger{font:800 44px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;min-width:150px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.uy-yil input{flex:1;accent-color:#5B2EF0;height:28px;cursor:pointer}
+.uy-yil-olcek{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding-left:168px;margin-top:2px}
+.uy-segment{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.uy-segment span{display:block;text-align:center;padding:12px 10px;border:1.5px solid var(--line-2);border-radius:14px;font-weight:600;font-size:14px;cursor:pointer;transition:.2s;min-height:48px;display:grid;place-items:center}
+.uy-segment input:checked+span{background:var(--deep);color:#fff;border-color:var(--deep)}
+.uyum-sonuc{position:sticky;top:88px;color:#fff;background:radial-gradient(120% 80% at 100% 0%,rgba(19,191,217,.28),transparent 55%),radial-gradient(90% 70% at 0% 100%,rgba(123,59,255,.35),transparent 60%),var(--deep);border-radius:28px;padding:28px;box-shadow:0 30px 80px rgba(21,10,61,.28);overflow:hidden}
+.uy-ozet{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center;position:relative}
+.uy-halka{width:120px;height:120px;transform:rotate(-90deg);grid-row:1;grid-column:1}
+.uy-halka circle{fill:none;stroke-width:9}
+.uy-halka-iz{stroke:rgba(255,255,255,.1)}
+.uy-halka-dolu{--oran:0;stroke:#13BFD9;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:calc(326.7 * (1 - var(--oran)));transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1),stroke .4s}
+.uy-ozet-metin{grid-row:1;grid-column:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.uy-sayi{font:800 30px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.uy-sayi-alt{font-size:11.5px;color:rgba(255,255,255,.75);margin-top:3px;max-width:90px;line-height:1.2}
+.uy-durum-etiket{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.12);margin-bottom:8px}
+.uy-hukum{font-size:24px;line-height:1.15}
+.uy-hukum-alt{font-size:14px;color:rgba(255,255,255,.8);margin-top:6px;line-height:1.45}
+[data-uyum][data-durum="simdi"] .uy-halka-dolu,[data-uyum][data-durum="acil"] .uy-halka-dolu{stroke:#FF4D6D}
+[data-uyum][data-durum="yakin"] .uy-halka-dolu{stroke:#FFB020}
+[data-uyum][data-durum="simdi"] .uy-durum-etiket,[data-uyum][data-durum="acil"] .uy-durum-etiket{background:#FF4D6D;color:#fff}
+[data-uyum][data-durum="yakin"] .uy-durum-etiket{background:#FFB020;color:#1a0f3d}
+[data-uyum][data-durum="yok"] .uy-durum-etiket{background:#13BFD9;color:#150A3D}
+.uy-kartlar{display:flex;flex-direction:column;gap:12px;margin:22px 0 18px}
+.uy-kart{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-left:4px solid #13BFD9;border-radius:18px;padding:16px 18px;animation:uy-gir .55s cubic-bezier(.2,.8,.2,1) calc(var(--i,0) * 90ms) both}
+.uy-kart[data-durum="simdi"],.uy-kart[data-durum="acil"]{border-left-color:#FF4D6D}
+.uy-kart[data-durum="yakin"]{border-left-color:#FFB020}
+@keyframes uy-gir{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.uy-kart-ust{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.uy-kart h4{margin:0;font:700 16px/1.25 "Inter Tight",Inter,sans-serif}
+.uy-rozet{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.14);white-space:nowrap}
+.uy-kart[data-durum="simdi"] .uy-rozet,.uy-kart[data-durum="acil"] .uy-rozet{background:#FF4D6D}
+.uy-kart[data-durum="yakin"] .uy-rozet{background:#FFB020;color:#1a0f3d}
+.uy-ne{margin:8px 0 4px;font-size:14px;color:rgba(255,255,255,.9)}
+.uy-kalan{display:inline-block;font-size:13px;color:rgba(255,255,255,.75);margin-bottom:6px}
+.uy-kalan b{font-size:18px;color:#fff;margin-right:2px}
+.uy-kart ul{list-style:none;margin:6px 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.uy-kart li{font-size:12px;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
+.uy-yaptirim,.uy-not,.uy-cozum{font-size:13px;line-height:1.5;color:rgba(255,255,255,.82);margin-top:6px}
+.uy-not{color:#ffd88a}
+.uy-cozum a{color:#7fe6f5;font-weight:700;white-space:nowrap}
+.uy-cta{display:flex;flex-wrap:wrap;gap:10px}
+.uy-form{margin-top:16px;padding:16px;border-radius:18px;background:rgba(255,255,255,.06)}
+.uy-form .form input:not([type=checkbox]){background:#fff;color:var(--ink)}
+.uy-form .form label{color:#fff}
+.uy-form .consent a{color:#fff;text-decoration:underline}
+.uy-form .form-msg{color:#fff}
+.uy-dipnot{font-size:12px;color:rgba(255,255,255,.62);margin-top:16px;line-height:1.5}
+@media (max-width:980px){
+  .uyum{padding:64px 0}
+  .uyum-izgara{grid-template-columns:1fr}
+  .uyum-sonuc{position:relative;top:0}
+}
+@media (max-width:560px){
+  .uy-tipler{grid-template-columns:repeat(2,1fr)}
+  .uy-yil-deger{font-size:36px;min-width:110px}
+  .uy-yil-olcek{padding-left:0}
+  .uy-ozet{grid-template-columns:96px 1fr;gap:14px}
+  .uy-halka{width:96px;height:96px}
+  .uy-sayi{font-size:24px}
+  .uy-hukum{font-size:20px}
+  .uyum-sonuc{padding:20px;border-radius:22px}
+  .uyum-sorular fieldset{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){.uy-kart{animation:none}.uy-halka-dolu{transition:none}}
+.uy-mini{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border:0;border-radius:16px;background:var(--deep);color:#fff;font:700 15px/1.2 Inter,system-ui,sans-serif;box-shadow:0 16px 40px rgba(21,10,61,.35);cursor:pointer;animation:uy-gir .4s both}
+.uy-mini[hidden]{display:none}
+.uy-mini span:last-child{color:#7fe6f5}
+[data-uyum][data-durum="simdi"] .uy-mini,[data-uyum][data-durum="acil"] .uy-mini{box-shadow:0 0 0 2px #FF4D6D,0 16px 40px rgba(21,10,61,.35)}

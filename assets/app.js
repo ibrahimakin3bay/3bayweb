@@ -138,6 +138,108 @@
     });
   }
 
+  // Mevzuat uyum kontrolcüsü: kurallar content/uyum.json'dan sayfaya gömülür
+  const uyum = $('[data-uyum]');
+  if (uyum) {
+    const U = JSON.parse($('.uy-veri', uyum).textContent);
+    const form = $('.uyum-sorular', uyum), yil = $('#uy-yil', uyum), yilDeger = $('.uy-yil-deger', uyum);
+    const kartlar = $('.uy-kartlar', uyum), sayi = $('.uy-sayi', uyum), sayiAlt = $('.uy-sayi-alt', uyum), halka = $('.uy-halka-dolu', uyum);
+    const sakin = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const bugun = new Date(); bugun.setHours(0, 0, 0, 0);
+    const tarihYaz = t => new Date(t + 'T00:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+    const gunKaldi = t => Math.ceil((new Date(t + 'T00:00:00') - bugun) / 864e5);
+    const durumOf = g => g <= 0 ? ['simdi', 'Şimdi geçerli'] : g <= 180 ? ['acil', 'Acil'] : g <= 730 ? ['yakin', 'Yaklaşıyor'] : ['plan', 'Planlayın'];
+    const deger = ad => (new FormData(form)).get(ad);
+    let sonSayi = 0, animasyon;
+    const say = hedef => {
+      cancelAnimationFrame(animasyon);
+      if (sakin) { sayi.textContent = hedef.toLocaleString('tr-TR'); sonSayi = hedef; return; }
+      const bas = sonSayi, t0 = performance.now(), sure = 700;
+      const adim = t => { const k = Math.min((t - t0) / sure, 1), e = 1 - Math.pow(1 - k, 3);
+        sayi.textContent = Math.round(bas + (hedef - bas) * e).toLocaleString('tr-TR'); if (k < 1) animasyon = requestAnimationFrame(adim); else sonSayi = hedef; };
+      animasyon = requestAnimationFrame(adim);
+    };
+    const kural = (R, y) => R.takvim.find(r => y >= r.min && y <= r.max);
+    function hesapla() {
+      const tip = U.arac_tipleri.find(t => t.id === deger('uy-tip'));
+      const y = +yil.value; yilDeger.textContent = y >= 2027 ? '2026 +' : y;
+      const takografIlgili = tip.takograf === 'evet' || tip.takograf === 'koltuk';
+      $('[data-soru="alan"]', uyum).hidden = !takografIlgili;
+      $('[data-soru="koltuk"]', uyum).hidden = tip.takograf !== 'koltuk';
+      const sonuc = [];
+      if (tip.kamera) {
+        const R = U.kamera, o = { ad: R.baslik, R, notlar: [] };
+        if (y >= R.yeni_tescil_yili) { o.ne = 'Yeni tescil edilen araçta ilk tescil sırasında aranır'; o.gun = 0; }
+        else { const r = kural(R, y); o.tarih = r.tarih; o.gun = gunKaldi(r.tarih); o.ne = `${tarihYaz(r.tarih)} sonrası ilk muayenede aranır`; }
+        if (tip.okul) o.notlar.push(R.okul_notu);
+        sonuc.push(o);
+      }
+      const takograf = tip.takograf === 'evet' || (tip.takograf === 'koltuk' && deger('uy-koltuk') === 'evet');
+      if (takograf) {
+        const R = U.takograf, o = { ad: R.baslik, R, notlar: [] };
+        if (deger('uy-alan') === 'dis') { o.ne = 'Şehirlerarası çalışan araçlarda takograf zaten zorunlu'; o.gun = 0; }
+        else if (y >= R.yeni_tescil_yili) { o.ne = '27 Şubat 2026 sonrası ilk tescilde aranır'; o.gun = 0; if (tip.resmi) o.notlar.push(R.resmi_notu); }
+        else if (y < 1985) { o.ne = '1985 öncesi araçlar için muafiyet olabilir; muayene istasyonuyla teyit edin'; o.gun = null; }
+        else { const r = kural(R, y); o.tarih = r.tarih; o.gun = gunKaldi(r.tarih); o.ne = `${tarihYaz(r.tarih)} sonrası ilk muayenede aranır`; }
+        sonuc.push(o);
+      }
+      // özet
+      const sirali = sonuc.filter(o => o.gun !== null).sort((a, b) => a.gun - b.gun);
+      const enYakin = sirali[0];
+      uyum.dataset.durum = enYakin ? durumOf(enYakin.gun)[0] : 'yok';
+      if (!sonuc.length) {
+        $('.uy-durum-etiket', uyum).textContent = 'Kapsam dışı';
+        $('.uy-hukum', uyum).textContent = 'Bu iki zorunluluğun kapsamında değilsiniz';
+        $('.uy-hukum-alt', uyum).textContent = 'Yine de araç takip ve kamera; yakıt, güvenlik ve sigorta tarafında fark yaratır.';
+        say(0); sayiAlt.textContent = 'zorunluluk'; halka.style.setProperty('--oran', 0);
+      } else {
+        const [, etiket] = enYakin ? durumOf(enYakin.gun) : ['', 'Teyit edin'];
+        $('.uy-durum-etiket', uyum).textContent = etiket;
+        $('.uy-hukum', uyum).textContent = sonuc.length === 1 ? '1 zorunluluk sizi bekliyor' : `${sonuc.length} zorunluluk sizi bekliyor`;
+        $('.uy-hukum-alt', uyum).textContent = enYakin ? (enYakin.gun > 0 ? `En yakın: ${enYakin.ad.toLowerCase()} · ${enYakin.ne}` : `${enYakin.ad}: şart şu anda aranıyor`) : '';
+        const g = enYakin ? Math.max(enYakin.gun, 0) : 0;
+        say(g); sayiAlt.textContent = g > 0 ? 'gün kaldı' : 'gün: şimdi';
+        halka.style.setProperty('--oran', enYakin ? Math.max(0, Math.min(1, 1 - g / 1460)) : 0);
+      }
+      kartlar.innerHTML = sonuc.map((o, i) => {
+        const [d, etiket] = o.gun === null ? ['plan', 'Teyit edin'] : durumOf(o.gun);
+        const kalan = o.gun === null ? '' : o.gun > 0 ? `<span class="uy-kalan"><b>${o.gun.toLocaleString('tr-TR')}</b> gün kaldı</span>` : '<span class="uy-kalan"><b>Şart</b> şu anda aranıyor</span>';
+        return `<article class="uy-kart" data-durum="${d}" style="--i:${i}"><div class="uy-kart-ust"><h4>${o.ad}</h4><span class="uy-rozet">${etiket}</span></div>
+          <p class="uy-ne">${o.ne}</p>${kalan}
+          <ul>${o.R.gerekenler.map(x => `<li>${x}</li>`).join('')}</ul>
+          <p class="uy-yaptirim"><b>Yaptırım:</b> ${o.R.yaptirim}</p>
+          ${o.notlar.map(n => `<p class="uy-not">${n}</p>`).join('')}
+          <p class="uy-cozum"><b>3 Bay ile:</b> ${o.R.cozum} <a href="${o.R.sayfa}">Ayrıntı →</a></p></article>`;
+      }).join('') || '<article class="uy-kart" data-durum="yok"><p class="uy-ne">Seçtiğiniz araç için kamera/takip sistemi ve takograf zorunluluğu görünmüyor.</p><p class="uy-cozum"><b>3 Bay ile:</b> Araç takip sistemiyle yakıt tüketimini, rotaları ve sürüş davranışını kontrol altına alabilirsiniz. <a href="urunler.html">Paketleri gör →</a></p></article>';
+      const mini = $('.uy-mini-metin', uyum);
+      if (mini) mini.textContent = !sonuc.length ? 'Kapsam dışı' : `${sonuc.length} zorunluluk · ${enYakin ? (enYakin.gun > 0 ? enYakin.gun.toLocaleString('tr-TR') + ' gün' : 'şimdi geçerli') : 'teyit edin'}`;
+      const kay = $('.uy-form input[name=kaynak]', uyum);
+      if (kay) kay.value = `Uyum testi: ${tip.ad}, ${y} model${takografIlgili ? ', ' + (deger('uy-alan') === 'dis' ? 'şehirlerarası' : 'şehir içi') : ''}`;
+    }
+    form.addEventListener('change', e => {
+      if (e.target.name === 'uy-tip') {
+        const tip = U.arac_tipleri.find(t => t.id === e.target.value);
+        if (tip.takograf === 'koltuk') $$(`input[name=uy-koltuk]`, uyum).forEach(r => r.checked = (r.value === 'evet') === !!tip.koltuk_varsayilan);
+      }
+      hesapla();
+    });
+    yil.addEventListener('input', hesapla);
+    $('.uy-teklif-ac', uyum).addEventListener('click', e => {
+      const f = $('.uy-form', uyum); f.hidden = !f.hidden; e.currentTarget.setAttribute('aria-expanded', !f.hidden);
+      if (!f.hidden) $('input[name=ad]', f).focus();
+    });
+    // telefonda sonuç paneli görünmüyorsa alttaki özet çubuğu
+    const miniBtn = $('.uy-mini', uyum), panel = $('.uyum-sonuc', uyum), sorular = $('.uyum-sorular', uyum);
+    if (miniBtn && 'IntersectionObserver' in window) {
+      let soruGorunur = false, panelGorunur = false;
+      const guncelle = () => { miniBtn.hidden = !(matchMedia('(max-width: 980px)').matches && soruGorunur && !panelGorunur); };
+      new IntersectionObserver(([e]) => { soruGorunur = e.isIntersecting; guncelle(); }).observe(sorular);
+      new IntersectionObserver(([e]) => { panelGorunur = e.isIntersecting; guncelle(); }, { threshold: .15 }).observe(panel);
+      miniBtn.addEventListener('click', () => panel.scrollIntoView({ behavior: sakin ? 'auto' : 'smooth', block: 'start' }));
+    }
+    hesapla();
+  }
+
   // Rakam bandı: görünür olunca sayarak artar; telefonda kaydırmalı slayt ve noktalar
   $$('[data-rakamlar]').forEach(bant => {
     const sayaclar = $$('[data-sayac]', bant);
