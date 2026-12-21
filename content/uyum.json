@@ -158,7 +158,7 @@
     ],
     "yaptirim": "Karayolu Taşıma Yönetmeliği 69/8: hiç ATS verisi gönderilmeyen her sefer için (a), eksik ya da hatalı veride (b) bendi uygulanır.",
     "not": "Yükümlülük yetki belgesine göre belirlenir (A1, A2, B1, B2, D1, D2).",
-    "cozum": "Arvento araç takip sistemiyle otobüslerinizin konumunu, hızını ve duraklamalarını anlık izliyoruz; U-ETDS veri aktarımı ve kurulum planını filonuza göre birlikte netleştiriyoruz.",
+    "cozum": "Arvento'nun U-ETDS entegrasyonu var: veri gönderimiyle uğraşmazsınız, otobüsünüzün plakasını seçmeniz yeterli. Konum, hız ve duraklamaları da tek panelden anlık izlersiniz.",
     "sayfa": "uetds-zorunlulugu.html"
   }
 }
