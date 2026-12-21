@@ -13,6 +13,10 @@ Site Türkçedir; tüm metinleri Türkçe ve kurumsal ama sade bir dille yaz.
 | `content/urunler.json` | Araç takip paketleri ve nesne takibi ürünleri | Paket içeriği değişince |
 | `content/referanslar.json` | Referanslar. `grup: bolge` = 3 Bay'in bölge referansları (Kurumsal sayfasında ve ana sayfa şeridinde en önde), diğerleri Arvento referansları. `logo`: `assets/referans/` içindeki dosya; dosya yoksa kurum adı metin olarak gösterilir. Bölge referansları Türkçe alfabe sırasıyla dizilir. Arvento referanslarında `arac` (araç sayısı) girilirse büyükten küçüğe sıralanır, girilmeyenler alfabetik kalır; araç sayısı sitede gösterilmez. Arvento listesinin kaynağı arvento.com/referanslar (1.000+ araçlı referanslar) | Yeni referans ya da logo |
 | `content/sektorler.json` | Ana sayfadaki sektör mozaiği (11 sektör): ad, görsel (`assets/sektor/<gorsel>.webp`, Arvento sektör görselleri), `boyut` (buyuk/genis/uzun, boşsa küçük karo), özet ve öne çıkan çözümler | Sektör ekleme/çıkarma |
+| `content/uyum.json` | Mevzuat uyum testi kuralları (araç tipleri, kamera ve takograf takvimleri, yaptırımlar). Ana sayfa ve `uyum-kontrol.html`. Mevzuat sayfalarıyla birlikte güncellenir | Mevzuat değişince |
+| `content/arac3d.json` | Ana sayfadaki 3B araç keşfinin sensör noktaları (`assets/arac3d.js`, Three.js `assets/three/` içinde, yalnızca bölüm görünürken yüklenir) | Sensör metni değişince |
+| `content/gun24.json` | Ana sayfadaki 'Bir belediye aracının 24 saati' kaydırmalı hikâyesi. ÖRNEK SENARYODUR, sitede öyle etiketlenir | Senaryo değişince |
+| `content/yapilandirici.json` | Filo yapılandırıcı (ana sayfa ve Ürünler): öncelikler, sektör modülleri, tasarruf varsayımı (%10). Paket adları `urunler.json` ile aynı olmalı | Paket/modül değişince |
 | `content/rakamlar.json` | Ana sayfa ve Teknoloji sayfasındaki Arvento altyapı rakamları (sayarak artan slayt bandı). Rakamlar Arvento beyanıdır; kaynağı arvento.com/teknoloji | Arvento rakamları güncellenince |
 | `content/sehirler.json` | Şehir sayfaları (Hatay, Gaziantep, Malatya): başlık, SEO başlığı, giriş metinleri, sektörler, SSS. Şablon: `sablonlar/sehir.html` | Yerel içerik güncellenince |
 | `content/blog/*.md` | Blog yazıları | Yeni yazı |
@@ -28,7 +32,7 @@ Site Türkçedir; tüm metinleri Türkçe ve kurumsal ama sade bir dille yaz.
 1. Değişiklikten sonra mutlaka `python3 build.py` çalıştır. Hata verirse (ör. "Doldurulmamış alanlar") düzelt, sonra commit et.
 2. İçerik değişikliklerini önce `content/` dosyalarında yap; aynı bilgiyi şablonlara elle kopyalama.
 3. Şablonlarda `{{alan_adi}}` yer tutucuları `build.py` tarafından doldurulur. Yeni bir yer tutucu eklersen `build.py`'de karşılığını da ekle.
-4. Doğrulanmamış rakam, ödül, müşteri adı veya iddia ekleme. Arvento'ya ait rakamları "Arvento beyanı" diye belirt.
+4. Doğrulanmamış rakam, ödül, müşteri adı veya iddia ekleme. Panel demosu (Ürünler, `panel_demo` build.py) ve 24 saat hikâyesi örnek veridir; 'örnek veri/örnek senaryo' etiketleri kaldırılmaz. Arvento'ya ait rakamları "Arvento beyanı" diye belirt.
 5. Tasarım dili: Aurora paleti (mor #7B3BFF → mavi #3D6BFF → turkuaz #13BFD9 geçişi, koyu zemin #150A3D). Yeni renk ekleme; `style.css`'teki sınıfları (`.card`, `.chip`, `.btn`, `.hero`, `.section`, `.flow`, `.gt`) kullan.
 6. Commit mesajları Türkçe ve kısa olsun (ör. "Hatay şubesi telefonu güncellendi").
 7. Kişisel veri, şifre ya da API anahtarı depoya yazma.

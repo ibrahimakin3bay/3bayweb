@@ -305,6 +305,130 @@
     addEventListener('resize', ciz); ciz();
   }
 
+  // Filo yapılandırıcı: seçimlere göre paket, modül, tasarruf ve filo görseli
+  const yp = $('[data-yapi]');
+  if (yp) {
+    const { ayar: A, paketler: P } = JSON.parse($('.yp-veri', yp).textContent);
+    const form = $('.yp-sorular', yp), sayi = $('#yp-arac', yp), kaydir = $('#yp-arac-kaydir', yp);
+    const filo = $('.yp-filo', yp), tl = $('.yp-tl', yp);
+    const sakin = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ARAC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v10h-11z"/><path d="M13.5 9.5h4l3.5 3.5v3.5h-7.5"/><circle cx="6.5" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/></svg>';
+    let sonTl = 0, anim, sonIkon = -1;
+    const para = v => Math.round(v).toLocaleString('tr-TR') + ' ₺';
+    const sayTl = hedef => { cancelAnimationFrame(anim); if (sakin) { tl.textContent = para(hedef); sonTl = hedef; return; }
+      const bas = sonTl, t0 = performance.now(); const adim = t => { const k = Math.min((t - t0) / 800, 1), e = 1 - Math.pow(1 - k, 3); tl.textContent = para(bas + (hedef - bas) * e); if (k < 1) anim = requestAnimationFrame(adim); else sonTl = hedef; }; anim = requestAnimationFrame(adim); };
+    function hesapla() {
+      const fd = new FormData(form), sektor = fd.get('yp-sektor'), onc = fd.getAll('yp-oncelik'), yakit = +fd.get('yp-yakit');
+      const n = Math.max(1, Math.min(2000, parseInt(sayi.value, 10) || 1));
+      // paket önerisi
+      const yolcu = /Taşımacılığı|Yolcu/.test(sektor) && !/Lojistik/.test(sektor);
+      const pro = n >= 15 || onc.some(o => ['yakit', 'verim', 'dokum', 'hirsizlik'].includes(o)) || /Lojistik|İnşaat|Belediye|Soğuk/.test(sektor);
+      const oner = [pro ? P[1] : P[0]];
+      if (onc.includes('guvenlik') || (onc.includes('uyum') && yolcu)) oner.push(P[2]);
+      $('.yp-paketler', yp).innerHTML = oner.map((p, i) => `<div class="yp-paket" style="--i:${i}"><span>${i === 0 ? 'Temel paket' : 'Ek paket'}</span><strong>${p}</strong></div>`).join('');
+      // modüller
+      const mod = new Set(A.sektor_modulleri[sektor] || []);
+      A.oncelikler.filter(o => onc.includes(o.id)).forEach(o => o.moduller.forEach(m => mod.add(m)));
+      $('.yp-moduller', yp).innerHTML = [...mod].map((m, i) => `<span style="--i:${i}">${m}</span>`).join('') || '<span>Temel paket yeterli</span>';
+      // tasarruf
+      sayTl(n * yakit * 12 * A.tasarruf_orani);
+      $('.yp-tasarruf small', yp).textContent = `${n} araç × ${yakit.toLocaleString('tr-TR')} ₺ × 12 ay × %${Math.round(A.tasarruf_orani * 100)} varsayımı. Arvento yakıt giderinde %25'e varan tasarruf beyan ediyor; gerçek sonuç filonuza göre değişir.`;
+      // filo görseli: en çok 60 simge
+      const birim = Math.ceil(n / 60), adet = Math.ceil(n / birim);
+      if (adet !== sonIkon) { sonIkon = adet; filo.innerHTML = Array.from({ length: adet }, (_, i) => `<i style="--i:${i}">${ARAC}</i>`).join(''); }
+      $('.yp-filo-yazi', yp).textContent = birim > 1 ? `Her simge ${birim} aracı temsil ediyor · toplam ${n} araç` : `${n} araç`;
+      const k = $('.yp-form input[name=kaynak]', yp); if (k) k.value = `Filo yapılandırıcı: ${sektor}, ${n} araç, öncelik: ${A.oncelikler.filter(o => onc.includes(o.id)).map(o => o.ad).join(', ') || '-'}`;
+    }
+    const ayarla = v => { v = Math.max(1, Math.min(2000, v)); sayi.value = v; kaydir.value = Math.min(300, v); hesapla(); };
+    form.addEventListener('change', e => { if (e.target === sayi) ayarla(parseInt(sayi.value, 10) || 1); else hesapla(); });
+    sayi.addEventListener('input', () => { kaydir.value = Math.min(300, parseInt(sayi.value, 10) || 1); hesapla(); });
+    kaydir.addEventListener('input', () => { sayi.value = kaydir.value; hesapla(); });
+    $('.yp-azalt', yp).addEventListener('click', () => ayarla((parseInt(sayi.value, 10) || 1) - 1));
+    $('.yp-artir', yp).addEventListener('click', () => ayarla((parseInt(sayi.value, 10) || 1) + 1));
+    $('.yp-teklif-ac', yp).addEventListener('click', e => { const f = $('.yp-form', yp); f.hidden = !f.hidden; e.currentTarget.setAttribute('aria-expanded', !f.hidden); if (!f.hidden) $('input[name=ad]', f).focus(); });
+    hesapla();
+  }
+
+  // Panel demosu (örnek veri): araçlar ızgara yollarda hareket eder, senaryolar olay üretir
+  const demo = $('[data-demo]');
+  if (demo) {
+    const NS = 'http://www.w3.org/2000/svg', svg = $('.demo-harita svg', demo), nG = $('.demo-noktalar-g', demo), blokG = $('.demo-bloklar', demo);
+    for (let x = 40; x < 600; x += 80) for (let y = 40; y < 400; y += 80) { if (x + 80 > 600 || y + 80 > 400) continue; const r = document.createElementNS(NS, 'rect'); r.setAttribute('x', x + 9); r.setAttribute('y', y + 9); r.setAttribute('width', 62); r.setAttribute('height', 62); r.setAttribute('rx', 6); blokG.appendChild(r); }
+    const P = (...a) => a.map(([x, y]) => ({ x, y }));
+    const araclar = [
+      { ad: 'Araç 01', tip: 'Çöp kamyonu', rota: P([40, 40], [280, 40], [280, 200], [40, 200]), hiz: 34, durum: 'hareket' },
+      { ad: 'Araç 02', tip: 'Hafriyat kamyonu', rota: P([360, 120], [520, 120], [520, 360], [360, 360]), hiz: 41, durum: 'hareket' },
+      { ad: 'Araç 03', tip: 'Otobüs', rota: P([40, 280], [520, 280], [520, 40], [40, 40]), hiz: 46, durum: 'hareket' },
+      { ad: 'Araç 04', tip: 'Servis', rota: P([120, 120], [440, 120], [440, 360], [120, 360]), hiz: 38, durum: 'hareket' },
+      { ad: 'Araç 05', tip: 'Saha aracı', rota: P([200, 40], [200, 360], [40, 360], [40, 40]), hiz: 0, durum: 'rolanti' },
+      { ad: 'Araç 06', tip: 'Kamyon', rota: P([520, 200], [120, 200], [120, 40], [520, 40]), hiz: 52, durum: 'hareket' },
+      { ad: 'Araç 07', tip: 'Çöp kamyonu', rota: P([280, 280], [440, 280], [440, 200], [280, 200]), hiz: 0, durum: 'park' },
+      { ad: 'Araç 08', tip: 'Hafriyat kamyonu', rota: P([360, 360], [40, 360], [40, 280], [360, 280]), hiz: 29, durum: 'hareket' },
+    ];
+    araclar.forEach((a, i) => {
+      a.id = i; a.yakit = 55 + Math.round(Math.random() * 40); a.puan = 70 + Math.round(Math.random() * 25); a.gecmis = Array(30).fill(a.hiz); a.hedefHiz = a.hiz;
+      a.uz = a.rota.map((p, j) => { const q = a.rota[(j + 1) % a.rota.length]; return Math.hypot(q.x - p.x, q.y - p.y); }); a.toplam = a.uz.reduce((x, y) => x + y, 0); a.s = Math.random() * a.toplam;
+      const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'demo-arac'); g.innerHTML = '<circle r="16" class="demo-hale"/><circle r="7" class="demo-nokta"/>';
+      g.addEventListener('click', () => sec(i)); nG.appendChild(g); a.g = g;
+    });
+    const liste = $('.demo-araclar', demo), detay = $('.demo-detay', demo), akis = $('.demo-akis', demo), toast = $('.demo-toast', demo);
+    const DURUM = { hareket: 'Hareket', rolanti: 'Rölanti', park: 'Park' };
+    let secili = 0, gorunur = false, son = performance.now(), toastZ;
+    const saat = () => new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+    liste.innerHTML = araclar.map((a, i) => `<button type="button" role="option" data-i="${i}"><b>${a.ad}</b><small>${a.tip}</small><span class="demo-durum"></span></button>`).join('');
+    $$('button', liste).forEach(b => b.addEventListener('click', () => sec(+b.dataset.i)));
+    function olay(a, tur, metin) {
+      const li = document.createElement('li'); li.dataset.tur = tur; li.innerHTML = `<time>${saat()}</time><b>${a.ad}</b> ${metin}`;
+      akis.prepend(li); while (akis.children.length > 6) akis.lastChild.remove();
+      a.g.classList.remove('alarm'); void a.g.getBBox(); a.g.classList.add(tur === 'alarm' ? 'alarm' : 'uyari'); setTimeout(() => a.g.classList.remove('alarm', 'uyari'), 4000);
+      toast.textContent = `${a.ad}: ${metin}`; toast.dataset.tur = tur; toast.classList.add('acik'); clearTimeout(toastZ); toastZ = setTimeout(() => toast.classList.remove('acik'), 3200);
+    }
+    function sec(i) { secili = i; $$('button', liste).forEach(b => b.setAttribute('aria-selected', +b.dataset.i === i)); araclar.forEach(a => a.g.classList.toggle('secili', a.id === i)); ciz(); }
+    function ciz() {
+      const say = { hareket: 0, rolanti: 0, park: 0 }; araclar.forEach(a => say[a.durum]++);
+      Object.entries(say).forEach(([k, v]) => { $(`[data-kpi="${k}"]`, demo).textContent = v; });
+      $$('button', liste).forEach(b => { const a = araclar[+b.dataset.i], d = $('.demo-durum', b); d.textContent = a.durum === 'hareket' ? `${Math.round(a.hiz)} km/s` : DURUM[a.durum]; d.dataset.durum = a.durum; });
+      const a = araclar[secili], mx = Math.max(80, ...a.gecmis);
+      const cizgi = a.gecmis.map((v, i) => `${(i / 29 * 100).toFixed(1)},${(36 - v / mx * 32).toFixed(1)}`).join(' ');
+      detay.innerHTML = `<div class="demo-detay-ust"><strong>${a.ad}</strong><span data-durum="${a.durum}">${DURUM[a.durum]}</span></div><p class="demo-tip">${a.tip}</p>
+        <div class="demo-olcu"><div><b>${Math.round(a.hiz)}</b><span>km/s</span></div><div><b>%${Math.round(a.yakit)}</b><span>yakıt</span></div><div><b>${a.puan}</b><span>sürüş puanı</span></div></div>
+        <svg class="demo-grafik" viewBox="0 0 100 38" preserveAspectRatio="none" aria-hidden="true"><polyline points="${cizgi}"/></svg>`;
+    }
+    const SENARYO = {
+      hiz: a => { a.durum = 'hareket'; a.hiz = 74; a.hedefHiz = 74; setTimeout(() => { a.hedefHiz = 42; }, 2500); a.puan = Math.max(40, a.puan - 6); olay(a, 'uyari', 'hız ihlali: 74 km/s (sınır 50). Sürücü sesli uyarıldı.'); },
+      yakit: a => { a.yakit = Math.max(5, a.yakit - 18); olay(a, 'alarm', 'yakıt deposu kapağı tanımsız noktada açıldı, ani düşüş.'); },
+      dokum: a => { olay(a, 'alarm', 'damper döküm sahası dışında kalktı. Kaçak döküm şüphesi.'); },
+      kamera: a => { a.puan = Math.max(40, a.puan - 4); olay(a, 'uyari', 'telefon kullanımı algılandı; olay videosu kaydedildi.'); },
+      durdur: a => { a.hedefHiz = 0; olay(a, 'bilgi', 'uzaktan durdurma komutu gönderildi; araç güvenli şekilde durduruldu.'); setTimeout(() => { a.durum = 'park'; }, 2500); },
+    };
+    $$('[data-senaryo]', demo).forEach(b => b.addEventListener('click', () => SENARYO[b.dataset.senaryo](araclar[secili])));
+    function kare(t) {
+      if (!gorunur) return; requestAnimationFrame(kare);
+      const dt = Math.min((t - son) / 1000, .05); son = t;
+      araclar.forEach(a => {
+        if (a.durum === 'hareket') { a.hiz += (a.hedefHiz - a.hiz) * Math.min(1, dt * 1.5); a.s = (a.s + a.hiz * 0.9 * dt) % a.toplam; }
+        let s = a.s, j = 0; while (s > a.uz[j]) { s -= a.uz[j]; j = (j + 1) % a.rota.length; }
+        const p = a.rota[j], q = a.rota[(j + 1) % a.rota.length], k = s / a.uz[j];
+        a.g.setAttribute('transform', `translate(${(p.x + (q.x - p.x) * k).toFixed(1)} ${(p.y + (q.y - p.y) * k).toFixed(1)})`);
+        a.g.dataset.durum = a.durum;
+      });
+    }
+    // her 1,5 sn: hız geçmişi, yakıt, ara sıra durum değişimi
+    setInterval(() => {
+      if (!gorunur) return;
+      araclar.forEach(a => {
+        if (a.durum === 'hareket') { a.hedefHiz = Math.max(18, Math.min(58, a.hedefHiz + (Math.random() - .5) * 10)); a.yakit = Math.max(4, a.yakit - .05); }
+        else a.hiz = 0;
+        a.gecmis.push(a.hiz); a.gecmis.shift();
+        if (Math.random() < .015 && a.id !== secili) { a.durum = a.durum === 'hareket' ? 'rolanti' : 'hareket'; if (a.durum === 'hareket') a.hedefHiz = 30; }
+      });
+      ciz(); $('.demo-saat', demo).textContent = saat();
+    }, 1500);
+    new IntersectionObserver(([g]) => { const o = gorunur; gorunur = g.isIntersecting; if (gorunur && !o) { son = performance.now(); requestAnimationFrame(kare); } }, { threshold: .1 }).observe(demo);
+    olay(araclar[5], 'bilgi', 'kontak açıldı, sürücü kartı okutuldu.'); olay(araclar[2], 'uyari', 'durakta 6 dakika rölanti.');
+    toast.classList.remove('acik'); sec(0); $('.demo-saat', demo).textContent = saat();
+  }
+
   // Rakam bandı: görünür olunca sayarak artar; telefonda kaydırmalı slayt ve noktalar
   $$('[data-rakamlar]').forEach(bant => {
     const sayaclar = $$('[data-sayac]', bant);

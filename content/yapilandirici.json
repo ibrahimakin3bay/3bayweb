@@ -1,0 +1,26 @@
+{
+  "_aciklama": "Filo yapılandırıcının kuralları. Paket adları content/urunler.json ile aynı olmalı. Tasarruf oranı varsayımdır; Arvento %25'e varan yakıt tasarrufu beyan ediyor.",
+  "tasarruf_orani": 0.10,
+  "yakit_secenekleri": [5000, 10000, 15000, 20000],
+  "oncelikler": [
+    {"id": "yakit", "ad": "Yakıt tasarrufu", "moduller": ["Yakıt tüketimi takibi", "Rölanti takibi"]},
+    {"id": "guvenlik", "ad": "Sürüş güvenliği", "moduller": ["Yapay zekâ destekli kamera", "Sürücü davranışı analizi"]},
+    {"id": "uyum", "ad": "Mevzuata uyum", "moduller": ["Araç içi ve yol kamerası", "Uzaktan takograf"]},
+    {"id": "hirsizlik", "ad": "Hırsızlık ve güvenlik", "moduller": ["Yakıt deposu güvenliği", "Uzaktan araç durdurma", "Acil durum butonu"]},
+    {"id": "verim", "ad": "Bakım ve verimlilik", "moduller": ["Periyodik bakım takibi", "CANBUS veri aktarımı"]},
+    {"id": "dokum", "ad": "Kaçak döküm kontrolü", "moduller": ["Damper sensörü", "Hafriyat Yönetim Sistemi"]}
+  ],
+  "sektor_modulleri": {
+    "Belediye ve Kamu": ["Mobil atık takip"],
+    "Lojistik ve Taşımacılık": ["Dorse takibi", "Uzaktan takograf"],
+    "Okul ve Personel Taşımacılığı": ["Güzergâh ve durak kontrolü"],
+    "Yolcu Taşımacılığı": ["Araç içi ve yol kamerası"],
+    "İnşaat ve Hafriyat": ["Damper sensörü", "Çalışma saati takibi"],
+    "Hızlı Tüketim ve Perakende": ["Kapı durum takibi"],
+    "Soğuk Zincir": ["Soğuk zincir sıcaklık takibi", "Kapı durum takibi"],
+    "Araç Kiralama": ["Kilometre ve bakım takibi"],
+    "Sağlık": ["Sıcaklık takibi"],
+    "Enerji": ["Rota ve bölge tanımlama"],
+    "Finans": ["Kapı durum takibi", "Acil durum butonu"]
+  }
+}

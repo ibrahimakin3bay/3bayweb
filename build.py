@@ -144,6 +144,8 @@ def bloklar(site, kok):
 
     b["arac3d"] = arac3d_bolumu(kok)
     b["gun24"] = gun24_bolumu(kok)
+    b["panel_demo"] = panel_demo(kok)
+    b["yapilandirici"] = yapilandirici(kok, b["form_alanlari"], b["form_adresi"])
     b["uyum_araci"] = uyum_araci(kok, b["form_alanlari"], b["form_adresi"])
     # Sektörler (ana sayfa mozaiği): content/sektorler.json, görseller assets/sektor/<gorsel>.webp
     def boyut_sektor(g):
@@ -368,6 +370,85 @@ def gun24_bolumu(kok):
 </div>
 <ol class="sr-only">{olay_liste}</ol>
 <script type="application/json" class="g24-veri">{veri}</script>
+</section>'''
+
+
+def yapilandirici(kok, form_alanlari, form_adresi):
+    """Filo yapılandırıcı: sektör, araç sayısı, öncelik ve yakıt giderinden paket, modül ve tasarruf önerisi."""
+    y = oku_json("yapilandirici.json")
+    sektorler = [k["ad"] for k in oku_json("sektorler.json")]
+    paketler = [p["ad"] for p in oku_json("urunler.json")["paketler"]]
+    sek = "".join(f'<label class="yp-sec"><input type="radio" name="yp-sektor" value="{e(a)}"{" checked" if i == 0 else ""}><span>{e(a)}</span></label>' for i, a in enumerate(sektorler))
+    onc = "".join(f'<label class="yp-sec"><input type="checkbox" name="yp-oncelik" value="{e(o["id"])}"{" checked" if o["id"] in ("yakit", "guvenlik") else ""}><span>{e(o["ad"])}</span></label>' for o in y["oncelikler"])
+    yak = "".join(f'<label class="yp-sec"><input type="radio" name="yp-yakit" value="{v}"{" checked" if v == 10000 else ""}><span>{v:,} ₺</span></label>'.replace(",", ".") for v in y["yakit_secenekleri"])
+    veri = json.dumps({"ayar": {k: v for k, v in y.items() if not k.startswith("_")}, "paketler": paketler}, ensure_ascii=False).replace("</", "<\\/")
+    return f'''<section class="yapi" id="yapilandirici" aria-labelledby="yp-baslik" data-yapi>
+<div class="wrap">
+<div class="row-head" style="align-items:flex-end"><div><p class="logo-ust">Filo yapılandırıcı</p>
+<h2 id="yp-baslik">Filonuzu anlatın, <span class="gt">çözümünüz hazır olsun</span></h2>
+<p class="sub" style="margin:10px 0 0">Dört soruda filonuza uygun paketi, ek modülleri ve tahmini yakıt tasarrufunuzu görün.</p></div></div>
+<div class="yp-izgara">
+<form class="yp-sorular" onsubmit="return false">
+<fieldset><legend><span class="uy-no">1</span> Sektörünüz</legend><div class="yp-secenekler">{sek}</div></fieldset>
+<fieldset><legend><span class="uy-no">2</span> Araç sayısı</legend>
+<div class="yp-sayi"><button type="button" class="yp-azalt" aria-label="Araç sayısını azalt">−</button><input type="number" id="yp-arac" min="1" max="2000" value="25" inputmode="numeric" aria-label="Araç sayısı"><button type="button" class="yp-artir" aria-label="Araç sayısını artır">+</button>
+<input type="range" id="yp-arac-kaydir" min="1" max="300" value="25" aria-label="Araç sayısı kaydırıcı"></div></fieldset>
+<fieldset><legend><span class="uy-no">3</span> Önceliğiniz <small>(birden fazla)</small></legend><div class="yp-secenekler">{onc}</div></fieldset>
+<fieldset><legend><span class="uy-no">4</span> Araç başı aylık yakıt</legend><div class="yp-secenekler yp-dort">{yak}</div></fieldset>
+</form>
+<div class="yp-sonuc" aria-live="polite">
+<div class="yp-filo" aria-hidden="true"></div>
+<p class="yp-filo-yazi"></p>
+<div class="yp-paketler"></div>
+<p class="yp-ara">Ek modüller</p>
+<div class="yp-moduller"></div>
+<div class="yp-tasarruf"><span>Tahmini yıllık yakıt tasarrufu</span><strong class="yp-tl">0 ₺</strong><small></small></div>
+<div class="uy-cta"><button type="button" class="btn flow yp-teklif-ac">Bu yapılandırmayla teklif al</button><a class="btn btn-ghost" href="{kok}urunler.html#panel-demo">Panel demosunu dene</a></div>
+<div class="uy-form yp-form" hidden>
+<form class="form" data-form data-alanlar="{form_alanlari}" action="{form_adresi}" method="post">
+<input type="hidden" name="kaynak" value="Filo yapılandırıcı"><input type="hidden" name="konu" value="DEMO TALEBİ">
+<div class="two"><label>Ad Soyad<input type="text" name="ad" required autocomplete="name"></label><label>Telefon<input type="tel" name="telefon" required autocomplete="tel" placeholder="05XX XXX XX XX"></label></div>
+<label>Firma / kurum<input type="text" name="firma" autocomplete="organization"></label>
+<label class="consent"><input type="checkbox" name="kvkk" required><span><a href="{kok}kvkk.html">KVKK Aydınlatma Metni</a>'ni okudum, onaylıyorum.</span></label>
+<button class="btn flow" type="submit">Beni arayın</button>
+</form><p class="form-msg" role="status" hidden></p></div>
+</div>
+</div>
+</div>
+<script type="application/json" class="yp-veri">{veri}</script>
+</section>'''
+
+
+def panel_demo(kok):
+    """Denenebilir panel demosu (örnek veri; gerçek Arvento paneli değildir)."""
+    yollar = []
+    for x in range(40, 600, 80):
+        yollar.append(f'<path d="M{x} 0 V400"/>')
+    for y in range(40, 400, 80):
+        yollar.append(f'<path d="M0 {y} H600"/>')
+    return f'''<section class="demo" id="panel-demo" aria-labelledby="demo-baslik" data-demo>
+<div class="wrap">
+<div class="row-head" style="align-items:flex-end"><div><p class="logo-ust">Panel demosu · örnek veri</p>
+<h2 id="demo-baslik">Filo panelini <span class="gt">kendiniz deneyin</span></h2>
+<p class="sub" style="margin:10px 0 0">Bir aracı seçin, alarm senaryolarını tetikleyin; panelin size neyi, ne zaman bildirdiğini görün. Bu ekran tanıtım amaçlı bir canlandırmadır, gerçek Arvento paneli değildir.</p></div></div>
+<div class="demo-cerceve">
+<div class="demo-ust"><span class="demo-noktalar" aria-hidden="true"><i></i><i></i><i></i></span><strong>Filo Paneli</strong><span class="demo-etiket">DEMO · örnek veri</span><span class="demo-saat" aria-hidden="true"></span></div>
+<div class="demo-govde">
+<div class="demo-araclar" role="listbox" aria-label="Araçlar"></div>
+<div class="demo-harita"><svg viewBox="0 0 600 400" aria-hidden="true"><rect width="600" height="400" class="demo-zemin"/><g class="demo-bloklar"></g><g class="demo-yollar">{"".join(yollar)}</g><polygon class="demo-bolge" points="360,200 520,200 520,360 360,360"/><text x="368" y="222" class="demo-bolge-yazi">Döküm sahası</text><g class="demo-noktalar-g"></g></svg>
+<div class="demo-toast" role="status" aria-live="polite"></div></div>
+<div class="demo-yan">
+<div class="demo-kpi"><div><b data-kpi="hareket">0</b><span>Hareket</span></div><div><b data-kpi="rolanti">0</b><span>Rölanti</span></div><div><b data-kpi="park">0</b><span>Park</span></div></div>
+<div class="demo-detay" aria-live="polite"></div>
+<p class="demo-baslik-kucuk">Olay akışı</p>
+<ol class="demo-akis" aria-live="polite"></ol>
+</div>
+</div>
+<div class="demo-senaryolar"><span>Senaryo tetikle:</span>
+<button type="button" data-senaryo="hiz">Hız ihlali</button><button type="button" data-senaryo="yakit">Yakıt deposu alarmı</button><button type="button" data-senaryo="dokum">Kaçak döküm</button><button type="button" data-senaryo="kamera">Telefon kullanımı</button><button type="button" data-senaryo="durdur">Aracı uzaktan durdur</button>
+</div>
+</div>
+</div>
 </section>'''
 
 
