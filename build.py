@@ -142,6 +142,7 @@ def bloklar(site, kok):
     b["bolge_kartlari"] = "\n".join(bolge_karti(s) for s in subeler)
     b["bolge_linkleri"] = " · ".join(f'<a href="{kok}{s["sayfa"]}">{e(s["il"])} araç takip</a>' for s in subeler) + f' · <a href="{kok}arac-kamerasi-zorunlulugu.html">Kamera zorunluluğu</a> · <a href="{kok}takograf-zorunlulugu.html">Takograf zorunluluğu</a> · <a href="{kok}uyum-kontrol.html">Uyum testi</a>'
 
+    b["arac3d"] = arac3d_bolumu(kok)
     b["uyum_araci"] = uyum_araci(kok, b["form_alanlari"], b["form_adresi"])
     # Sektörler (ana sayfa mozaiği): content/sektorler.json, görseller assets/sektor/<gorsel>.webp
     def boyut_sektor(g):
@@ -285,6 +286,34 @@ def uyum_araci(kok, form_alanlari, form_adresi):
 </div>
 <button type="button" class="uy-mini" hidden><span class="uy-mini-metin"></span><span aria-hidden="true">Sonuç ↓</span></button>
 <script type="application/json" class="uy-veri">{veri}</script>
+</section>'''
+
+
+def arac3d_bolumu(kok):
+    """Ana sayfadaki 3B araç keşfi: content/arac3d.json noktaları; Three.js yalnızca bölüm görünürken yüklenir."""
+    v = oku_json("arac3d.json")
+    liste = "".join(
+        f'<li><button type="button" data-a3="{e(n["id"])}" aria-pressed="false"><span class="a3-no">{i + 1}</span>'
+        f'<span><b>{e(n["ad"])}</b><small>{e(n["kisa"])}</small></span></button></li>' for i, n in enumerate(v))
+    veri = json.dumps(v, ensure_ascii=False).replace("</", "<\\/")
+    ilk = v[0]
+    return f'''<section class="arac3d" id="arac3d" aria-labelledby="a3-baslik" data-arac3d data-modul="{kok}assets/arac3d.js">
+<div class="wrap">
+<div class="row-head" style="align-items:flex-end"><div><p class="logo-ust">3B keşif</p>
+<h2 id="a3-baslik">Bir belediye kamyonunu <span class="gt">katman katman</span> keşfedin</h2>
+<p class="sub" style="margin:10px 0 0">Aracı sürükleyerek döndürün, numaralara dokunun: hangi sensör ne yapıyor, Arvento hangi veriyi topluyor görün.</p></div></div>
+<div class="a3-izgara">
+<div class="a3-sahne">
+<canvas class="a3-tuval" aria-hidden="true"></canvas>
+<div class="a3-noktalar" aria-hidden="true"></div>
+<p class="a3-yukleniyor" aria-hidden="true"><span></span>3B model hazırlanıyor</p>
+<p class="a3-ipucu" aria-hidden="true">↔ Sürükleyerek döndürün</p>
+<div class="a3-panel" aria-live="polite"><p class="a3-panel-no">1 / {len(v)}</p><h3>{e(ilk["ad"])}</h3><p>{e(ilk["metin"])}</p><a href="{kok}{e(ilk["baglanti"])}">Ayrıntılı bilgi →</a></div>
+</div>
+<ol class="a3-liste">{liste}</ol>
+</div>
+</div>
+<script type="application/json" class="a3-veri">{veri}</script>
 </section>'''
 
 

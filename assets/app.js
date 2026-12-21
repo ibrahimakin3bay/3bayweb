@@ -240,6 +240,22 @@
     hesapla();
   }
 
+  // 3B araç keşfi: Three.js modülü yalnızca bölüm ekrana yaklaşınca yüklenir
+  const a3 = $('[data-arac3d]');
+  if (a3) {
+    const yukle = () => import(new URL(a3.dataset.modul, document.baseURI).href).then(m => m.baslat(a3, JSON.parse($('.a3-veri', a3).textContent))).catch(() => a3.classList.add('a3-yok'));
+    if ('IntersectionObserver' in window) {
+      const g = new IntersectionObserver(([k]) => { if (k.isIntersecting) { g.disconnect(); yukle(); } }, { rootMargin: '600px 0px' });
+      g.observe(a3);
+    } else yukle();
+    $$('[data-a3]', a3).forEach(b => b.addEventListener('click', () => {
+      if (a3.classList.contains('a3-hazir')) return;
+      const v = JSON.parse($('.a3-veri', a3).textContent).find(x => x.id === b.dataset.a3);
+      $('.a3-panel', a3).innerHTML = `<h3>${v.ad}</h3><p>${v.metin}</p><a href="${v.baglanti}">Ayrıntılı bilgi →</a>`;
+      $$('[data-a3]', a3).forEach(x => x.setAttribute('aria-pressed', x === b));
+    }));
+  }
+
   // Rakam bandı: görünür olunca sayarak artar; telefonda kaydırmalı slayt ve noktalar
   $$('[data-rakamlar]').forEach(bant => {
     const sayaclar = $$('[data-sayac]', bant);
