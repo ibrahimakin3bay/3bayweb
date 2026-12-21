@@ -272,7 +272,7 @@ def uyum_araci(kok, form_alanlari, form_adresi):
 <div class="uy-kartlar"></div>
 <div class="uy-cta">
 <button type="button" class="btn flow uy-teklif-ac">Uyum teklifi al</button>
-<a class="btn btn-ghost" href="{kok}takograf-zorunlulugu.html">Mevzuatı oku</a>
+<a class="btn btn-ghost uy-gun" href="{kok}index.html#gun24">Bu aracın 24 saati ↓</a>
 </div>
 <div class="uy-form" hidden>
 <form class="form" data-form data-alanlar="{form_alanlari}" action="{form_adresi}" method="post">
@@ -321,7 +321,7 @@ def arac3d_bolumu(kok):
 
 
 def gun24_bolumu(kok):
-    """'Bir aracın 24 saati' kaydırma hikâyesi (örnek senaryo): content/gun24.json."""
+    """'24 saat' kaydırma hikâyesi (örnek senaryolar): content/gun24.json; araç tipi uyum testinden ya da düğmelerden seçilir."""
     import random
     g = oku_json("gun24.json")
     rnd = random.Random(24)
@@ -335,10 +335,24 @@ def gun24_bolumu(kok):
                     pencereler.append(f'<rect x="{px}" y="{py}" width="7" height="9" class="p{rnd.randint(1, 3)}"/>')
         x += w + rnd.randint(4, 16)
     yildiz = "".join(f'<circle cx="{rnd.randint(0, 1200)}" cy="{rnd.randint(10, 260)}" r="{rnd.choice([0.8, 1, 1.4])}"/>' for _ in range(90))
+    far = lambda fx, fy: f'<path class="g24-far-isik" d="M{fx} {fy} L{fx + 90} {fy - 20} L{fx + 90} {fy + 20} Z"/><circle cx="{fx}" cy="{fy}" r="2.2" class="g24-far"/>'
+    teker = lambda *xs: "".join(f'<circle cx="{t}" cy="4" r="6" class="g24-teker"/>' for t in xs)
+    ARACLAR = {
+        "kamyon": far(31, -6) + '<rect x="-34" y="-26" width="44" height="24" rx="3" class="g24-kasa"/><rect x="-34" y="-28" width="44" height="4" rx="2" class="g24-serit"/><rect x="10" y="-22" width="20" height="20" rx="4" class="g24-kabin"/><rect x="20" y="-19" width="9" height="8" rx="1.5" class="g24-cam"/><rect x="-34" y="-3" width="64" height="5" rx="2" class="g24-sasi"/>' + teker(-22, -8, 20),
+        "tir": far(33, -6) + '<rect x="-62" y="-30" width="68" height="28" rx="2" class="g24-kasa"/><rect x="-62" y="-30" width="68" height="4" class="g24-serit"/><rect x="8" y="-24" width="24" height="22" rx="4" class="g24-kabin"/><rect x="21" y="-20" width="10" height="9" rx="1.5" class="g24-cam"/><rect x="-62" y="-3" width="94" height="5" rx="2" class="g24-sasi"/>' + teker(-52, -40, -28, 14, 26),
+        "otobus": far(41, -4) + '<rect x="-44" y="-30" width="86" height="30" rx="6" class="g24-kabin"/><rect x="-44" y="-6" width="86" height="4" class="g24-serit"/>' + "".join(f'<rect x="{-38 + i * 13}" y="-25" width="10" height="11" rx="1.5" class="g24-cam"/>' for i in range(6)) + '<rect x="36" y="-26" width="5" height="16" rx="1.5" class="g24-cam"/>' + teker(-28, 26),
+        "minibus": far(31, -4) + '<path d="M-32 0 V-22 Q-32 -26 -28 -26 H18 L31 -14 V0 Z" class="g24-kabin"/><rect x="-32" y="-6" width="63" height="4" class="g24-serit"/>' + "".join(f'<rect x="{-27 + i * 12}" y="-22" width="9" height="9" rx="1.5" class="g24-cam"/>' for i in range(4)) + '<path d="M21 -22 L28 -14 H21 Z" class="g24-cam"/>' + teker(-20, 19),
+        "kamyonet": far(27, -4) + '<path d="M-30 0 V-24 H12 L27 -12 V0 Z" class="g24-kasa"/><rect x="-30" y="-6" width="57" height="4" class="g24-serit"/><path d="M13 -21 L24 -12 H13 Z" class="g24-cam"/>' + teker(-18, 16),
+        "taksi": far(27, -3) + '<path d="M-28 0 V-9 L-16 -11 L-8 -20 H10 L18 -11 L27 -9 V0 Z" class="g24-kabin"/><rect x="-5" y="-25" width="10" height="5" rx="1.5" fill="#FFB020"/><path d="M-6 -18 H1 V-12 H-13 Z M3 -18 H9 L15 -12 H3 Z" class="g24-cam"/><rect x="-28" y="-6" width="55" height="3" class="g24-serit"/>' + teker(-16, 16),
+        "otomobil": far(27, -3) + '<path d="M-28 0 V-9 L-16 -11 L-8 -20 H10 L18 -11 L27 -9 V0 Z" class="g24-kabin"/><path d="M-6 -18 H1 V-12 H-13 Z M3 -18 H9 L15 -12 H3 Z" class="g24-cam"/><rect x="-28" y="-6" width="55" height="3" class="g24-serit"/>' + teker(-16, 16),
+    }
+    arac_g = "".join(f'<g class="g24-tip" data-tip="{k}"{"" if k == "kamyon" else " hidden"}>{v}</g>' for k, v in ARACLAR.items())
+    v = g["senaryolar"][g["varsayilan"]]
+    dugmeler = "".join(f'<button type="button" data-g24="{k}" aria-pressed="{"true" if k == g["varsayilan"] else "false"}">{e(sc["dugme"])}</button>' for k, sc in g["senaryolar"].items())
     olay_liste = "".join(
-        f'<li>{int(o["saat"]) % 24:02d}:{int(round((o["saat"] % 1) * 60)) % 60:02d} · {e(o["baslik"])}: {e(o["metin"])}</li>' for o in g["olaylar"])
-    veri = json.dumps(g["olaylar"], ensure_ascii=False).replace("</", "<\\/")
-    return f'''<section class="gun24" aria-labelledby="g24-baslik" data-gun24>
+        f'<li>{int(o["saat"]) % 24:02d}:{int(round((o["saat"] % 1) * 60)) % 60:02d} · {e(o["baslik"])}: {e(o["metin"])}</li>' for o in v["olaylar"])
+    veri = json.dumps({k: g[k] for k in ("varsayilan", "eslesme", "senaryolar")}, ensure_ascii=False).replace("</", "<\\/")
+    return f'''<section class="gun24" id="gun24" aria-labelledby="g24-baslik" data-gun24>
 <div class="g24-yapis">
 <div class="g24-gok" aria-hidden="true"></div>
 <svg class="g24-sahne" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -352,26 +366,20 @@ def gun24_bolumu(kok):
 <path class="g24-yol" id="g24-yol" d="M-40 548 C120 500 230 570 380 528 S620 470 760 520 S980 572 1100 520 S1220 498 1260 506"/>
 <path class="g24-yol-cizgi" d="M-40 548 C120 500 230 570 380 528 S620 470 760 520 S980 572 1100 520 S1220 498 1260 506"/>
 <g class="g24-imler"></g>
-<g class="g24-arac"><g class="g24-arac-ic">
-<path class="g24-far-isik" d="M30 -6 L120 -26 L120 14 Z"/>
-<rect x="-34" y="-26" width="44" height="24" rx="3" class="g24-kasa"/><rect x="-34" y="-28" width="44" height="4" rx="2" class="g24-serit"/>
-<rect x="10" y="-22" width="20" height="20" rx="4" class="g24-kabin"/><rect x="20" y="-19" width="9" height="8" rx="1.5" class="g24-cam"/>
-<rect x="-34" y="-3" width="64" height="5" rx="2" class="g24-sasi"/>
-<circle cx="-22" cy="4" r="6" class="g24-teker"/><circle cx="-8" cy="4" r="6" class="g24-teker"/><circle cx="20" cy="4" r="6" class="g24-teker"/>
-<circle cx="31" cy="-6" r="2.2" class="g24-far"/></g></g>
+<g class="g24-arac"><g class="g24-arac-ic">{arac_g}</g></g>
 </svg>
 <div class="wrap g24-ust">
 <p class="logo-ust">Örnek senaryo · kaydırarak izleyin</p>
-<h2 id="g24-baslik">Bir belediye aracının <span class="g24-vurgu">24 saati</span></h2>
+<h2 id="g24-baslik">Bir <span class="g24-ad">{e(v["ad"])}</span> <span class="g24-vurgu">24 saati</span></h2>
+<div class="g24-secici" role="group" aria-label="Araç tipini seçin">{dugmeler}</div>
 <div class="g24-saat"><output class="g24-saat-deger">06:00</output><span class="g24-dilim">Sabah</span></div>
 </div>
 <div class="g24-bildirimler" aria-hidden="true"></div>
 <div class="g24-zaman" aria-hidden="true"><div class="g24-cubuk"><span class="g24-dolu"></span></div><div class="g24-etiketler"><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span><span>00</span><span>03</span></div></div>
 </div>
-<ol class="sr-only">{olay_liste}</ol>
+<ol class="sr-only g24-sr">{olay_liste}</ol>
 <script type="application/json" class="g24-veri">{veri}</script>
 </section>'''
-
 
 def yapilandirici(kok, form_alanlari, form_adresi):
     """Filo yapılandırıcı: sektör, araç sayısı, öncelik ve yakıt giderinden paket, modül ve tasarruf önerisi."""

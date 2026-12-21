@@ -770,3 +770,13 @@ input[type=checkbox]{width:22px;height:22px;accent-color:#3D6BFF;flex:none}
 @media (max-width:760px){.demo{padding:64px 0}.demo-govde{grid-template-columns:1fr}.demo-yan{border-left:0;border-top:1px solid #2a2160}.demo-harita svg{min-height:260px}}
 .yapi h2,.demo h2{font-size:clamp(28px,3.6vw,44px);line-height:1.1}
 [data-uyum][data-durum="simdi"] .uy-durum-etiket,[data-uyum][data-durum="acil"] .uy-durum-etiket,.uy-kart[data-durum="simdi"] .uy-rozet,.uy-kart[data-durum="acil"] .uy-rozet{color:#1a0f3d}
+.g24-tip[hidden]{display:none}
+.g24-secici{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;max-width:640px}
+.g24-secici button{min-height:36px;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(11,6,36,.35);backdrop-filter:blur(6px);color:#fff;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;transition:.2s}
+.g24-secici button:hover{background:rgba(11,6,36,.55)}
+.g24-secici button[aria-pressed="true"]{background:#fff;color:#150A3D;border-color:#fff}
+.g24-gecis .g24-tip:not([hidden]){animation:g24-pop .5s cubic-bezier(.2,.8,.2,1.4);transform-box:fill-box;transform-origin:center}
+@keyframes g24-pop{from{opacity:0;transform:scale(.6) translateY(-14px)}to{opacity:1}}
+.g24-ad{white-space:nowrap}
+@media (max-width:900px){.g24-secici{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-24px;padding-right:24px}.g24-secici::-webkit-scrollbar{display:none}.g24-secici button{flex:none}.g24-bildirimler{top:340px}}
+@media (prefers-reduced-motion:reduce){.g24-gecis .g24-tip{animation:none}}

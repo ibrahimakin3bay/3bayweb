@@ -216,6 +216,8 @@
       const kay = $('.uy-form input[name=kaynak]', uyum);
       if (kay) kay.value = `Uyum testi: ${tip.ad}, ${y} model${takografIlgili ? ', ' + (deger('uy-alan') === 'dis' ? 'şehirlerarası' : 'şehir içi') : ''}`;
     }
+    // seçilen araç tipi, aşağıdaki "24 saat" hikâyesini de o araca çevirir (zaten seçili olana tıklansa da)
+    form.addEventListener('click', e => { if (e.target.name === 'uy-tip') document.dispatchEvent(new CustomEvent('arac-tipi', { detail: e.target.value })); });
     form.addEventListener('change', e => {
       if (e.target.name === 'uy-tip') {
         const tip = U.arac_tipleri.find(t => t.id === e.target.value);
@@ -224,6 +226,11 @@
       hesapla();
     });
     yil.addEventListener('input', hesapla);
+    $('.uy-gun', uyum).addEventListener('click', e => {
+      try { sessionStorage.setItem('g24-arac', deger('uy-tip')); } catch (_) {}
+      const hedef = document.getElementById('gun24');
+      if (hedef) { e.preventDefault(); hedef.scrollIntoView({ behavior: sakin ? 'auto' : 'smooth' }); }
+    });
     $('.uy-teklif-ac', uyum).addEventListener('click', e => {
       const f = $('.uy-form', uyum); f.hidden = !f.hidden; e.currentTarget.setAttribute('aria-expanded', !f.hidden);
       if (!f.hidden) $('input[name=ad]', f).focus();
@@ -256,27 +263,31 @@
     }));
   }
 
-  // "Bir aracın 24 saati": kaydırma ilerlemesi saati, gökyüzünü, aracın yerini ve bildirimleri sürer
+  // "24 saat" hikâyesi: kaydırma ilerlemesi saati, gökyüzünü, aracın yerini ve bildirimleri sürer; araç tipi seçilebilir
   const g24 = $('[data-gun24]');
   if (g24) {
-    const olaylar = JSON.parse($('.g24-veri', g24).textContent);
+    const VERI = JSON.parse($('.g24-veri', g24).textContent);
+    let anahtar = VERI.varsayilan, olaylar = VERI.senaryolar[anahtar].olaylar, imler = [];
     const yol = $('#g24-yol', g24), L = yol.getTotalLength();
     const arac = $('.g24-arac', g24), gunes = $('.g24-gunes', g24), ay = $('.g24-ay', g24), gok = $('.g24-gok', g24);
     const saatEl = $('.g24-saat-deger', g24), dilimEl = $('.g24-dilim', g24), dolu = $('.g24-dolu', g24), kutu = $('.g24-bildirimler', g24);
     const NS = 'http://www.w3.org/2000/svg';
-    const imler = olaylar.map(o => {
-      const nk = yol.getPointAtLength(L * o.konum), g = document.createElementNS(NS, 'g');
-      g.setAttribute('class', 'g24-im'); g.dataset.tur = o.tur; g.setAttribute('transform', `translate(${nk.x} ${nk.y})`);
-      g.innerHTML = '<circle r="16" class="g24-im-hale"/><circle r="6.5" class="g24-im-nokta"/>';
-      $('.g24-imler', g24).appendChild(g); return g;
-    });
+    const imleriKur = () => {
+      const g = $('.g24-imler', g24); g.innerHTML = '';
+      imler = olaylar.map(o => {
+        const nk = yol.getPointAtLength(L * o.konum), im = document.createElementNS(NS, 'g');
+        im.setAttribute('class', 'g24-im'); im.dataset.tur = o.tur; im.setAttribute('transform', `translate(${nk.x} ${nk.y})`);
+        im.innerHTML = '<circle r="16" class="g24-im-hale"/><circle r="6.5" class="g24-im-nokta"/>';
+        g.appendChild(im); return im;
+      });
+    };
     const GOK = [[6, '#1d1052', '#9a6cff'], [8, '#2f5bff', '#9ee8f5'], [12, '#2a6bff', '#c4f0ff'], [16, '#3d6bff', '#b9e0ff'], [18.6, '#3a1f9e', '#ff9fb6'], [20.2, '#170c45', '#4a2bb0'], [23, '#0b0624', '#1d1052'], [27, '#0b0624', '#1d1052']];
     const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
     const karis = (a, b, k) => { const x = hex(a), y = hex(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * k)).join(',')})`; };
     const gokRenk = h => { for (let i = 0; i < GOK.length - 1; i++) { const [h1, t1, b1] = GOK[i], [h2, t2, b2] = GOK[i + 1]; if (h <= h2) { const k = Math.max(0, (h - h1) / (h2 - h1)); return [karis(t1, t2, k), karis(b1, b2, k)]; } } return [GOK.at(-1)[1], GOK.at(-1)[2]]; };
     const geceOf = h => h < 6.6 ? 0.65 : h < 7.6 ? 0.65 * (7.6 - h) : h < 18 ? 0 : h < 20.6 ? (h - 18) / 2.6 : 1;
     const dilim = h => { const x = h % 24; return x < 5 ? 'Gece' : x < 11 ? 'Sabah' : x < 14 ? 'Öğle' : x < 18 ? 'Öğleden sonra' : x < 21 ? 'Akşam' : 'Gece'; };
-    const konumOf = h => { const n = [{ saat: 6, konum: 0 }, ...olaylar, { saat: 27, konum: 1 }]; for (let i = 0; i < n.length - 1; i++) if (h <= n[i + 1].saat) return n[i].konum + (n[i + 1].konum - n[i].konum) * Math.max(0, (h - n[i].saat) / (n[i + 1].saat - n[i].saat)); return 1; };
+    const konumOf = h => { const n = [{ saat: 6, konum: 0 }, ...olaylar, { saat: 27, konum: 1 }]; for (let i = 0; i < n.length - 1; i++) if (h <= n[i + 1].saat) { const ara = n[i + 1].saat - n[i].saat; return n[i].konum + (n[i + 1].konum - n[i].konum) * (ara > 0 ? Math.max(0, (h - n[i].saat) / ara) : 1); } return 1; };
     const ikon = { bilgi: '<path d="M12 8h.01M11 12h1v4h1"/><circle cx="12" cy="12" r="9"/>', uyari: '<path d="M12 4 3 20h18z"/><path d="M12 10v4M12 17h.01"/>', alarm: '<path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>' };
     const saatYaz = h => { const t = Math.round(h * 60) % 1440; return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; };
     let gosterilen = -1, bekliyor = false;
@@ -292,7 +303,7 @@
       const k = konumOf(h), nk = yol.getPointAtLength(L * k), on = yol.getPointAtLength(Math.min(L, L * k + 2)), arka = yol.getPointAtLength(Math.max(0, L * k - 2));
       const svg = arac.ownerSVGElement, en = svg.clientWidth, boy = svg.clientHeight;
       if (en && boy) { const vw = Math.min(1200, 600 * en / boy); svg.setAttribute('viewBox', `${Math.max(0, Math.min(1200 - vw, nk.x - vw * 0.5)).toFixed(1)} 0 ${vw.toFixed(1)} 600`); }
-      arac.setAttribute('transform', `translate(${nk.x} ${nk.y - 6}) rotate(${Math.atan2(on.y - arka.y, on.x - arka.x) * 180 / Math.PI})`);
+      arac.setAttribute('transform', `translate(${nk.x} ${nk.y - 6}) rotate(${Math.atan2(on.y - arka.y, on.x - arka.x) * 180 / Math.PI}) scale(1.25)`);
       dolu.style.transform = `scaleX(${p})`;
       let son = -1; olaylar.forEach((o, i) => { const gecti = h >= o.saat; imler[i].classList.toggle('aktif', gecti); if (gecti) son = i; });
       if (son !== gosterilen) {
@@ -301,8 +312,23 @@
           `<div class="g24-not${i === 0 ? ' yeni' : ''}" data-tur="${o.tur}"><svg viewBox="0 0 24 24" aria-hidden="true">${ikon[o.tur]}</svg><div><p class="g24-not-ust">ARVENTO · ${saatYaz(o.saat)}</p><strong>${o.baslik}</strong><p>${o.metin}</p><span>${o.cozum}</span></div></div>`).join('');
       }
     };
+    // senaryo değiştir: araç çizimi, başlık, olay noktaları, ekran okuyucu listesi
+    const senaryo = (yeni, kaynak) => {
+      if (!VERI.senaryolar[yeni] || (yeni === anahtar && kaynak !== 'ilk')) return;
+      anahtar = yeni; const sc = VERI.senaryolar[yeni]; olaylar = sc.olaylar;
+      $$('.g24-tip', g24).forEach(t => t.toggleAttribute('hidden', t.dataset.tip !== sc.arac));
+      $('.g24-ad', g24).textContent = sc.ad;
+      $$('[data-g24]', g24).forEach(b => b.setAttribute('aria-pressed', b.dataset.g24 === yeni));
+      $('.g24-sr', g24).innerHTML = olaylar.map(o => `<li>${saatYaz(o.saat)} · ${o.baslik}: ${o.metin}</li>`).join('');
+      g24.classList.remove('g24-gecis'); void g24.offsetWidth; g24.classList.add('g24-gecis');
+      imleriKur(); gosterilen = -1; ciz();
+    };
+    $$('[data-g24]', g24).forEach(b => b.addEventListener('click', () => senaryo(b.dataset.g24)));
+    document.addEventListener('arac-tipi', e => senaryo(VERI.eslesme[e.detail]));
     addEventListener('scroll', () => { if (!bekliyor) { bekliyor = true; requestAnimationFrame(ciz); } }, { passive: true });
-    addEventListener('resize', ciz); ciz();
+    addEventListener('resize', ciz);
+    let ilk = anahtar; try { const t = sessionStorage.getItem('g24-arac'); if (t && VERI.eslesme[t]) ilk = VERI.eslesme[t]; } catch (_) {}
+    anahtar = ilk; senaryo(ilk, 'ilk');
   }
 
   // Filo yapılandırıcı: seçimlere göre paket, modül, tasarruf ve filo görseli

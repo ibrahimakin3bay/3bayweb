@@ -1,14 +1,80 @@
 {
-  "_aciklama": "Ana sayfadaki 'Bir aracın 24 saati' kaydırma hikâyesi. ÖRNEK SENARYODUR; rakamlar temsilîdir, sitede de örnek senaryo diye belirtilir. saat: 6.0–27.0 (24+ gece yarısından sonrası), konum: rotadaki yer (0–1).",
-  "olaylar": [
-    {"saat": 6.2, "konum": 0.02, "tur": "bilgi", "baslik": "Kontak açıldı", "metin": "Sürücü kartı okutuldu; araç yetkili sürücüyle göreve çıkıyor.", "cozum": "Sürücü tanıma"},
-    {"saat": 7.6, "konum": 0.12, "tur": "bilgi", "baslik": "Toplama rotası başladı", "metin": "Planlı güzergâh ve konteyner durakları canlı izleniyor.", "cozum": "Mobil atık takip"},
-    {"saat": 9.25, "konum": 0.26, "tur": "uyari", "baslik": "Okul bölgesinde hız ihlali", "metin": "30 km/s sınırlı bölgede 52 km/s. Sürücü araç içinde sesli olarak uyarıldı.", "cozum": "Hız limiti ve araç içi uyarı"},
-    {"saat": 11.5, "konum": 0.4, "tur": "uyari", "baslik": "Sürüş sırasında telefon", "metin": "Yapay zekâ kamera telefon kullanımını algıladı; olay videosu panele düştü.", "cozum": "Yapay zekâ destekli kamera"},
-    {"saat": 13.1, "konum": 0.5, "tur": "bilgi", "baslik": "22 dakika rölanti", "metin": "Motor çalışır halde bekleme raporlandı; gereksiz yakıt tüketimi görünür oldu.", "cozum": "Rölanti takibi"},
-    {"saat": 15.7, "konum": 0.66, "tur": "alarm", "baslik": "İzinsiz bölgede damper kalktı", "metin": "Döküm sahası dışında kasa kalkışı. Konum ve saatle kaçak döküm alarmı üretildi.", "cozum": "Damper sensörü"},
-    {"saat": 18.4, "konum": 0.8, "tur": "alarm", "baslik": "Yakıt deposu açıldı", "metin": "Tanımsız noktada kapak açıldı, depoda ani düşüş. Yakıt hırsızlığı şüphesi bildirildi.", "cozum": "Yakıt deposu güvenliği"},
-    {"saat": 21.0, "konum": 0.95, "tur": "bilgi", "baslik": "Gün sonu raporu", "metin": "Kontak kapandı. Kat edilen yol, ihlaller ve sürüş puanı yöneticinin e-postasında.", "cozum": "Raporlama"},
-    {"saat": 26.5, "konum": 0.97, "tur": "alarm", "baslik": "Mesai dışı hareket", "metin": "Gece 02:30'da kontak kapalıyken araç konum değiştirdi. Anlık alarm gönderildi.", "cozum": "Gerçek zamanlı takip"}
-  ]
+  "_aciklama": "Ana sayfadaki '24 saat' kaydırma hikâyesi. ÖRNEK SENARYOLARDIR; rakamlar temsilîdir, sitede örnek senaryo diye belirtilir. saat: 6.0–27.0 (24 üstü gece yarısından sonrası), konum: rotadaki yer (0–1, artan). 'eslesme': uyum testindeki araç tipi → senaryo. Olaylarda yalnızca sitede anlatılan Arvento çözümleri kullanılır.",
+  "varsayilan": "belediye",
+  "eslesme": {"taksi": "taksi", "minibus": "otobus", "otobus": "otobus", "belediye_tt": "otobus", "servis": "servis", "kamyon": "tir", "belediye_is": "belediye", "hafif": "dagitim", "ozel": "sirket"},
+  "senaryolar": {
+    "belediye": {"dugme": "Belediye aracı", "ad": "belediye aracının", "arac": "kamyon", "olaylar": [
+      {"saat": 6.2, "konum": 0.02, "tur": "bilgi", "baslik": "Kontak açıldı", "metin": "Sürücü kartı okutuldu; araç yetkili sürücüyle göreve çıkıyor.", "cozum": "Sürücü tanıma"},
+      {"saat": 7.6, "konum": 0.12, "tur": "bilgi", "baslik": "Toplama rotası başladı", "metin": "Planlı güzergâh ve konteyner durakları canlı izleniyor.", "cozum": "Mobil atık takip"},
+      {"saat": 9.25, "konum": 0.26, "tur": "uyari", "baslik": "Okul bölgesinde hız ihlali", "metin": "30 km/s sınırlı bölgede 52 km/s. Sürücü araç içinde sesli olarak uyarıldı.", "cozum": "Hız limiti ve araç içi uyarı"},
+      {"saat": 11.5, "konum": 0.4, "tur": "uyari", "baslik": "Sürüş sırasında telefon", "metin": "Yapay zekâ kamera telefon kullanımını algıladı; olay videosu panele düştü.", "cozum": "Yapay zekâ destekli kamera"},
+      {"saat": 13.1, "konum": 0.5, "tur": "bilgi", "baslik": "22 dakika rölanti", "metin": "Motor çalışır halde bekleme raporlandı; gereksiz yakıt tüketimi görünür oldu.", "cozum": "Rölanti takibi"},
+      {"saat": 15.7, "konum": 0.66, "tur": "alarm", "baslik": "İzinsiz bölgede damper kalktı", "metin": "Döküm sahası dışında kasa kalkışı. Konum ve saatle kaçak döküm alarmı üretildi.", "cozum": "Damper sensörü"},
+      {"saat": 18.4, "konum": 0.8, "tur": "alarm", "baslik": "Yakıt deposu açıldı", "metin": "Tanımsız noktada kapak açıldı, depoda ani düşüş. Yakıt hırsızlığı şüphesi bildirildi.", "cozum": "Yakıt deposu güvenliği"},
+      {"saat": 21.0, "konum": 0.95, "tur": "bilgi", "baslik": "Gün sonu raporu", "metin": "Kontak kapandı. Kat edilen yol, ihlaller ve sürüş puanı yöneticinin e-postasında.", "cozum": "Raporlama"},
+      {"saat": 26.5, "konum": 0.97, "tur": "alarm", "baslik": "Mesai dışı hareket", "metin": "Gece 02:30'da kontak kapalıyken araç konum değiştirdi. Anlık alarm gönderildi.", "cozum": "Gerçek zamanlı takip"}
+    ]},
+    "taksi": {"dugme": "Taksi", "ad": "taksinin", "arac": "taksi", "olaylar": [
+      {"saat": 6.5, "konum": 0.03, "tur": "bilgi", "baslik": "Vardiya başladı", "metin": "Sürücü kartı okutuldu; iç ve dış kamera, kayıt cihazı ve acil durum butonu çalışıyor.", "cozum": "Sürücü tanıma ve kamera"},
+      {"saat": 8.3, "konum": 0.15, "tur": "uyari", "baslik": "Havalimanı yolunda hız ihlali", "metin": "90 km/s sınırlı yolda 118 km/s. Sürücü sesli olarak uyarıldı, ihlal kaydedildi.", "cozum": "Hız limiti"},
+      {"saat": 11.0, "konum": 0.3, "tur": "bilgi", "baslik": "Yolcu yolculuğu kayıtta", "metin": "Araç içi ve yol kamerası yolculuğu kaydediyor; görüntüler gerektiğinde geriye dönük izlenebilir.", "cozum": "Video telematik"},
+      {"saat": 13.4, "konum": 0.44, "tur": "uyari", "baslik": "Araç içinde sigara", "metin": "Yapay zekâ kamera sigara kullanımını algıladı; olay görüntüsü yöneticiye iletildi.", "cozum": "Yapay zekâ destekli kamera"},
+      {"saat": 16.2, "konum": 0.58, "tur": "uyari", "baslik": "Tanımlı bölge dışına çıkış", "metin": "Araç çalışma bölgesinin dışına çıktı; giriş-çıkış saatleriyle bildirim gönderildi.", "cozum": "Rota ve bölge tanımlama"},
+      {"saat": 19.5, "konum": 0.72, "tur": "bilgi", "baslik": "Vardiya değişimi", "metin": "İkinci sürücü kartını okuttu; sürüş puanı ve kilometre artık onun adına yazılıyor.", "cozum": "Sürücü tanıma"},
+      {"saat": 22.8, "konum": 0.85, "tur": "uyari", "baslik": "Yorgunluk algılandı", "metin": "Gece sürüşünde göz kapanması algılandı; sürücü uyarıldı, mola önerildi.", "cozum": "Sürücü davranışı analizi"},
+      {"saat": 25.6, "konum": 0.95, "tur": "alarm", "baslik": "Acil durum butonu", "metin": "Sürücü acil durum butonuna bastı; konum ve kamera görüntüsüyle alarm anında iletildi.", "cozum": "Acil yardım çözümü"}
+    ]},
+    "otobus": {"dugme": "Otobüs / minibüs", "ad": "otobüsün", "arac": "otobus", "olaylar": [
+      {"saat": 6.0, "konum": 0.02, "tur": "bilgi", "baslik": "İlk sefer başladı", "metin": "Araç hat güzergâhına çıktı; sefer ve durak saatleri canlı izleniyor.", "cozum": "Halk otobüsleri ve toplu taşıma"},
+      {"saat": 7.9, "konum": 0.13, "tur": "uyari", "baslik": "Durak atlandı", "metin": "Planlı duraklardan biri atlandı; hat ve durak uyumu raporuna işlendi.", "cozum": "Güzergâh ve durak kontrolü"},
+      {"saat": 9.7, "konum": 0.25, "tur": "uyari", "baslik": "Ani fren", "metin": "Yolcu taşırken sert fren yapıldı; sürüş puanına yansıtıldı, olay görüntüsü kaydedildi.", "cozum": "Sürücü davranışı analizi"},
+      {"saat": 12.3, "konum": 0.38, "tur": "uyari", "baslik": "Sürüş sırasında telefon", "metin": "Yapay zekâ kamera telefon kullanımını algıladı; sürücü uyarıldı.", "cozum": "Yapay zekâ destekli kamera"},
+      {"saat": 14.8, "konum": 0.5, "tur": "bilgi", "baslik": "Son durakta 9 dakika rölanti", "metin": "Motor çalışır halde bekleme raporlandı.", "cozum": "Rölanti takibi"},
+      {"saat": 17.5, "konum": 0.64, "tur": "uyari", "baslik": "Güzergâh sapması", "metin": "Araç tanımlı hattın dışına çıktı; sapma süresi ve konumuyla bildirildi.", "cozum": "Rota ve bölge tanımlama"},
+      {"saat": 20.2, "konum": 0.78, "tur": "alarm", "baslik": "Acil durum butonu", "metin": "Araçtaki acil durum butonuna basıldı; konum ve iç kamera görüntüsüyle alarm gönderildi.", "cozum": "Acil yardım çözümü"},
+      {"saat": 23.4, "konum": 0.92, "tur": "bilgi", "baslik": "Son sefer tamamlandı", "metin": "Günün sefer, durak ve ihlal özeti raporlandı; kamera kayıtları arşivde.", "cozum": "Raporlama"},
+      {"saat": 25.8, "konum": 0.97, "tur": "alarm", "baslik": "Garaj dışı hareket", "metin": "Gece kontak kapalıyken araç garajdan çıktı; anlık alarm gönderildi.", "cozum": "Gerçek zamanlı takip"}
+    ]},
+    "servis": {"dugme": "Okul servisi", "ad": "okul servisinin", "arac": "minibus", "olaylar": [
+      {"saat": 6.6, "konum": 0.02, "tur": "bilgi", "baslik": "Kontak açıldı", "metin": "Sürücü kartını okuttu; sabah güzergâhı başlıyor.", "cozum": "Sürücü tanıma"},
+      {"saat": 7.2, "konum": 0.1, "tur": "bilgi", "baslik": "Güzergâh canlı izleniyor", "metin": "Araç planlı duraklardan geçiyor; konum canlı olarak paylaşılabiliyor.", "cozum": "Servis araçları takip ve kontrol"},
+      {"saat": 7.9, "konum": 0.2, "tur": "uyari", "baslik": "Okul bölgesinde hız ihlali", "metin": "30 km/s sınırlı bölgede 47 km/s. Sürücü araç içinde sesli olarak uyarıldı.", "cozum": "Hız limiti ve araç içi uyarı"},
+      {"saat": 8.4, "konum": 0.28, "tur": "uyari", "baslik": "Emniyet kemeri takılı değil", "metin": "Yapay zekâ kamera sürücünün kemer takmadığını algıladı; yöneticiye bildirildi.", "cozum": "Yapay zekâ destekli kamera"},
+      {"saat": 12.5, "konum": 0.42, "tur": "bilgi", "baslik": "Bakım zamanı yaklaşıyor", "metin": "Kilometreye göre periyodik bakım hatırlatması; muayene tarihi de takvimde.", "cozum": "Filo periyodik bakım"},
+      {"saat": 15.7, "konum": 0.6, "tur": "uyari", "baslik": "Güzergâh sapması", "metin": "Akşam güzergâhında planlı rotanın dışına çıkıldı; sapma konumuyla bildirildi.", "cozum": "Rota ve bölge tanımlama"},
+      {"saat": 16.4, "konum": 0.7, "tur": "uyari", "baslik": "Sürüş sırasında telefon", "metin": "Öğrenciler araçtayken telefon kullanımı algılandı; olay videosu kaydedildi.", "cozum": "Yapay zekâ destekli kamera"},
+      {"saat": 18.0, "konum": 0.88, "tur": "bilgi", "baslik": "Gün sonu raporu", "metin": "Güzergâh uyumu, ihlaller ve sürüş puanı raporlandı.", "cozum": "Raporlama"},
+      {"saat": 24.5, "konum": 0.96, "tur": "alarm", "baslik": "Mesai dışı hareket", "metin": "Gece yarısı kontak açıldı ve araç hareket etti; anlık alarm gönderildi.", "cozum": "Gerçek zamanlı takip"}
+    ]},
+    "tir": {"dugme": "Tır / kamyon", "ad": "tırın", "arac": "tir", "olaylar": [
+      {"saat": 6.0, "konum": 0.02, "tur": "bilgi", "baslik": "Sefer başladı", "metin": "Sürücü takograf kartını taktı; dorse eşleşmesi ve rota panele düştü.", "cozum": "Dorse takibi"},
+      {"saat": 9.8, "konum": 0.2, "tur": "uyari", "baslik": "Mola zamanı yaklaşıyor", "metin": "Kesintisiz sürüş 4,5 saate yaklaştı; sürücü ve yönetici mola için uyarıldı.", "cozum": "Uzaktan takograf"},
+      {"saat": 11.2, "konum": 0.3, "tur": "alarm", "baslik": "Dorse kapısı açıldı", "metin": "Teslimat noktası dışında dorse kapısı açıldı; konum ve saatle alarm gönderildi.", "cozum": "Kapı durum takibi"},
+      {"saat": 13.5, "konum": 0.42, "tur": "uyari", "baslik": "Yorgunluk algılandı", "metin": "Öğleden sonra esneme ve göz kapanması algılandı; sürücü uyarıldı.", "cozum": "Yapay zekâ destekli kamera"},
+      {"saat": 15.9, "konum": 0.56, "tur": "alarm", "baslik": "Yakıt deposu açıldı", "metin": "Akaryakıt istasyonu dışında depo kapağı açıldı, seviye düştü; alarm üretildi.", "cozum": "Yakıt deposu güvenliği"},
+      {"saat": 18.6, "konum": 0.7, "tur": "bilgi", "baslik": "Takograf verisi indirildi", "metin": "Sürücü kartı ve araç ünitesi verileri uzaktan indirilip TOBB'a iletildi.", "cozum": "Uzaktan takograf"},
+      {"saat": 21.4, "konum": 0.84, "tur": "uyari", "baslik": "Günlük sürüş sınırına yaklaşıldı", "metin": "Günlük sürüş süresi sınıra yaklaştı; ceza riskine karşı uyarı gönderildi.", "cozum": "Uzaktan takograf"},
+      {"saat": 23.6, "konum": 0.92, "tur": "bilgi", "baslik": "Park ve dinlenme", "metin": "Araç tesiste park etti; dinlenme süresi takograf verisine işlendi.", "cozum": "Duraklama ve rölanti takibi"},
+      {"saat": 26.2, "konum": 0.97, "tur": "alarm", "baslik": "Dorse hareket etti", "metin": "Gece dorse çekiciden ayrılıp konum değiştirdi; anlık alarm gönderildi.", "cozum": "Dorse takibi"}
+    ]},
+    "dagitim": {"dugme": "Dağıtım aracı", "ad": "dağıtım aracının", "arac": "kamyonet", "olaylar": [
+      {"saat": 7.0, "konum": 0.02, "tur": "bilgi", "baslik": "Kontak açıldı", "metin": "Sürücü kartını okuttu; günün teslimat rotası başlıyor.", "cozum": "Sürücü tanıma"},
+      {"saat": 8.6, "konum": 0.12, "tur": "bilgi", "baslik": "Teslimat durakları izleniyor", "metin": "Rota ve teslimat noktaları haritada; her durağa varış saati kaydediliyor.", "cozum": "Rota ve bölge tanımlama"},
+      {"saat": 10.7, "konum": 0.25, "tur": "uyari", "baslik": "Planlanmamış uzun bekleme", "metin": "Rota dışındaki bir noktada 35 dakika duraklama raporlandı.", "cozum": "Duraklama ve rölanti takibi"},
+      {"saat": 12.9, "konum": 0.38, "tur": "uyari", "baslik": "Hız ihlali", "metin": "50 km/s sınırlı caddede 71 km/s. Sürücü sesli olarak uyarıldı.", "cozum": "Hız limiti"},
+      {"saat": 14.3, "konum": 0.5, "tur": "alarm", "baslik": "Yük kapısı açıldı", "metin": "Teslimat noktası dışında yük kapısı açıldı; konumla alarm gönderildi.", "cozum": "Kapı durum takibi"},
+      {"saat": 16.8, "konum": 0.66, "tur": "uyari", "baslik": "Anormal yakıt tüketimi", "metin": "Tüketim rotaya göre beklenenden yüksek; verimsiz sürüş raporlandı.", "cozum": "Yakıt tüketimi takibi"},
+      {"saat": 19.4, "konum": 0.85, "tur": "bilgi", "baslik": "Teslimatlar tamamlandı", "metin": "Durak sayısı, kilometre ve ihlaller gün sonu raporunda.", "cozum": "Raporlama"},
+      {"saat": 23.0, "konum": 0.96, "tur": "alarm", "baslik": "Mesai dışı kullanım", "metin": "Mesai bitiminden sonra araç kullanıldı; anlık bildirim gönderildi.", "cozum": "Gerçek zamanlı takip"}
+    ]},
+    "sirket": {"dugme": "Şirket aracı", "ad": "şirket otomobilinin", "arac": "otomobil", "olaylar": [
+      {"saat": 7.8, "konum": 0.03, "tur": "bilgi", "baslik": "Kontak açıldı", "metin": "Sürücü kendini telefonla tanıttı; yolculuk onun adına kaydediliyor.", "cozum": "Sürücü tanıma"},
+      {"saat": 9.3, "konum": 0.16, "tur": "uyari", "baslik": "Otoyolda hız ihlali", "metin": "120 km/s sınırlı yolda 146 km/s. İhlal sürüş puanına işlendi.", "cozum": "Hız limiti"},
+      {"saat": 12.0, "konum": 0.32, "tur": "bilgi", "baslik": "Müşteri ziyareti", "metin": "Ziyaret noktasına varış ve ayrılış saatleri kaydedildi.", "cozum": "Gerçek zamanlı takip"},
+      {"saat": 14.6, "konum": 0.46, "tur": "uyari", "baslik": "Ani hızlanma ve fren", "metin": "Şehir içinde sert sürüş algılandı; sürüş puanı düştü.", "cozum": "Güvenli ve ekonomik sürüş"},
+      {"saat": 17.9, "konum": 0.64, "tur": "bilgi", "baslik": "Bakım hatırlatması", "metin": "Kilometreye göre periyodik bakım zamanı geldi; sigorta ve muayene tarihleri de takvimde.", "cozum": "Filo periyodik bakım"},
+      {"saat": 20.6, "konum": 0.8, "tur": "uyari", "baslik": "Mesai dışı kullanım", "metin": "Akşam saatlerinde iş dışı kullanım; kilometre ayrı raporlandı.", "cozum": "Raporlama"},
+      {"saat": 25.2, "konum": 0.95, "tur": "alarm", "baslik": "Park halindeyken hareket", "metin": "Kontak kapalıyken araç konum değiştirdi; hırsızlık şüphesiyle alarm ve canlı konum.", "cozum": "Gerçek zamanlı takip"}
+    ]}
+  }
 }
