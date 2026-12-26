@@ -549,51 +549,48 @@
     toast.classList.remove('acik'); sec(0); $('.demo-saat', demo).textContent = saat();
   }
 
-  // Referanslar "Matrix" bandı: her bloğun logoları sütunlarda aşağı akar, arkada Aurora renkli karakter yağmuru
+  // Arvento referansları "Matrix" akışı: logolar sütunlarda aşağı akar, arkada Aurora renkli karakter yağmuru
   const mx = $('[data-mx]');
   if (mx) {
     const sakinMx = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const bloklar = $$('.mx-blok', mx).map(blok => {
-      const sahne = $('.mx-sahne', blok), kartlar = $$('.mx-liste .mx-kart', blok), doldur = blok.hasAttribute('data-doldur');
-      return { blok, sahne, kartlar, doldur, son: 0, filtre: 'Tümü' };
-    });
-    const filtreUygula = B => $$('.mx-kart', B.blok).forEach(k => k.classList.toggle('soluk', B.filtre !== 'Tümü' && k.dataset.cat !== B.filtre));
-    const kur = B => {
-      const { sahne, kartlar } = B, L = kartlar.length;
+    const sahne = $('.mx-sahne', mx), liste = $('.mx-liste', mx);
+    const kartlar = $$('.mx-kart', liste);
+    let sonSutun = 0;
+    const kur = () => {
       const genis = sahne.clientWidth, kart = genis < 640 ? 104 : 132, ara = genis < 640 ? 14 : 48;
-      const sigan = Math.floor((genis + ara) / (kart + ara));
-      // Arvento: her sütunda en az 5 farklı logo; bölge (az logo): sütunlar kopyalarla doldurulur
-      const n = Math.max(2, B.doldur ? Math.min(sigan, L, 7) : Math.min(Math.floor(L / 5), sigan));
-      if (n === B.son) return; B.son = n;
+      // her sütunda en az 5 farklı logo kalsın: tekrar görünmesin
+      const n = Math.max(2, Math.min(Math.floor(kartlar.length / 5), Math.floor((genis + ara) / (kart + ara))));
+      if (n === sonSutun) return; sonSutun = n;
       $$('.mx-sutun', sahne).forEach(c => c.remove());
-      for (let si = 0; si < n; si++) {
-        let ogeler;
-        if (B.doldur) {
-          // sütun başına 5 farklı logo; adım L ile aralarında asal seçilir, komşu sütunlar kaydırılır
-          let adim = 3; while (L % adim === 0 && adim < L) adim++;
-          ogeler = Array.from({ length: Math.min(5, L) }, (_, t) => kartlar[(si * 2 + t * adim) % L]);
-        } else ogeler = kartlar.filter((_, i) => i % n === si);
+      const sutunlar = Array.from({ length: n }, () => []);
+      kartlar.forEach((k, i) => sutunlar[i % n].push(k));
+      // her sütun en az ~8 kart: kısa sütunlar diğerlerinden ödünç kopyalarla doldurulur
+      sutunlar.forEach((liste, si) => {
         const c = document.createElement('div'); c.className = 'mx-sutun'; c.setAttribute('aria-hidden', 'true');
         const iz = document.createElement('div'); iz.className = 'mx-iz';
-        [...ogeler, ...ogeler].forEach(k => { const kopya = k.cloneNode(true); kopya.removeAttribute('title'); const img = kopya.querySelector('img'); if (img) { img.alt = ''; img.loading = 'eager'; } iz.appendChild(kopya); });
+        const ogeler = liste.slice();
+        [...ogeler, ...ogeler].forEach(k => { const kopya = k.cloneNode(true); kopya.removeAttribute('title'); kopya.dataset.ad = k.title; const img = kopya.querySelector('img'); if (img) { img.alt = ''; img.loading = 'eager'; } iz.appendChild(kopya); });
         const sure = 30 + ((si * 37) % 23);
         iz.style.setProperty('--sure', sure + 's');
         iz.style.setProperty('--gecikme', -((si * 53) % sure) + 's');
         c.appendChild(iz); sahne.appendChild(c);
-      }
-      B.blok.classList.add('akiyor');
-      filtreUygula(B);
+      });
+      mx.classList.add('akiyor');
+      filtreUygula();
     };
-    bloklar.forEach(B => {
-      $$('[data-mx-filtre]', B.blok).forEach(btn => btn.addEventListener('click', () => {
-        B.filtre = btn.dataset.mxFiltre;
-        $$('[data-mx-filtre]', B.blok).forEach(x => x.setAttribute('aria-pressed', x === btn));
-        filtreUygula(B);
-      }));
-      kur(B); new ResizeObserver(() => kur(B)).observe(B.sahne);
-    });
+    // Kamu / Özel süzgeci: eşleşmeyen logolar soluklaşır
+    let filtre = 'Tümü';
+    const filtreUygula = () => {
+      $$('.mx-kart', mx).forEach(k => k.classList.toggle('soluk', filtre !== 'Tümü' && k.dataset.cat !== filtre));
+    };
+    $$('[data-mx-filtre]', mx).forEach(b => b.addEventListener('click', () => {
+      filtre = b.dataset.mxFiltre;
+      $$('[data-mx-filtre]', mx).forEach(x => x.setAttribute('aria-pressed', x === b));
+      filtreUygula();
+    }));
+    kur(); new ResizeObserver(kur).observe(sahne);
 
-    // karakter yağmuru (canvas, bandın tamamı)
+    // karakter yağmuru (canvas)
     const tuval = $('.mx-yagmur', mx), ctx = tuval.getContext('2d');
     const KARAKTER = '01ARVENTO3BAYGPS01<>/=+*アカサタナ0110';
     const RENK = ['#7B3BFF', '#3D6BFF', '#13BFD9'];
@@ -603,7 +600,8 @@
       w = mx.clientWidth; h = mx.clientHeight;
       tuval.width = w * r; tuval.height = h * r; ctx.setTransform(r, 0, 0, r, 0, 0);
       boyut = w < 640 ? 14 : 18;
-      damlalar = Array.from({ length: Math.ceil(w / boyut) }, (_, i) => ({ y: Math.random() * h / boyut, hiz: 0.35 + Math.random() * 0.8, renk: RENK[i % 3] }));
+      const n = Math.ceil(w / boyut);
+      damlalar = Array.from({ length: n }, (_, i) => ({ y: Math.random() * h / boyut, hiz: 0.35 + Math.random() * 0.8, renk: RENK[i % 3] }));
       ctx.fillStyle = '#150A3D'; ctx.fillRect(0, 0, w, h);
     };
     const ciz = t => {
@@ -614,7 +612,8 @@
       ctx.font = `600 ${boyut}px "JetBrains Mono", ui-monospace, monospace`;
       damlalar.forEach((d, i) => {
         const x = i * boyut, y = d.y * boyut;
-        ctx.fillStyle = '#CFF7FC'; ctx.globalAlpha = 0.9; ctx.fillText(KARAKTER[(Math.random() * KARAKTER.length) | 0], x, y);
+        const ch = KARAKTER[(Math.random() * KARAKTER.length) | 0];
+        ctx.fillStyle = '#CFF7FC'; ctx.globalAlpha = 0.9; ctx.fillText(ch, x, y);
         ctx.fillStyle = d.renk; ctx.globalAlpha = 0.85; ctx.fillText(KARAKTER[(Math.random() * KARAKTER.length) | 0], x, y - boyut);
         ctx.globalAlpha = 1;
         d.y += d.hiz;
@@ -623,15 +622,17 @@
     };
     olcekle(); new ResizeObserver(olcekle).observe(mx);
     if (sakinMx) {
+      // hareketsiz: tek kare yağmur izi
       for (let k = 0; k < 40; k++) { gorunur = true; son = -1e9; ciz(k * 60); } gorunur = false;
     } else {
       new IntersectionObserver(([g]) => { const once = gorunur; gorunur = g.isIntersecting; if (gorunur && !once) requestAnimationFrame(ciz); }).observe(mx);
+      // ara sıra bir logo "yakalanır" ve parlar
       setInterval(() => {
         if (!gorunur) return;
         const adaylar = $$('.mx-sutun .mx-kart:not(.soluk)', mx); if (!adaylar.length) return;
         const k = adaylar[(Math.random() * adaylar.length) | 0];
         k.classList.add('parla'); setTimeout(() => k.classList.remove('parla'), 1400);
-      }, 700);
+      }, 900);
     }
   }
 

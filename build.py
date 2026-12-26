@@ -208,39 +208,25 @@ def bloklar(site, kok):
     # Arvento referansları: araç sayısı ("arac") girilenler büyükten küçüğe en önde, kalanlar alfabetik
     arv = sorted((r for r in refs if r.get("grup") != "bolge"), key=lambda r: -(r.get("arac") or 0))
     b["referans_kartlari"] = "\n".join(ref_kart(r) for r in arv)
-    # Referanslar "Matrix" bandı: bölge referanslarımız + Arvento referansları; logolar sütunlarda aşağı akar,
-    # arkada Aurora renkli karakter yağmuru (assets/app.js). data-doldur: logo azsa sütunlar kopyalarla doldurulur
+    # Arvento referansları "Matrix" bölümü: logolar sütunlarda aşağı akar, arkada Aurora renkli karakter yağmuru (assets/app.js)
     def mx_ogesi(r):
         logo = r.get("logo")
         ad = e(r["ad"])
         ic = (f'<img src="{kok}{e(logo)}" alt="{ad}"{boyut(logo)} loading="lazy" decoding="async">'
               if logo and (KOK / logo).exists() else f'<span>{e(r.get("kisa") or r["ad"])}</span>')
         return f'<li class="mx-kart" data-cat="{e(r["tur"])}" title="{ad}">{ic}</li>'
-    bolge_mx = [r for r in refs if r.get("grup") == "bolge"]
-    b["referans_matrix"] = f'''<section class="mx" id="referanslar" aria-label="Referanslar" data-mx>
+    b["referans_matrix"] = f'''<section class="mx" id="arvento-referanslari" aria-labelledby="mx-baslik" data-mx>
 <canvas class="mx-yagmur" aria-hidden="true"></canvas>
-<div class="mx-blok" id="bolge-referanslari" data-doldur>
-<div class="wrap mx-ust">
-<div><p class="logo-ust">Referanslarımız</p>
-<h2>Bölgemizde bizimle <span class="gt">çalışan kurumlar</span></h2>
-<p class="mx-alt">Büyükşehir belediyeleri ve su idareleri, filolarını 3 Bay ile Arvento üzerinden yönetiyor.</p></div>
-</div>
-<div class="mx-sahne mx-kisa">
-<ul class="mx-liste" aria-label="Bölge referanslarımız">{"".join(mx_ogesi(r) for r in bolge_mx)}</ul>
-</div>
-</div>
-<div class="mx-blok" id="arvento-referanslari">
 <div class="wrap mx-ust">
 <div><p class="logo-ust">Arvento referansları</p>
-<h2>1.000+ araçlı <span class="gt">Arvento referansları</span></h2>
+<h2 id="mx-baslik">1.000+ araçlı <span class="gt">Arvento referansları</span></h2>
 <p class="mx-alt">Dünya genelinde 130.000'i aşkın müşteri ve 1.400.000'i aşkın araç Arvento ile takip ediliyor. Aşağıdaki {len(arv)} kurumun her biri Arvento ile 1.000'in üzerinde araç takip ediyor.</p></div>
-<div class="chips mx-filtre" role="group" aria-label="Arvento referanslarını süz"><button class="chip" data-mx-filtre="Tümü" aria-pressed="true">Tümü</button><button class="chip" data-mx-filtre="Kamu" aria-pressed="false">Kamu</button><button class="chip" data-mx-filtre="Özel" aria-pressed="false">Özel</button></div>
+<div class="chips mx-filtre" role="group" aria-label="Referansları süz"><button class="chip" data-mx-filtre="Tümü" aria-pressed="true">Tümü</button><button class="chip" data-mx-filtre="Kamu" aria-pressed="false">Kamu</button><button class="chip" data-mx-filtre="Özel" aria-pressed="false">Özel</button></div>
 </div>
 <div class="mx-sahne">
 <ul class="mx-liste" aria-label="Arvento referansları">{"".join(mx_ogesi(r) for r in arv)}</ul>
 </div>
-<p class="wrap mx-not">Rakamlar ve bu bölümdeki Arvento referansları Arvento beyanıdır.</p>
-</div>
+<p class="wrap mx-not">Rakamlar ve bu bölümdeki referanslar Arvento beyanıdır.</p>
 </section>'''
     def serit_ogesi(r, gizli=False):
         logo = r.get("logo")
