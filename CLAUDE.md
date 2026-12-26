@@ -79,8 +79,9 @@ Desteklenen biçim: `## başlık`, `- liste`, `**kalın**`, `[metin](adres)` ve 
 
 ## Yayın adresi ve hosting'e taşıma
 
-Site şu an `https://ibrahimakin3bay.github.io/3bayweb` adresinde. Plan: site 3bayteknoloji.com'un kendi hosting'ine taşınacak; DNS ve e-posta kayıtları değişmeyecek. Adımlar "3bayteknoloji.com yayına alma rehberi" dokümanındadır. Taşıma günü:
+Site şu an `https://ibrahimakin3bay.github.io/3bayweb` adresinde. Plan (26.12.2026): site Google Cloud projesindeki **Firebase Hosting**'e taşınacak; DNS yönetimi **Cloudflare**'de (ad sunucuları değiştirildi). Eski FTP/hosting planı geçersiz. Adımlar "3bayteknoloji.com Google Cloud'a taşıma yol haritası" dokümanındadır. Taşıma günü:
 - `content/site.json` → `site_url` = `https://3bayteknoloji.com` (site haritası, robots.txt ve kanonik adresler buradan üretilir).
-- `.github/workflows/` içindeki akış, derlenen `_site/` klasörünü FTP ile hosting'e yükleyecek şekilde değiştirilir. FTP bilgileri yalnızca GitHub Secrets'ta durur (`FTP_SUNUCU`, `FTP_KULLANICI`, `FTP_SIFRE`); depoya ya da sohbete yazılmaz.
-- Sunucu Linux ise `.htaccess`, Windows ise `web.config` eklenir: HTTPS'e ve tek adrese (www/www'suz) yönlendirme, 404 sayfası, eski site adreslerinin 301 yönlendirmesi, sıkıştırma ve önbellek. Dosyanın `_site/` içine kopyalandığını kontrol et.
-- Hosting'e yükleme çalışınca GitHub Pages yayını akıştan çıkarılır.
+- Depoya `firebase.json` eklenir: `public: _site`, sitenin 404 sayfası, eski site adreslerinin 301 yönlendirmeleri, önbellek başlıkları.
+- `.github/workflows/` akışı `python3 build.py` sonrası `FirebaseExtended/action-hosting-deploy@v0` ile `channelId: live` yayın yapar. Hizmet hesabı anahtarı yalnızca GitHub Secrets'ta durur (`FIREBASE_SERVICE_ACCOUNT`); depoya ya da sohbete yazılmaz. Proje kimliği kullanıcıdan alınır.
+- Cloudflare'de site kayıtları (TXT `hosting-site=…`, A `@`/`www`) gri bulut (DNS only) olur. MX, SPF, DKIM ve mail kayıtlarına dokunulmaz.
+- Firebase yayını çalışınca GitHub Pages yayını akıştan çıkarılır.
