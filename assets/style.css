@@ -903,8 +903,8 @@ input[type=checkbox]{width:22px;height:22px;accent-color:#3D6BFF;flex:none}
 .mx-kart img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 .mx-kart span{font:700 13px/1.25 "Inter Tight",Inter,sans-serif;color:#150A3D;text-align:center}
 /* JS ile: dikey akan sütunlar */
-.mx.akiyor .mx-sahne{display:flex;justify-content:center;gap:22px;overflow:hidden;height:600px}
-.mx.akiyor .mx-liste{display:none}
+.mx-blok.akiyor .mx-sahne{display:flex;justify-content:center;gap:22px;overflow:hidden;height:600px}
+.mx-blok.akiyor .mx-liste{display:none}
 .mx-sutun{flex:none;width:132px;height:100%;overflow:hidden}
 .mx-iz{display:flex;flex-direction:column;gap:22px;animation:mx-ak var(--sure,36s) linear infinite;animation-delay:var(--gecikme,0s);will-change:transform}
 .mx-sutun:hover .mx-iz{animation-play-state:paused}
@@ -913,11 +913,11 @@ input[type=checkbox]{width:22px;height:22px;accent-color:#3D6BFF;flex:none}
 .mx-kart.soluk{opacity:.12;transform:scale(.92)}
 .mx-kart:hover{transform:scale(1.08);box-shadow:0 0 0 2px #7B3BFF,0 0 30px 6px rgba(123,59,255,.5)}
 .mx-not{position:relative;margin-top:18px !important;font-size:13px;color:#A9A2D6}
-@media (max-width:640px){.mx{padding-top:64px}.mx-sahne,.mx.akiyor .mx-sahne{height:480px}.mx-kart,.mx-sutun{width:104px}.mx-kart{height:104px;border-radius:16px;padding:10px}.mx.akiyor .mx-sahne{gap:14px}.mx-iz{gap:14px}}
+@media (max-width:640px){.mx{padding-top:64px}.mx-sahne,.mx-blok.akiyor .mx-sahne{height:480px}.mx-kart,.mx-sutun{width:104px}.mx-kart{height:104px;border-radius:16px;padding:10px}.mx-blok.akiyor .mx-sahne{gap:14px}.mx-iz{gap:14px}}
 @media (prefers-reduced-motion:reduce){.mx-iz{animation:none}}
 .mx-yagmur{-webkit-mask:linear-gradient(180deg,rgba(0,0,0,.18) 0,rgba(0,0,0,.25) 260px,#000 420px);mask:linear-gradient(180deg,rgba(0,0,0,.18) 0,rgba(0,0,0,.25) 260px,#000 420px)}
-.mx.akiyor .mx-sahne{gap:48px}
-@media (max-width:640px){.mx.akiyor .mx-sahne{gap:14px}.mx-yagmur{-webkit-mask:linear-gradient(180deg,rgba(0,0,0,.15) 0,rgba(0,0,0,.2) 360px,#000 520px);mask:linear-gradient(180deg,rgba(0,0,0,.15) 0,rgba(0,0,0,.2) 360px,#000 520px)}}
+.mx-blok.akiyor .mx-sahne{gap:48px}
+@media (max-width:640px){.mx-blok.akiyor .mx-sahne{gap:14px}.mx-yagmur{-webkit-mask:linear-gradient(180deg,rgba(0,0,0,.15) 0,rgba(0,0,0,.2) 360px,#000 520px);mask:linear-gradient(180deg,rgba(0,0,0,.15) 0,rgba(0,0,0,.2) 360px,#000 520px)}}
 /* Referans kartlarına neon çerçeve: marka renkleriyle (mor → mavi → turkuaz) dönen ışık halkası + nefes alan parıltı */
 @property --mx-aci{syntax:"<angle>";inherits:false;initial-value:0deg}
 .mx-kart{border:3px solid transparent;
@@ -933,3 +933,9 @@ input[type=checkbox]{width:22px;height:22px;accent-color:#3D6BFF;flex:none}
 .mx-kart.parla,.mx-kart:hover{animation:mx-neon 1.2s linear infinite;box-shadow:0 0 16px 4px rgba(127,230,245,.95),0 0 44px 12px rgba(19,191,217,.5),0 12px 30px rgba(5,2,20,.45);transform:none}
 .mx-kart.soluk{animation:none;box-shadow:none;transform:none}
 @media (prefers-reduced-motion:reduce){.mx-kart{animation:none;box-shadow:0 0 12px 2px rgba(123,59,255,.6),0 12px 30px rgba(5,2,20,.45)}}
+.mx-blok + .mx-blok{margin-top:56px}
+.mx-blok.akiyor .mx-sahne.mx-kisa,.mx-sahne.mx-kisa{height:440px}
+.mx-yagmur{-webkit-mask:none;mask:none;opacity:.55}
+.mx-ust{z-index:1}
+.mx-ust::before{content:"";position:absolute;inset:-28px -40px;z-index:-1;border-radius:28px;background:radial-gradient(80% 100% at 30% 50%,rgba(21,10,61,.85),rgba(21,10,61,0) 75%);pointer-events:none}
+@media (max-width:640px){.mx-blok.akiyor .mx-sahne.mx-kisa,.mx-sahne.mx-kisa{height:380px}}
