@@ -549,6 +549,93 @@
     toast.classList.remove('acik'); sec(0); $('.demo-saat', demo).textContent = saat();
   }
 
+  // Arvento referansları "Matrix" akışı: logolar sütunlarda aşağı akar, arkada Aurora renkli karakter yağmuru
+  const mx = $('[data-mx]');
+  if (mx) {
+    const sakinMx = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sahne = $('.mx-sahne', mx), liste = $('.mx-liste', mx);
+    const kartlar = $$('.mx-kart', liste);
+    let sonSutun = 0;
+    const kur = () => {
+      const genis = sahne.clientWidth, kart = genis < 640 ? 104 : 132, ara = genis < 640 ? 14 : 48;
+      // her sütunda en az 5 farklı logo kalsın: tekrar görünmesin
+      const n = Math.max(2, Math.min(Math.floor(kartlar.length / 5), Math.floor((genis + ara) / (kart + ara))));
+      if (n === sonSutun) return; sonSutun = n;
+      $$('.mx-sutun', sahne).forEach(c => c.remove());
+      const sutunlar = Array.from({ length: n }, () => []);
+      kartlar.forEach((k, i) => sutunlar[i % n].push(k));
+      // her sütun en az ~8 kart: kısa sütunlar diğerlerinden ödünç kopyalarla doldurulur
+      sutunlar.forEach((liste, si) => {
+        const c = document.createElement('div'); c.className = 'mx-sutun'; c.setAttribute('aria-hidden', 'true');
+        const iz = document.createElement('div'); iz.className = 'mx-iz';
+        const ogeler = liste.slice();
+        [...ogeler, ...ogeler].forEach(k => { const kopya = k.cloneNode(true); kopya.removeAttribute('title'); kopya.dataset.ad = k.title; const img = kopya.querySelector('img'); if (img) { img.alt = ''; img.loading = 'eager'; } iz.appendChild(kopya); });
+        const sure = 30 + ((si * 37) % 23);
+        iz.style.setProperty('--sure', sure + 's');
+        iz.style.setProperty('--gecikme', -((si * 53) % sure) + 's');
+        c.appendChild(iz); sahne.appendChild(c);
+      });
+      mx.classList.add('akiyor');
+      filtreUygula();
+    };
+    // Kamu / Özel süzgeci: eşleşmeyen logolar soluklaşır
+    let filtre = 'Tümü';
+    const filtreUygula = () => {
+      $$('.mx-kart', mx).forEach(k => k.classList.toggle('soluk', filtre !== 'Tümü' && k.dataset.cat !== filtre));
+    };
+    $$('[data-mx-filtre]', mx).forEach(b => b.addEventListener('click', () => {
+      filtre = b.dataset.mxFiltre;
+      $$('[data-mx-filtre]', mx).forEach(x => x.setAttribute('aria-pressed', x === b));
+      filtreUygula();
+    }));
+    kur(); new ResizeObserver(kur).observe(sahne);
+
+    // karakter yağmuru (canvas)
+    const tuval = $('.mx-yagmur', mx), ctx = tuval.getContext('2d');
+    const KARAKTER = '01ARVENTO3BAYGPS01<>/=+*アカサタナ0110';
+    const RENK = ['#7B3BFF', '#3D6BFF', '#13BFD9'];
+    let damlalar = [], boyut = 18, gorunur = false, son = 0, w = 0, h = 0;
+    const olcekle = () => {
+      const r = Math.min(devicePixelRatio || 1, 2);
+      w = mx.clientWidth; h = mx.clientHeight;
+      tuval.width = w * r; tuval.height = h * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+      boyut = w < 640 ? 14 : 18;
+      const n = Math.ceil(w / boyut);
+      damlalar = Array.from({ length: n }, (_, i) => ({ y: Math.random() * h / boyut, hiz: 0.35 + Math.random() * 0.8, renk: RENK[i % 3] }));
+      ctx.fillStyle = '#150A3D'; ctx.fillRect(0, 0, w, h);
+    };
+    const ciz = t => {
+      if (!gorunur) return;
+      requestAnimationFrame(ciz);
+      if (t - son < 50) return; son = t;
+      ctx.fillStyle = 'rgba(21,10,61,0.16)'; ctx.fillRect(0, 0, w, h);
+      ctx.font = `600 ${boyut}px "JetBrains Mono", ui-monospace, monospace`;
+      damlalar.forEach((d, i) => {
+        const x = i * boyut, y = d.y * boyut;
+        const ch = KARAKTER[(Math.random() * KARAKTER.length) | 0];
+        ctx.fillStyle = '#CFF7FC'; ctx.globalAlpha = 0.9; ctx.fillText(ch, x, y);
+        ctx.fillStyle = d.renk; ctx.globalAlpha = 0.85; ctx.fillText(KARAKTER[(Math.random() * KARAKTER.length) | 0], x, y - boyut);
+        ctx.globalAlpha = 1;
+        d.y += d.hiz;
+        if (y > h && Math.random() > 0.975) { d.y = 0; d.hiz = 0.35 + Math.random() * 0.8; }
+      });
+    };
+    olcekle(); new ResizeObserver(olcekle).observe(mx);
+    if (sakinMx) {
+      // hareketsiz: tek kare yağmur izi
+      for (let k = 0; k < 40; k++) { gorunur = true; son = -1e9; ciz(k * 60); } gorunur = false;
+    } else {
+      new IntersectionObserver(([g]) => { const once = gorunur; gorunur = g.isIntersecting; if (gorunur && !once) requestAnimationFrame(ciz); }).observe(mx);
+      // ara sıra bir logo "yakalanır" ve parlar
+      setInterval(() => {
+        if (!gorunur) return;
+        const adaylar = $$('.mx-sutun .mx-kart:not(.soluk)', mx); if (!adaylar.length) return;
+        const k = adaylar[(Math.random() * adaylar.length) | 0];
+        k.classList.add('parla'); setTimeout(() => k.classList.remove('parla'), 1400);
+      }, 900);
+    }
+  }
+
   // Rakam bandı: görünür olunca sayarak artar; telefonda kaydırmalı slayt ve noktalar
   $$('[data-rakamlar]').forEach(bant => {
     const sayaclar = $$('[data-sayac]', bant);
