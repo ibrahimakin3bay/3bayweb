@@ -269,7 +269,7 @@
       const adim = t => { const k = Math.min(1, (t - t0) / 700); puanEl.textContent = Math.round(bas + (hedef - bas) * k); if (k < 1) requestAnimationFrame(adim); };
       requestAnimationFrame(adim);
       puanHalka.style.strokeDashoffset = 100 - hedef;
-      puanHalka.style.stroke = hedef < 75 ? '#FF4D6D' : hedef < 88 ? '#FFB020' : '#13BFD9';
+      puanHalka.style.stroke = hedef < 75 ? '#FF4D6D' : hedef < 88 ? '#FFB020' : '#00C6D8';
     };
     const goster = (i, kullanici) => {
       temizle(); simdi = i; const o = O[i];
@@ -367,7 +367,7 @@
         g.appendChild(im); return im;
       });
     };
-    const GOK = [[6, '#1d1052', '#9a6cff'], [8, '#2f5bff', '#9ee8f5'], [12, '#2a6bff', '#c4f0ff'], [16, '#3d6bff', '#b9e0ff'], [18.6, '#3a1f9e', '#ff9fb6'], [20.2, '#170c45', '#4a2bb0'], [23, '#0b0624', '#1d1052'], [27, '#0b0624', '#1d1052']];
+    const GOK = [[6, '#1d1052', '#9a6cff'], [8, '#2f5bff', '#9ee8f5'], [12, '#2a6bff', '#c4f0ff'], [16, '#1F5BFF', '#b9e0ff'], [18.6, '#3a1f9e', '#ff9fb6'], [20.2, '#170c45', '#4a2bb0'], [23, '#0b0624', '#1d1052'], [27, '#0b0624', '#1d1052']];
     const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
     const karis = (a, b, k) => { const x = hex(a), y = hex(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * k)).join(',')})`; };
     const gokRenk = h => { for (let i = 0; i < GOK.length - 1; i++) { const [h1, t1, b1] = GOK[i], [h2, t2, b2] = GOK[i + 1]; if (h <= h2) { const k = Math.max(0, (h - h1) / (h2 - h1)); return [karis(t1, t2, k), karis(b1, b2, k)]; } } return [GOK.at(-1)[1], GOK.at(-1)[2]]; };
@@ -593,7 +593,7 @@
     // karakter yağmuru (canvas)
     const tuval = $('.mx-yagmur', mx), ctx = tuval.getContext('2d');
     const KARAKTER = '01ARVENTO3BAYGPS01<>/=+*アカサタナ0110';
-    const RENK = ['#7B3BFF', '#3D6BFF', '#13BFD9'];
+    const RENK = ['#6B3BFF', '#1F5BFF', '#00C6D8'];
     let damlalar = [], boyut = 18, gorunur = false, son = 0, w = 0, h = 0;
     const olcekle = () => {
       const r = Math.min(devicePixelRatio || 1, 2);
@@ -602,13 +602,13 @@
       boyut = w < 640 ? 14 : 18;
       const n = Math.ceil(w / boyut);
       damlalar = Array.from({ length: n }, (_, i) => ({ y: Math.random() * h / boyut, hiz: 0.35 + Math.random() * 0.8, renk: RENK[i % 3] }));
-      ctx.fillStyle = '#150A3D'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#0A0F2C'; ctx.fillRect(0, 0, w, h);
     };
     const ciz = t => {
       if (!gorunur) return;
       requestAnimationFrame(ciz);
       if (t - son < 50) return; son = t;
-      ctx.fillStyle = 'rgba(21,10,61,0.16)'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(10,15,44,0.16)'; ctx.fillRect(0, 0, w, h);
       ctx.font = `600 ${boyut}px "JetBrains Mono", ui-monospace, monospace`;
       damlalar.forEach((d, i) => {
         const x = i * boyut, y = d.y * boyut;

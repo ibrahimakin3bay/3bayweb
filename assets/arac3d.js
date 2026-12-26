@@ -31,10 +31,10 @@ export function baslat(kok, veri) {
   const bakis = new THREE.Vector3(0, 1.7, 0), bakisHedef = bakis.clone();
 
   // ışıklar: aurora renkli kenar ışıkları
-  sahne.add(new THREE.HemisphereLight(0xbfb4ff, 0x150a3d, 0.9));
+  sahne.add(new THREE.HemisphereLight(0xbfb4ff, 0x0a0f2c, 0.9));
   const ana = new THREE.DirectionalLight(0xffffff, 1.6); ana.position.set(6, 10, 7); sahne.add(ana);
-  const mor = new THREE.DirectionalLight(0x7b3bff, 2.2); mor.position.set(-8, 4, -6); sahne.add(mor);
-  const turkuaz = new THREE.DirectionalLight(0x13bfd9, 1.8); turkuaz.position.set(8, 3, -8); sahne.add(turkuaz);
+  const mor = new THREE.DirectionalLight(0x6b3bff, 2.2); mor.position.set(-8, 4, -6); sahne.add(mor);
+  const turkuaz = new THREE.DirectionalLight(0x00c6d8, 1.8); turkuaz.position.set(8, 3, -8); sahne.add(turkuaz);
 
   // zemin: parlayan disk, halkalar ve dönen tarama dilimi
   const dokuDaire = (ic, dis) => {
@@ -43,12 +43,12 @@ export function baslat(kok, veri) {
     r.addColorStop(0, ic); r.addColorStop(1, dis); g.fillStyle = r; g.fillRect(0, 0, 256, 256);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   };
-  const zemin = new THREE.Mesh(new THREE.CircleGeometry(8, 64), new THREE.MeshBasicMaterial({ map: dokuDaire('rgba(91,46,240,0.55)', 'rgba(21,10,61,0)'), transparent: true, depthWrite: false }));
+  const zemin = new THREE.Mesh(new THREE.CircleGeometry(8, 64), new THREE.MeshBasicMaterial({ map: dokuDaire('rgba(91,46,240,0.55)', 'rgba(10,15,44,0)'), transparent: true, depthWrite: false }));
   zemin.rotation.x = -Math.PI / 2; sahne.add(zemin);
   const golgeDoku = dokuDaire('rgba(5,2,20,0.75)', 'rgba(5,2,20,0)');
   const halkaMat = c => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.35, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending });
-  [[4.6, 0x13bfd9], [6.2, 0x7b3bff]].forEach(([r, c]) => { const h = new THREE.Mesh(new THREE.RingGeometry(r, r + 0.03, 128), halkaMat(c)); h.rotation.x = -Math.PI / 2; h.position.y = 0.02; sahne.add(h); });
-  const tarama = new THREE.Mesh(new THREE.RingGeometry(1.2, 6.2, 64, 1, 0, 0.7), new THREE.MeshBasicMaterial({ color: 0x13bfd9, transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+  [[4.6, 0x00c6d8], [6.2, 0x6b3bff]].forEach(([r, c]) => { const h = new THREE.Mesh(new THREE.RingGeometry(r, r + 0.03, 128), halkaMat(c)); h.rotation.x = -Math.PI / 2; h.position.y = 0.02; sahne.add(h); });
+  const tarama = new THREE.Mesh(new THREE.RingGeometry(1.2, 6.2, 64, 1, 0, 0.7), new THREE.MeshBasicMaterial({ color: 0x00c6d8, transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
   tarama.rotation.x = -Math.PI / 2; tarama.position.y = 0.03; sahne.add(tarama);
 
   // malzemeler
@@ -60,8 +60,8 @@ export function baslat(kok, veri) {
     lastik: new THREE.MeshStandardMaterial({ color: 0x0d0b18, metalness: 0.1, roughness: 0.9 }),
     jant: new THREE.MeshStandardMaterial({ color: 0xc9c6dc, metalness: 0.9, roughness: 0.25 }),
     cam: new THREE.MeshStandardMaterial({ color: 0x0b1030, metalness: 0.95, roughness: 0.08, emissive: 0x16205a, emissiveIntensity: 0.35 }),
-    serit: new THREE.MeshStandardMaterial({ color: 0x5b2ef0, metalness: 0.4, roughness: 0.3, emissive: 0x3d2bb0, emissiveIntensity: 0.6 }),
-    serit2: new THREE.MeshStandardMaterial({ color: 0x13bfd9, metalness: 0.4, roughness: 0.3, emissive: 0x0e8fb0, emissiveIntensity: 0.6 }),
+    serit: new THREE.MeshStandardMaterial({ color: 0x5a2ee8, metalness: 0.4, roughness: 0.3, emissive: 0x3d2bb0, emissiveIntensity: 0.6 }),
+    serit2: new THREE.MeshStandardMaterial({ color: 0x00c6d8, metalness: 0.4, roughness: 0.3, emissive: 0x0e8fb0, emissiveIntensity: 0.6 }),
     far: new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xdff6ff, emissiveIntensity: 2 }),
     stop: new THREE.MeshStandardMaterial({ color: 0xff4d6d, emissive: 0xff2244, emissiveIntensity: 1.2 }),
   };
@@ -245,8 +245,8 @@ export function baslat(kok, veri) {
 
   // efektler (seçili modelin içine taşınır)
   const efekt = new THREE.Group();
-  const sinyal = [0, 1, 2].map(() => { const m = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.025, 8, 64), new THREE.MeshBasicMaterial({ color: 0x13bfd9, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); m.rotation.x = Math.PI / 2; efekt.add(m); return m; });
-  const gorus = new THREE.Mesh(new THREE.ConeGeometry(1.6, 5, 32, 1, true), new THREE.MeshBasicMaterial({ color: 0x13bfd9, transparent: true, opacity: 0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }));
+  const sinyal = [0, 1, 2].map(() => { const m = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.025, 8, 64), new THREE.MeshBasicMaterial({ color: 0x00c6d8, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); m.rotation.x = Math.PI / 2; efekt.add(m); return m; });
+  const gorus = new THREE.Mesh(new THREE.ConeGeometry(1.6, 5, 32, 1, true), new THREE.MeshBasicMaterial({ color: 0x00c6d8, transparent: true, opacity: 0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }));
   gorus.rotation.z = Math.PI / 2; efekt.add(gorus);
   const acilIsik = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 16), new THREE.MeshBasicMaterial({ color: 0xff3355, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
   const acilHale = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.36, 48), new THREE.MeshBasicMaterial({ color: 0xff3355, transparent: true, opacity: 0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }));

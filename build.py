@@ -550,8 +550,8 @@ def tarih_tr(t):
         return t
 
 
-GRADS = ["linear-gradient(135deg,#7B3BFF,#3D6BFF)", "linear-gradient(135deg,#3D6BFF,#13BFD9)",
-         "linear-gradient(135deg,#150A3D,#7B3BFF)", "linear-gradient(135deg,#13BFD9,#7B3BFF)"]
+GRADS = ["linear-gradient(135deg,#6B3BFF,#1F5BFF)", "linear-gradient(135deg,#1F5BFF,#00C6D8)",
+         "linear-gradient(135deg,#0A0F2C,#6B3BFF)", "linear-gradient(135deg,#00C6D8,#6B3BFF)"]
 
 
 def blog_bloklari(liste, kok):
