@@ -304,7 +304,7 @@ def uyum_araci(kok, form_alanlari, form_adresi):
 <label class="consent"><input type="checkbox" name="kvkk" required><span><a href="{kok}kvkk.html">KVKK Aydınlatma Metni</a>'ni okudum, onaylıyorum.</span></label>
 <button class="btn flow" type="submit">Beni arayın</button>
 </form><p class="form-msg" role="status" hidden></p></div>
-<p class="uy-dipnot">Kaynak: Resmî Gazete 19.08.2025/32991 ve 27.02.2026/33181; Karayolu Taşıma Yönetmeliği md. 40 (U-ETDS). Bilgilendirme amaçlıdır; aracınızın durumunu muayene istasyonuyla teyit edin. Son kontrol: {e(u["son_kontrol"])}.</p>
+<p class="uy-dipnot">Kaynak: Resmî Gazete 19.08.2025/32991, 19.12.2026/33465 (kamera takvimi) ve 27.02.2026/33181; Karayolu Taşıma Yönetmeliği md. 40 (U-ETDS). Bilgilendirme amaçlıdır; aracınızın durumunu muayene istasyonuyla teyit edin. Son kontrol: {e(u["son_kontrol"])}.</p>
 </div>
 </div>
 </div>

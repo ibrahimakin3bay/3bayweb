@@ -1,6 +1,6 @@
 {
-  "_aciklama": "Mevzuat uyum kontrolcüsünün kuralları. Kaynaklar: 19.08.2025 tarihli ve 32991 sayılı Resmî Gazete (Karayolları Trafik Yönetmeliği değişikliği, kamera ve takip sistemi); 27.02.2026 tarihli ve 33181 sayılı Resmî Gazete (7574 sayılı Kanun, takograf). U-ETDS: Karayolu Taşıma Yönetmeliği 40. madde ve TOBB 15.11.2023/12458 yazısı (şehirlerarası yolcu taşımacılığında ATS verisi 1.1.2024'ten beri). Değişiklik olursa önce resmî kaynağı doğrula, sonra arac-kamerasi-zorunlulugu.html ve takograf-zorunlulugu.html ile birlikte güncelle.",
-  "son_kontrol": "21 Aralık 2026",
+  "_aciklama": "Mevzuat uyum kontrolcüsünün kuralları. Kaynaklar: 19.08.2025 tarihli ve 32991 sayılı Resmî Gazete (Karayolları Trafik Yönetmeliği değişikliği, kamera ve takip sistemi) ve takvimi erteleyen 19.12.2026 tarihli ve 33465 sayılı Resmî Gazete; 27.02.2026 tarihli ve 33181 sayılı Resmî Gazete (7574 sayılı Kanun, takograf). U-ETDS: Karayolu Taşıma Yönetmeliği 40. madde ve TOBB 15.11.2023/12458 yazısı (şehirlerarası yolcu taşımacılığında ATS verisi 1.1.2024'ten beri). Değişiklik olursa önce resmî kaynağı doğrula, sonra arac-kamerasi-zorunlulugu.html ve takograf-zorunlulugu.html ile birlikte güncelle.",
+  "son_kontrol": "26 Aralık 2026",
   "arac_tipleri": [
     {
       "id": "taksi",
@@ -86,22 +86,32 @@
       "Görüntü kayıt cihazı",
       "Acil durum butonu"
     ],
-    "yeni_tescil_yili": 2026,
+    "yeni_tescil_yili": 2028,
     "takvim": [
       {
-        "min": 2023,
-        "max": 2025,
-        "tarih": "2026-01-01"
+        "min": 2025,
+        "max": 2027,
+        "tarih": "2028-01-01"
+      },
+      {
+        "min": 2022,
+        "max": 2024,
+        "tarih": "2029-01-01"
       },
       {
         "min": 2018,
-        "max": 2022,
-        "tarih": "2027-01-01"
+        "max": 2021,
+        "tarih": "2030-01-01"
+      },
+      {
+        "min": 2014,
+        "max": 2017,
+        "tarih": "2031-01-01"
       },
       {
         "min": 0,
-        "max": 2017,
-        "tarih": "2028-01-01"
+        "max": 2013,
+        "tarih": "2032-01-01"
       }
     ],
     "yaptirim": "Şart aranan muayenede donanımları eksik araç muayeneden geçemez.",
