@@ -38,3 +38,26 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  firebase:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Siteyi derle
+        run: python3 build.py
+      - name: Google Cloud'a anahtarsız giriş
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/545513781279/locations/global/workloadIdentityPools/github/providers/github-3bayweb
+          service_account: github-3bayweb@bayteknoloji-web.iam.gserviceaccount.com
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Firebase Hosting'e yayınla
+        run: npx -y firebase-tools@latest deploy --only hosting --project bayteknoloji-web --non-interactive

@@ -1,0 +1,25 @@
+{
+  "hosting": {
+    "site": "bayteknoloji-web",
+    "public": "_site",
+    "ignore": ["firebase.json", "**/.*"],
+    "trailingSlash": false,
+    "redirects": [
+      { "source": "/hakkimizda.html", "destination": "/kurumsal.html", "type": 301 },
+      { "source": "/neden-arvento.html", "destination": "/kurumsal.html", "type": 301 },
+      { "source": "/referanslar.html", "destination": "/kurumsal.html#referanslar", "type": 301 },
+      { "source": "/sektorel-cozumler.html", "destination": "/cozumler.html", "type": 301 },
+      { "source": "/standart-arac-takip-paketi.html", "destination": "/urunler.html", "type": 301 },
+      { "source": "/profesyonel-arac-takip-paketi.html", "destination": "/urunler.html", "type": 301 },
+      { "source": "/konteyner-takip-paketi.html", "destination": "/urunler.html", "type": 301 },
+      { "source": "/treyki-mini-nesne-takip-cihazi.html", "destination": "/urunler.html", "type": 301 },
+      { "source": "/site-haritasi.html", "destination": "/sitemap.xml", "type": 301 },
+      { "source": "/arac-takip-nedir.html", "destination": "/", "type": 301 },
+      { "source": "/neden-arac-takip-sistemi.html", "destination": "/", "type": 301 }
+    ],
+    "headers": [
+      { "source": "**/*.@(html|xml|txt)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }] },
+      { "source": "/assets/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+    ]
+  }
+}
