@@ -81,7 +81,7 @@ Desteklenen biçim: `## başlık`, `- liste`, `**kalın**`, `[metin](adres)` ve 
 
 Site şu an `https://ibrahimakin3bay.github.io/3bayweb` adresinde. Plan (26.12.2026): site Google Cloud projesindeki **Firebase Hosting**'e taşınacak; DNS yönetimi **Cloudflare**'de (ad sunucuları değiştirildi). Eski FTP/hosting planı geçersiz. Adımlar "3bayteknoloji.com Google Cloud'a taşıma yol haritası" dokümanındadır. Taşıma günü:
 - `content/site.json` → `site_url` = `https://3bayteknoloji.com` (site haritası, robots.txt ve kanonik adresler buradan üretilir).
-- Depoya `firebase.json` eklenir: `public: _site`, sitenin 404 sayfası, eski site adreslerinin 301 yönlendirmeleri, önbellek başlıkları.
-- `.github/workflows/` akışı `python3 build.py` sonrası `FirebaseExtended/action-hosting-deploy@v0` ile `channelId: live` yayın yapar. Hizmet hesabı anahtarı yalnızca GitHub Secrets'ta durur (`FIREBASE_SERVICE_ACCOUNT`); depoya ya da sohbete yazılmaz. Proje kimliği kullanıcıdan alınır.
+- Firebase projesi `bayteknoloji-web` (26.12.2026'da kuruldu). `firebase.json` depoda: `public: _site`, 404, eski adreslerin 301 yönlendirmeleri, önbellek. Deneme adresi: https://bayteknoloji-web.web.app
+- `.github/workflows/yayinla.yml` içindeki `firebase` işi her push'ta siteyi Firebase'e de yükler. Giriş anahtarsızdır (Workload Identity Federation, yalnızca bu depo; hizmet hesabı `github-3bayweb`): GitHub Secrets'ta anahtar yoktur, JSON anahtar oluşturulmaz.
 - Cloudflare'de site kayıtları (TXT `hosting-site=…`, A `@`/`www`) gri bulut (DNS only) olur. MX, SPF, DKIM ve mail kayıtlarına dokunulmaz.
 - Firebase yayını çalışınca GitHub Pages yayını akıştan çıkarılır.
