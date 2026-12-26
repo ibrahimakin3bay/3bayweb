@@ -1,7 +1,7 @@
 # 3 Bay Teknoloji web sitesi — Claude için çalışma talimatları
 
 Bu depo 3 Bay Teknoloji'nin (Arvento Kurumsal İş Ortağı) tanıtım sitesidir.
-`main` dalına yapılan her push, GitHub Actions ile siteyi derleyip GitHub Pages'e yayınlar.
+`main` dalına yapılan her push, GitHub Actions ile siteyi derleyip Firebase Hosting'e (https://3bayteknoloji.com) yayınlar.
 Site Türkçedir; tüm metinleri Türkçe ve kurumsal ama sade bir dille yaz.
 
 ## Yapı
@@ -77,11 +77,10 @@ Paragraf metni...
 `taslak: evet` olan yazılar yayınlanmaz. Kategoriler: Güvenli Sürüş, Yakıt, Mevzuat, Kamu, Sektör, Sahadan (gerekirse yenisi açılabilir). Başka sitelerin haberlerinden yazı hazırlarken metni kopyalama; kendi cümlelerinle özetle, filo yönetimi açısından yorum ekle ve sonuna `Kaynak: [Başlık](adres)` satırı koy.
 Desteklenen biçim: `## başlık`, `- liste`, `**kalın**`, `[metin](adres)` ve paragraflar.
 
-## Yayın adresi ve hosting'e taşıma
+## Yayın adresi ve hosting
 
-Site şu an `https://ibrahimakin3bay.github.io/3bayweb` adresinde. Plan (26.12.2026): site Google Cloud projesindeki **Firebase Hosting**'e taşınacak; DNS yönetimi **Cloudflare**'de (ad sunucuları değiştirildi). Eski FTP/hosting planı geçersiz. Adımlar "3bayteknoloji.com Google Cloud'a taşıma yol haritası" dokümanındadır. Taşıma günü:
+Site 26.12.2026'dan beri **https://3bayteknoloji.com** adresinde, Google Cloud projesindeki **Firebase Hosting**'te (`bayteknoloji-web`). DNS **Cloudflare**'de. GitHub Pages yayını kapatıldı. Adımların kaydı "3bayteknoloji.com Google Cloud'a taşıma yol haritası" dokümanındadır.
 - `content/site.json` → `site_url` = `https://3bayteknoloji.com` (site haritası, robots.txt ve kanonik adresler buradan üretilir).
-- Firebase projesi `bayteknoloji-web` (26.12.2026'da kuruldu). `firebase.json` depoda: `public: _site`, 404, eski adreslerin 301 yönlendirmeleri, önbellek. Deneme adresi: https://bayteknoloji-web.web.app
-- `.github/workflows/yayinla.yml` içindeki `firebase` işi her push'ta siteyi Firebase'e de yükler. Giriş anahtarsızdır (Workload Identity Federation, yalnızca bu depo; hizmet hesabı `github-3bayweb`): GitHub Secrets'ta anahtar yoktur, JSON anahtar oluşturulmaz.
-- Cloudflare'de site kayıtları (TXT `hosting-site=…`, A `@`/`www`) gri bulut (DNS only) olur. MX, SPF, DKIM ve mail kayıtlarına dokunulmaz.
-- Firebase yayını çalışınca GitHub Pages yayını akıştan çıkarılır.
+- `firebase.json`: `public: _site`, 404, eski site adreslerinin 301 yönlendirmeleri, önbellek. Deneme adresi: https://bayteknoloji-web.web.app
+- `.github/workflows/yayinla.yml` her push'ta derleyip Firebase'e yükler. Giriş anahtarsızdır (Workload Identity Federation, yalnızca bu depo; hizmet hesabı `github-3bayweb`): GitHub Secrets'ta anahtar yoktur, JSON anahtar oluşturulmaz.
+- Cloudflare: A `@` → 199.36.158.100 ve CNAME `www` → bayteknoloji-web.web.app, gri bulut (DNS only); TXT `hosting-site=bayteknoloji-web` (@ ve www) ve `_acme-challenge` silinmez. www de siteyi doğrudan sunar (yönlendirme yok: eski site kökü www'ye kalıcı yönlendiriyordu, tarayıcı önbelleğinde döngü olmasın diye). Kanonik adres kök adrestir.
