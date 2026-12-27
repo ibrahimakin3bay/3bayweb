@@ -738,7 +738,7 @@ def main():
     bugun = datetime.date.today()
     ortak = {
         "firma": e(site["firma"]), "kisa_ad": e(site["kisa_ad"]), "unvan": e(site["unvan"]),
-        "yil": str(bugun.year), "surum": bugun.strftime("%Y%m%d%H%M"),
+        "yil": str(bugun.year), "surum": datetime.datetime.now().strftime("%Y%m%d%H%M%S"),
         "site_url": e(site["site_url"].rstrip("/")),
         "imza": e(site.get("imza", "")),
     }
