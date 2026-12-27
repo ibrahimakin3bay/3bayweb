@@ -555,7 +555,7 @@
     const sakinMx = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const sahne = $('.mx-sahne', mx), liste = $('.mx-liste', mx);
     const kartlar = $$('.mx-kart', liste);
-    let sonSutun = 0;
+    let sonSutun = 0, olcSonra = null;
     const kur = () => {
       const genis = sahne.clientWidth, kart = genis < 640 ? 104 : 132, ara = genis < 640 ? 14 : 48;
       // her sütunda en az 5 farklı logo kalsın: tekrar görünmesin
@@ -577,6 +577,7 @@
       });
       mx.classList.add('akiyor');
       filtreUygula();
+      if (olcSonra) olcSonra();
     };
     // Kamu / Özel süzgeci: eşleşmeyen logolar soluklaşır
     let filtre = 'Tümü';
@@ -590,35 +591,62 @@
     }));
     kur(); new ResizeObserver(kur).observe(sahne);
 
-    // karakter yağmuru (canvas)
+    // isim yağmuru (canvas): her damla, yanından geçtiği logo sütunundaki firmaların adını yukarıdan aşağı yazar
     const tuval = $('.mx-yagmur', mx), ctx = tuval.getContext('2d');
-    const KARAKTER = '01ARVENTO3BAYGPS01<>/=+*アカサタナ0110';
     const RENK = ['#6B3BFF', '#1F5BFF', '#00C6D8'];
-    let damlalar = [], boyut = 18, gorunur = false, son = 0, w = 0, h = 0;
+    const tumAdlar = kartlar.map(k => (k.title || '').toLocaleUpperCase('tr-TR')).filter(Boolean);
+    let damlalar = [], boyut = 18, gorunur = false, son = 0, w = 0, h = 0, sutunBilgi = [];
+    // logo sütunlarının ekrandaki orta noktası ve içindeki firma adları
+    const sutunlariOlc = () => {
+      const kok = mx.getBoundingClientRect();
+      sutunBilgi = $$('.mx-sutun', sahne).map(c => {
+        const r = c.getBoundingClientRect();
+        const adlar = [...new Set($$('.mx-kart', c).map(k => (k.dataset.ad || '').toLocaleUpperCase('tr-TR')).filter(Boolean))];
+        return { orta: r.left - kok.left + r.width / 2, adlar };
+      });
+    };
+    olcSonra = sutunlariOlc;
+    const adSec = x => {
+      let en = null, fark = Infinity;
+      sutunBilgi.forEach(s => { const f = Math.abs(s.orta - x); if (f < fark) { fark = f; en = s; } });
+      const havuz = en && en.adlar.length ? en.adlar : tumAdlar;
+      return havuz[(Math.random() * havuz.length) | 0] || '3 BAY ARVENTO';
+    };
+    const yeniDamla = (d, x, bastan) => {
+      d.ad = adSec(x) + '   ';
+      d.hiz = 0.28 + Math.random() * 0.4;
+      d.y = bastan ? 0 : Math.random() * h / boyut;
+      d.bas = Math.floor(d.y);
+      return d;
+    };
     const olcekle = () => {
       const r = Math.min(devicePixelRatio || 1, 2);
       w = mx.clientWidth; h = mx.clientHeight;
       tuval.width = w * r; tuval.height = h * r; ctx.setTransform(r, 0, 0, r, 0, 0);
       boyut = w < 640 ? 14 : 18;
+      sutunlariOlc();
       const n = Math.ceil(w / boyut);
-      damlalar = Array.from({ length: n }, (_, i) => ({ y: Math.random() * h / boyut, hiz: 0.35 + Math.random() * 0.8, renk: RENK[i % 3] }));
+      damlalar = Array.from({ length: n }, (_, i) => yeniDamla({ renk: RENK[i % 3] }, i * boyut + boyut / 2, false));
       ctx.fillStyle = '#0A0F2C'; ctx.fillRect(0, 0, w, h);
     };
+    const harf = (d, hucre) => { const i = hucre - d.bas; return i >= 0 ? d.ad[i % d.ad.length] : ' '; };
     const ciz = t => {
       if (!gorunur) return;
       requestAnimationFrame(ciz);
       if (t - son < 50) return; son = t;
-      ctx.fillStyle = 'rgba(10,15,44,0.16)'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(10,15,44,0.12)'; ctx.fillRect(0, 0, w, h);
       ctx.font = `600 ${boyut}px "JetBrains Mono", ui-monospace, monospace`;
+      ctx.textAlign = 'center';
       damlalar.forEach((d, i) => {
-        const x = i * boyut, y = d.y * boyut;
-        const ch = KARAKTER[(Math.random() * KARAKTER.length) | 0];
-        ctx.fillStyle = '#CFF7FC'; ctx.globalAlpha = 0.9; ctx.fillText(ch, x, y);
-        ctx.fillStyle = d.renk; ctx.globalAlpha = 0.85; ctx.fillText(KARAKTER[(Math.random() * KARAKTER.length) | 0], x, y - boyut);
+        const x = i * boyut + boyut / 2, hucre = Math.floor(d.y), y = (hucre + 1) * boyut;
+        const bas = harf(d, hucre), once = harf(d, hucre - 1);
+        if (once !== ' ') { ctx.fillStyle = d.renk; ctx.globalAlpha = 0.85; ctx.fillText(once, x, y - boyut); }
+        if (bas !== ' ') { ctx.fillStyle = '#CFF7FC'; ctx.globalAlpha = 0.95; ctx.fillText(bas, x, y); }
         ctx.globalAlpha = 1;
         d.y += d.hiz;
-        if (y > h && Math.random() > 0.975) { d.y = 0; d.hiz = 0.35 + Math.random() * 0.8; }
+        if (y > h && Math.random() > 0.97) yeniDamla(d, x, true);
       });
+      ctx.textAlign = 'start';
     };
     olcekle(); new ResizeObserver(olcekle).observe(mx);
     if (sakinMx) {
