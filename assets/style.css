@@ -216,6 +216,7 @@ details.sss>div{padding:0 0 18px;color:var(--muted);line-height:1.7}
 .bolgeler{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
 .site-footer .bolge-link{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;width:100%;color:var(--muted-2)}
 .site-footer .bolge-link a{color:var(--muted)}
+.site-footer .imza{width:100%;margin:0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted-2);letter-spacing:.01em}
 
 /* Ana sayfa: SEO başlığı küçük etiket, slogan büyük */
 .hero h1.kicker{font-size:13px;line-height:1.4;margin:0;font-weight:600;font-family:Sora,system-ui,sans-serif;letter-spacing:0;max-width:none}

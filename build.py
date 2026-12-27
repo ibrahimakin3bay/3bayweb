@@ -738,6 +738,7 @@ def main():
         "firma": e(site["firma"]), "kisa_ad": e(site["kisa_ad"]), "unvan": e(site["unvan"]),
         "yil": str(bugun.year), "surum": bugun.strftime("%Y%m%d%H%M"),
         "site_url": e(site["site_url"].rstrip("/")),
+        "imza": e(site.get("imza", "")),
     }
     org = {"@context": "https://schema.org", "@type": "Organization", "name": site["firma"], "url": site["site_url"],
            "logo": site["site_url"].rstrip("/") + "/assets/logo/3bay-logo-unvan.svg",
