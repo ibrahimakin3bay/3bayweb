@@ -725,7 +725,13 @@ def sayfa_yaz(yol, govde, meta, site, ortak, kok=""):
             {"@type": "Question", "name": temiz(q), "acceptedAnswer": {"@type": "Answer", "text": temiz(a)}} for q, a in sss]}
         degerler["yapisal_veri"] += ld(faq)
     yol.parent.mkdir(parents=True, exist_ok=True)
-    yol.write_text(doldur(layout, degerler), encoding="utf-8")
+    cikti_html = doldur(layout, degerler)
+    # ana sayfa bağlantıları /index.html yerine / adresine gitsin (Google'da kopya sayfa oluşmasın)
+    cikti_html = re.sub(r'href="((?:\.\./)*)index\.html', lambda m: 'href="' + (m.group(1) or "./"), cikti_html)
+    if yol.name == "404.html" and yol.parent == CIKTI:
+        # 404 sayfası her adreste gösterilir; bağlantılar ve stiller kök adresten çözülsün
+        cikti_html = cikti_html.replace("<head>", '<head>\n<base href="/">', 1)
+    yol.write_text(cikti_html, encoding="utf-8")
 
 
 def main():
